@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+Both methods start from the same centers on 2,000 points in two dimensions.
+
+00:00:03.000 --> 00:00:07.000
+Lloyd computes means after reading all rows. e-means updates on mini-batches.
+
+00:00:07.000 --> 00:00:12.000
+Same rows read, different update schedules: watch when the centers move.
+
+00:00:12.000 --> 00:00:16.000
+A 0.6% rare-group share is below the nominal 1.25% revival cutoff.
+
+00:00:16.000 --> 00:00:20.000
+Default revival reassigns the centroid. The ablation preserves it.
+
+00:00:20.000 --> 00:00:26.000
+For this seed, keeping the rare group's center preserves the group.
+
+00:00:26.000 --> 00:00:30.000
+Start from 5,000 frozen ResNet-18 embeddings of CIFAR-10 training images.
+
+00:00:30.000 --> 00:00:34.000
+Keep 1,250 representatives without labels. These are real selected images.
+
+00:00:34.000 --> 00:00:37.000
+Subsets reach about 81% test accuracy; full data reaches 84.5%.
+
+00:00:37.000 --> 00:00:40.000
+Paired intervals do not show an e-means accuracy advantage.
+
+00:00:40.000 --> 00:00:44.000
+One measured workload favors e-means; the rare-group case favors Lloyd.
+
+00:00:44.000 --> 00:00:48.000
+1.28x median training speedup; the GPU baseline is a Lloyd reference.
+
+00:00:48.000 --> 00:00:52.000
+Curation shows no clear accuracy advantage. All wins and losses remain available.

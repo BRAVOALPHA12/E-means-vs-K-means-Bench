@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+One measured workload favors e-means; the rare-group case favors Lloyd.
+
+00:00:04.000 --> 00:00:08.000
+1.28x median training speedup; the GPU baseline is a Lloyd reference.
+
+00:00:08.000 --> 00:00:12.000
+Curation shows no clear accuracy advantage. All wins and losses remain available.

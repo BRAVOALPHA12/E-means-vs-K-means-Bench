@@ -1,0 +1,44 @@
+Faster clustering didn’t always mean better image search.
+
+I benchmarked e-means against k-means on a laptop GPU, then extended the experiment to see what the results meant for real applications.
+
+Here’s what we did—and what each version taught us.
+
+V1 — Stress tests and image-dataset curation
+
+I started with general benchmarks, rare-group stress tests and selecting representative CIFAR-10 images for a smaller training set. The GPU baseline here was a traditional Lloyd reference.
+
+What we found:
+
+→ In one larger GPU test, e-means produced better clustering quality in less training time.
+
+→ Smaller workloads often favored traditional k-means for runtime.
+
+→ Default e-means lost an isolated rare group in a targeted stress test. Disabling cluster revival preserved it in that case.
+
+→ Image curation didn’t establish a clear accuracy advantage for e-means.
+
+V2 — Official Flash-KMeans and product-image search
+
+I kept V1 and added a comparison against official Flash-KMeans on Stanford Online Products, testing different training precisions and the resulting search indexes.
+
+What we found:
+
+→ E-means reached the clustering-quality target sooner, using less training work.
+
+→ Flash-KMeans was faster at equal pass counts in the lower-precision tests, and found more correct products in some searches that examined very few index buckets.
+
+→ Overall product-search quality was similar. Better clustering scores didn’t automatically produce better product matches.
+
+→ Higher precision brought little consistent quality improvement. And the rare-group fix from V1 made clustering worse in our product-image tests.
+
+That’s the contribution I wanted to share: a reproducible comparison showing where each method helps, where it loses, and how the trade-offs affect an application.
+
+The exact measurements, methodology, limitations and animations are in the write-up and repository below, so others can reproduce or extend the work.
+
+💻 GitHub — code, raw results and animations: GITHUB_REPO_URL
+📖 Medium — the experiments and what we learned: MEDIUM_ARTICLE_URL
+
+#MachineLearning #ComputerVision #VectorSearch #OpenSource
+
+Follow for more practical ML experiments, reproducible benchmarks and honest comparisons.

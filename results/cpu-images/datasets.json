@@ -1,0 +1,155 @@
+[
+  {
+    "name": "cifar10_resnet18",
+    "k": 10,
+    "dimension": 512,
+    "train_rows": 5000,
+    "validation_rows": 2000,
+    "test_rows": 2000,
+    "train_class_counts": [
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500,
+      500
+    ],
+    "sha256": "fb872bf7167f5b4f02b153a121d8d63fbd4e4a6843f15168320f2fa9e1a28962",
+    "file": "data\\prepared\\cifar10_resnet18.npz",
+    "source": "CIFAR-10, ImageNet-pretrained ResNet-18 avgpool embeddings",
+    "embedding_file": "data\\cifar10_resnet18.npz",
+    "provenance": {
+      "data_seed": 20261121,
+      "dataset": "CIFAR-10 official train/test splits",
+      "dataset_url": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "model": "torchvision ResNet18_Weights.IMAGENET1K_V1, classifier removed",
+      "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "torch": "2.9.1+cpu",
+      "torchvision": "0.24.1+cpu",
+      "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+      "feature_dimension": 512,
+      "normalization": "per-vector L2; Euclidean clustering with unconstrained centroids",
+      "clustering_labels_used_for": "stratified sampling and evaluation only",
+      "embedding_device": "cpu",
+      "embedding_threads": 4,
+      "extraction_seconds": 170.9027602999995,
+      "embedding_sha256": "fb872bf7167f5b4f02b153a121d8d63fbd4e4a6843f15168320f2fa9e1a28962",
+      "split_sizes": {
+        "train": 5000,
+        "validation": 2000,
+        "test": 2000
+      }
+    },
+    "rare_classes": []
+  },
+  {
+    "name": "cifar10_resnet18_longtail",
+    "k": 10,
+    "dimension": 512,
+    "train_rows": 1236,
+    "validation_rows": 492,
+    "test_rows": 492,
+    "train_class_counts": [
+      500,
+      299,
+      179,
+      107,
+      64,
+      38,
+      23,
+      13,
+      8,
+      5
+    ],
+    "sha256": "fb872bf7167f5b4f02b153a121d8d63fbd4e4a6843f15168320f2fa9e1a28962",
+    "file": "data\\prepared\\cifar10_resnet18_longtail.npz",
+    "source": "CIFAR-10, ImageNet-pretrained ResNet-18 avgpool embeddings",
+    "embedding_file": "data\\cifar10_resnet18.npz",
+    "provenance": {
+      "data_seed": 20261121,
+      "dataset": "CIFAR-10 official train/test splits",
+      "dataset_url": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "model": "torchvision ResNet18_Weights.IMAGENET1K_V1, classifier removed",
+      "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "torch": "2.9.1+cpu",
+      "torchvision": "0.24.1+cpu",
+      "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+      "feature_dimension": 512,
+      "normalization": "per-vector L2; Euclidean clustering with unconstrained centroids",
+      "clustering_labels_used_for": "stratified sampling and evaluation only",
+      "embedding_device": "cpu",
+      "embedding_threads": 4,
+      "extraction_seconds": 170.9027602999995,
+      "embedding_sha256": "fb872bf7167f5b4f02b153a121d8d63fbd4e4a6843f15168320f2fa9e1a28962",
+      "split_sizes": {
+        "train": 5000,
+        "validation": 2000,
+        "test": 2000
+      }
+    },
+    "rare_classes": [
+      8,
+      9
+    ],
+    "prior": "exponential 100:1"
+  },
+  {
+    "name": "cifar10_resnet18_longtail_balanced_test",
+    "k": 10,
+    "dimension": 512,
+    "train_rows": 1236,
+    "validation_rows": 492,
+    "test_rows": 2000,
+    "train_class_counts": [
+      500,
+      299,
+      179,
+      107,
+      64,
+      38,
+      23,
+      13,
+      8,
+      5
+    ],
+    "sha256": "fb872bf7167f5b4f02b153a121d8d63fbd4e4a6843f15168320f2fa9e1a28962",
+    "file": "data\\prepared\\cifar10_resnet18_longtail_balanced_test.npz",
+    "source": "CIFAR-10, ImageNet-pretrained ResNet-18 avgpool embeddings",
+    "embedding_file": "data\\cifar10_resnet18.npz",
+    "provenance": {
+      "data_seed": 20261121,
+      "dataset": "CIFAR-10 official train/test splits",
+      "dataset_url": "https://www.cs.toronto.edu/~kriz/cifar.html",
+      "model": "torchvision ResNet18_Weights.IMAGENET1K_V1, classifier removed",
+      "weights_url": "https://download.pytorch.org/models/resnet18-f37072fd.pth",
+      "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+      "torch": "2.9.1+cpu",
+      "torchvision": "0.24.1+cpu",
+      "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+      "feature_dimension": 512,
+      "normalization": "per-vector L2; Euclidean clustering with unconstrained centroids",
+      "clustering_labels_used_for": "stratified sampling and evaluation only",
+      "embedding_device": "cpu",
+      "embedding_threads": 4,
+      "extraction_seconds": 170.9027602999995,
+      "embedding_sha256": "fb872bf7167f5b4f02b153a121d8d63fbd4e4a6843f15168320f2fa9e1a28962",
+      "split_sizes": {
+        "train": 5000,
+        "validation": 2000,
+        "test": 2000
+      }
+    },
+    "rare_classes": [
+      8,
+      9
+    ],
+    "prior": "exponential 100:1",
+    "test_prior": "balanced"
+  }
+]

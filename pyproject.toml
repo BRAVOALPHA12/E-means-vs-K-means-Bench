@@ -1,0 +1,46 @@
+[project]
+name = "e-means-benchmark"
+version = "0.1.0"
+description = "Paired, reproducible FAISS e-means versus Lloyd k-means experiments"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "faiss-cpu==1.16.0",
+  "numpy>=2.0,<2.3",
+  "scipy>=1.14,<1.16",
+  "scikit-learn>=1.6,<1.8",
+  "matplotlib>=3.9,<3.11",
+  "psutil>=7,<8",
+  "threadpoolctl>=3.5,<4",
+]
+
+[project.optional-dependencies]
+vision = ["torch==2.9.1+cpu", "torchvision==0.24.1+cpu", "pillow>=11,<12"]
+media = ["imageio-ffmpeg==0.6.0"]
+
+[dependency-groups]
+dev = ["pytest>=8,<9", "ruff>=0.11,<1"]
+
+[tool.uv]
+package = false
+cache-dir = ".uv-cache"
+python-downloads = "never"
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

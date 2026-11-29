@@ -1,0 +1,190 @@
+{
+  "format": "1080-square H.264 MP4 + 640-square looping GIF",
+  "combined_mp4": "publishing\\media\\study_explainer.mp4",
+  "combined_seconds": 52,
+  "combined_bytes": 8981232,
+  "combined_sha256": "e7a9efafe1025a6fe06e5dcd3237b15a7c340f56786fd3b2f886daed1d997470",
+  "faiss_version": "1.16.0",
+  "script_sha256": "ee14916467d7011cc931400a42e1f99085f6d4574dacce993a23b8e1a5c643de",
+  "encoder": "imageio-ffmpeg 0.6.0 bundled encoder in project-local uv environment",
+  "assets": [
+    {
+      "name": "01_update_rules",
+      "seconds": 12,
+      "mp4": "publishing\\media\\01_update_rules.mp4",
+      "gif": "docs\\assets\\animations\\01_update_rules.gif",
+      "poster": "docs\\assets\\animations\\01_update_rules_poster.png",
+      "mp4_resolution": [
+        1080,
+        1080
+      ],
+      "mp4_fps": 24,
+      "codec": "H.264 / yuv420p",
+      "gif_resolution": [
+        640,
+        640
+      ],
+      "gif_frames": 120,
+      "gif_seconds": 12.0,
+      "mp4_bytes": 2070613,
+      "gif_bytes": 957958,
+      "mp4_sha256": "179759637729cad3a9ce47981b6cd888b8dd5ad335e8ab5b62b7147ed271ee94",
+      "gif_sha256": "89ff3f49f51f1998325f478b1dcb014e53748933fabe678b7484cc22f7bcd1a8",
+      "provenance": {
+        "kind": "illustrative dataset, official algorithm states",
+        "rows": 2000,
+        "dimension": 2,
+        "k": 5,
+        "trace_verified_max_error": 0.0,
+        "recipe": {
+          "name": "canonical_v1",
+          "batch_law": "quality",
+          "batch_law_requested": "auto",
+          "batch_law_reason": "d <= 16",
+          "batch_size": 8,
+          "batch_size_requested": null,
+          "alpha0": 0.07434306099292746,
+          "alpha0_source": "step_law",
+          "nepochs": 3,
+          "steps_per_pass": 250,
+          "total_steps": 750,
+          "epoch_rows": [
+            2000,
+            2000,
+            2000
+          ],
+          "epoch_steps": [
+            250,
+            250,
+            250
+          ],
+          "tail_policy": "keep",
+          "alpha_min_factor": 0.1,
+          "check_unused_every": 5,
+          "unused_threshold": 0.0,
+          "split_epsilon": 0.0001,
+          "init_usage": 1.52587890625e-05,
+          "seed": 0,
+          "backend": "faiss",
+          "assignment_chunk_size": 65536
+        }
+      }
+    },
+    {
+      "name": "02_rare_revival",
+      "seconds": 14,
+      "mp4": "publishing\\media\\02_rare_revival.mp4",
+      "gif": "docs\\assets\\animations\\02_rare_revival.gif",
+      "poster": "docs\\assets\\animations\\02_rare_revival_poster.png",
+      "mp4_resolution": [
+        1080,
+        1080
+      ],
+      "mp4_fps": 24,
+      "codec": "H.264 / yuv420p",
+      "gif_resolution": [
+        640,
+        640
+      ],
+      "gif_frames": 140,
+      "gif_seconds": 14.0,
+      "mp4_bytes": 2421315,
+      "gif_bytes": 659644,
+      "mp4_sha256": "5ab680b7290dae9a89deb631b61e9bd3cc9101a5cce90ec719e48698959f6058",
+      "gif_sha256": "fc16f94f3c26bd05ccd0118b6d1c4fb2d4f8e83891c3629646ecd85c75cc20bc",
+      "provenance": {
+        "kind": "actual benchmark seed replay",
+        "dataset": "rare_isolated_8d",
+        "initial_centroids_sha256": "147b93f145139934cdc3a5aeb568185c102b82523c33bf222ad45c75b2ac9360",
+        "seed": 0,
+        "projection": "rare-mean direction plus orthogonal principal variation",
+        "first_revival_data_pass": 0.032,
+        "trace_verified_max_error_default": 0.0,
+        "trace_verified_max_error_ablation": 0.0
+      }
+    },
+    {
+      "name": "03_image_curation",
+      "seconds": 14,
+      "mp4": "publishing\\media\\03_image_curation.mp4",
+      "gif": "docs\\assets\\animations\\03_image_curation.gif",
+      "poster": "docs\\assets\\animations\\03_image_curation_poster.png",
+      "mp4_resolution": [
+        1080,
+        1080
+      ],
+      "mp4_fps": 24,
+      "codec": "H.264 / yuv420p",
+      "gif_resolution": [
+        640,
+        640
+      ],
+      "gif_frames": 140,
+      "gif_seconds": 14.0,
+      "mp4_bytes": 2420846,
+      "gif_bytes": 1088585,
+      "mp4_sha256": "0f66fc93f694a52cfdc1d50fb50ef1dccd63f65e5c29ab0a7820424afc5eddd7",
+      "gif_sha256": "d7daf973ed96fc93c6d09cecbc4791fce239c4a8d9384ef9e9772db872e13320",
+      "provenance": {
+        "kind": "pipeline illustration: actual selected images and measured medians",
+        "feature_sha256": "fb872bf7167f5b4f02b153a121d8d63fbd4e4a6843f15168320f2fa9e1a28962",
+        "selection_sha256": "211cb29f95ec3d80443b11152ec881ac2c6e431bf8ca56c8279c3f9412255578",
+        "displayed_source_indices": [
+          15340,
+          24396,
+          29706,
+          45013,
+          27587,
+          11541,
+          42836,
+          27668,
+          37159,
+          27487,
+          17520,
+          45950,
+          18334,
+          40773,
+          6152,
+          40286
+        ],
+        "actual_subset_size": 1250,
+        "accuracy_percent": [
+          81.2,
+          81.65,
+          81.10000000000001,
+          84.5
+        ],
+        "image_credit": "CIFAR-10, Alex Krizhevsky, Vinod Nair and Geoffrey Hinton",
+        "source": "https://www.cs.toronto.edu/~kriz/cifar.html"
+      }
+    },
+    {
+      "name": "04_measured_results",
+      "seconds": 12,
+      "mp4": "publishing\\media\\04_measured_results.mp4",
+      "gif": "docs\\assets\\animations\\04_measured_results.gif",
+      "poster": "docs\\assets\\animations\\04_measured_results_poster.png",
+      "mp4_resolution": [
+        1080,
+        1080
+      ],
+      "mp4_fps": 24,
+      "codec": "H.264 / yuv420p",
+      "gif_resolution": [
+        640,
+        640
+      ],
+      "gif_frames": 120,
+      "gif_seconds": 12.0,
+      "mp4_bytes": 2070645,
+      "gif_bytes": 479818,
+      "mp4_sha256": "8885852b4e4eea320b7a7d40f289fc02babc839f87de2c066d04093bea2adfe8",
+      "gif_sha256": "3cb5958dd2577b90a3c57fc8565f6aaa0b2b93c3aaf78873344766ada99bd96d",
+      "provenance": {
+        "kind": "animated reveal of completed paired summaries",
+        "scale_summary_sha256": "a91a72e584847c6dde782109238ccc96469a2658fe80212e72aebc94520c8bc8",
+        "rare_summary_sha256": "c73b168560d27b148d273590c17645086cfd438c9de4c5075707c13292f2437f"
+      }
+    }
+  ]
+}

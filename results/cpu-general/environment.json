@@ -1,0 +1,79 @@
+{
+  "python": "3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)]",
+  "executable": "E:\\E-means\\.venv\\Scripts\\python.exe",
+  "prefix": "E:\\E-means\\.venv",
+  "base_prefix": "C:\\Users\\yashg\\AppData\\Local\\Programs\\Python\\Python310",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_cpus": 16,
+  "physical_cpus": 8,
+  "ram_bytes": 17024741376,
+  "gpu_inventory_not_used_for_clustering": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144 MiB, 616.92",
+  "clustering_device": "cpu",
+  "packages": {
+    "faiss-cpu": "1.16.0",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu"
+  },
+  "faiss_compile_options": "",
+  "official_emeans_source": "E:\\E-means\\.venv\\lib\\site-packages\\faiss\\contrib\\e_means\\e_means.py",
+  "official_emeans_sha256": "481631de17d7d1ecdc5e543ff110ff8bae1fe75615179d27de4979f7896c3c50",
+  "uv_lock_sha256": "085b450c1cb494d8916e470cb1a3cebf11fdf9d56767d6dc0e9bb52d25351eef",
+  "runtime_caches": {
+    "TORCH_HOME": "E:\\E-means\\.cache\\torch",
+    "MPLCONFIGDIR": "E:\\E-means\\.cache\\matplotlib",
+    "TEMP": "E:\\E-means\\.cache\\tmp"
+  },
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 4,
+      "prefix": "libscipy_openblas",
+      "filepath": "E:\\E-means\\.venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-13e2df515630b4a41f92893938845698.dll",
+      "version": "0.3.29",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 4,
+      "prefix": "vcomp",
+      "filepath": "E:\\E-means\\.venv\\Lib\\site-packages\\faiss_cpu.libs\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 4,
+      "prefix": "libopenblas",
+      "filepath": "E:\\E-means\\.venv\\Lib\\site-packages\\faiss_cpu.libs\\libopenblas.dll",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "Zen"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 4,
+      "prefix": "vcomp",
+      "filepath": "E:\\E-means\\.venv\\Lib\\site-packages\\sklearn\\.libs\\vcomp140.dll",
+      "version": null
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 4,
+      "prefix": "libscipy_openblas",
+      "filepath": "E:\\E-means\\.venv\\Lib\\site-packages\\scipy.libs\\libscipy_openblas-f07f5a5d207a3a47104dca54d6d0c86a.dll",
+      "version": "0.3.28",
+      "threading_layer": "pthreads",
+      "architecture": "Haswell"
+    }
+  ],
+  "started_utc": "2026-11-20T19:53:44.617898+00:00"
+}

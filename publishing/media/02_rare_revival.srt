@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,000
+A 0.6% rare-group share is below the nominal 1.25% revival cutoff.
+
+2
+00:00:04,000 --> 00:00:08,000
+Default revival reassigns the centroid. The ablation preserves it.
+
+3
+00:00:08,000 --> 00:00:14,000
+For this seed, keeping the rare group's center preserves the group.

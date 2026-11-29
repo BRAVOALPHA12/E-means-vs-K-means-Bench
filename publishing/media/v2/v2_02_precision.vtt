@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+Compare both algorithms in FP16, BF16 and IEEE FP32 at the same validation-loss target.
+
+00:00:04.000 --> 00:00:08.000
+FP16: Flash 167.3 ms, e-means 44.4 ms. BF16: Flash 181.8 ms, e-means 41.8 ms.
+
+00:00:08.000 --> 00:00:11.000
+FP32: Flash 982.4 ms, e-means 60.9 ms. The larger ratio uses a slower FP32 baseline.
+
+00:00:11.000 --> 00:00:14.000
+FP32 gave little consistent loss improvement. These are median warm GPU times, not end-to-end pipeline timings.

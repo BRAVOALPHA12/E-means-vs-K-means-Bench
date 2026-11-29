@@ -1,0 +1,109 @@
+# e-means vs. k-means
+
+**An independent FAISS benchmark on a 6 GB laptop GPU, with rare-cluster stress tests and a real image-curation experiment.**
+
+![Python](https://img.shields.io/badge/Python-3.10%E2%80%933.12-3776AB)
+![Environment](https://img.shields.io/badge/environment-uv-6E56CF)
+![FAISS](https://img.shields.io/badge/FAISS-1.16.0-009688)
+
+![Two measured outcomes: a GPU scale advantage and an isolated rare-group failure](docs/assets/benchmark_overview.png)
+
+[Short report](REPORT.md) · [Full results](results/INDEX.md) · [Protocol](docs/PROTOCOL.md) · [Run guide](docs/RUNNING.md)
+
+## What this project found
+
+**{{TOTAL_FITS}} completed clustering fits · {{CURATION_COUNT}} · 8 validation tests passed**
+
+- In a separate **100,000-vector GPU scale extension**, five e-means epochs were **{{SCALE_SPEEDUP}}x faster** than 25 Lloyd iterations, with **{{SCALE_REDUCTION}}% lower held-out MSE**. Five paired seeds; this is an exploratory condition.
+- In a targeted **isolated rare-group CPU test**, default e-means had **{{RARE_INCREASE}}% higher held-out MSE** with k-means++ starts. Disabling revival preserved the rare group in that condition.
+- Smaller workloads frequently favored Lloyd on runtime. Image-embedding and downstream curation results are included in the linked reports; they do not establish a universal e-means advantage.
+
+{{CURATION_BRIEF}}
+
+These are local measurements, not a reproduction of the paper's GPU speedup claims. GPU Lloyd is a full-batch reference sharing the official assignment primitive, **not Flash-KMeans**. Intervals and complete wins/losses appear in [REPORT.md](REPORT.md).
+
+<details>
+<summary>Watch the measured trade-offs — 12-second animation</summary>
+
+![Animated reveal of completed measurements: the exploratory larger GPU case favors e-means while the rare-group CPU case favors Lloyd](docs/assets/animations/04_measured_results.gif)
+
+These bars reveal completed measurements from two different conditions. They are **not training curves**. The scale extension is exploratory; the intervals vary optimizer seeds on fixed data.
+
+</details>
+
+## Quick start
+
+Tested on Windows with an NVIDIA RTX 3060 Laptop GPU, 6 GB VRAM, an 8-core/16-thread CPU and about 16 GB RAM. Requires an **existing Python 3.10–3.12** installation. No system CUDA toolkit is required for the tested wheel setup.
+
+```powershell
+# From the repository root. Use -Python <path> if needed.
+.\scripts\bootstrap.ps1
+
+# Validate the implementation and run a small integration study.
+.\scripts\uv.ps1 run --frozen --extra vision --group dev pytest -q
+.\scripts\uv.ps1 run --frozen --extra vision python -m emeans_bench run --suite smoke --seeds 2 --include-oracle --output results/my-smoke
+```
+
+For the verified Windows Triton GPU path:
+
+```powershell
+.\scripts\uv-gpu.ps1 sync --frozen --extra triton --python python
+.\scripts\uv-gpu.ps1 run --frozen --extra triton python -m emeans_bench run --device cuda --gpu-backend triton --suite scale --seeds 5 --initializations random --output results/my-gpu-scale
+```
+
+All packages live in uv environments, `.venv` and `.venv-gpu`. uv, package caches, model weights and runtime caches remain inside the project. Existing Python and NVIDIA driver installations are reused; shell profiles and the system package environment are not modified. Keep `--extra triton` on GPU uv commands to retain that optional dependency.
+
+## Experiments
+
+### Watch the update rules
+
+![Actual FAISS centroid states: Lloyd updates after a full pass while e-means updates within mini-batches](docs/assets/animations/01_update_rules.gif)
+
+This illustrative replay compares **rows read, not elapsed time**. The rare-group replay, real image-curation clip, measured-results reveal and static alternatives are in the [animation gallery](docs/ANIMATIONS.md).
+
+[Watch or download the full 52-second explainer](publishing/media/study_explainer.mp4) · [Captions](publishing/media/study_explainer.srt)
+
+| Track | Question |
+|---|---|
+| General benchmark | How do loss and runtime change with geometry, dimension, workload size and initialization? |
+| Rare-group diagnostics | Does count-based revival remove a valid isolated small cluster? |
+| Image embeddings | Do the findings hold on frozen ResNet-18 representations of CIFAR-10? |
+| Image curation | What happens when a classifier uses a representative 10% or 25% subset? |
+
+Fairness controls include identical initial centroids, fixed thread limits, all training rows, one restart, fresh final assignments, held-out evaluation, randomized fit order and paired bootstrap intervals. Compare both five passes each and five e-means epochs versus 25 Lloyd iterations. The validation-target grid is a separate estimate from independent fits, not a continuously monitored training trace.
+
+### Watch the rare-cluster failure
+
+![Actual 8D benchmark replay projected into 2D: default revival moves the rare-group centroid while disabling revival preserves it](docs/assets/animations/02_rare_revival.gif)
+
+This replays seed 0 from the stored k-means++ starts. Pink points identify the real rare group: 0.6% of rows, below the nominal 1.25% revival share for k=8. The display is a 2D projection of the actual 8D run. Playback pauses around the first revival and **does not represent elapsed training time**.
+
+### Watch image dataset curation
+
+The curation study includes uniform-random and full-data controls, balanced and 100:1 long-tailed training, validation-selected logistic regression, and balanced test evaluation. It trains a frozen-feature linear probe, not a new image encoder.
+
+![Actual selected CIFAR-10 source images, followed by the measured classifier accuracies for representative subsets, random subsets and full data](docs/assets/animations/03_image_curation.gif)
+
+The highlighted 1,250 representatives and displayed thumbnails come from the saved e-means selection at 25% retention, seed 0. The accuracy bars show five-seed medians; the full-data reference is one classifier grid. The paired intervals do not establish an e-means accuracy advantage. Images: [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html).
+
+## Repository map
+
+```text
+emeans_bench/        datasets, optimizers, metrics, reports and curation
+scripts/            local uv wrappers, detached runner and publication builder
+tests/              benchmark correctness and evaluation invariants
+gpu/                CUDA dependency graph and lockfile
+docs/               protocol, research notes, run guide and figures
+results/            raw records, paired summaries, reports and source artifacts
+publishing/         Medium and LinkedIn drafts, templates and link configuration
+```
+
+[Run all experiments](docs/RUNNING.md) · [Application opportunities](docs/USE_CASES.md) · [Research sources](docs/RESEARCH.md)
+
+## Reuse and contribute
+
+The label-free representative selector returns exact source indices and enforces a unique, exact-size subset. Reproduce a result, contribute a new workload, or test an application outcome such as search recall or labeling efficiency. The rare-group mechanism is already documented in [FAISS issue #5907](https://github.com/facebookresearch/faiss/issues/5907); this project provides independent measurements rather than claiming a new discovery.
+
+The [original research](https://arxiv.org/abs/2611.09501) and [official FAISS implementation](https://github.com/facebookresearch/faiss/tree/main/contrib/e_means) provide the algorithm. This repository provides the evaluation harness and application study.
+
+*Results snapshot: {{DATE}}. {{STATUS}} {{EVIDENCE_SCOPE}}*

@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.500
+Search one index bucket: Flash finds a correct product in the top ten for 35.87% of queries, versus 34.81% with e-means. Flash wins all five seeds.
+
+00:00:03.500 --> 00:00:07.000
+Searching four buckets raises product recall for both methods. The index lists can contain different numbers of images.
+
+00:00:07.000 --> 00:00:10.500
+At 16 buckets, recall is similar: Flash 60.73%, e-means 60.92%.
+
+00:00:10.500 --> 00:00:14.000
+Searching 64 buckets reduces misses further. Better clustering loss did not ensure better product search.

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "mismatches": [],
+  "fits": 840,
+  "selected_pairs": 120,
+  "retrieval_pairs": 120,
+  "prediction_arrays_rechecked": 3443,
+  "latency_traces_rechecked": 2457,
+  "gallery_distance_counter_checks": 3600
+}

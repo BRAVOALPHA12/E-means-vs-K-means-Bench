@@ -1,0 +1,238 @@
+{
+  "fits": 50,
+  "primary_5_vs_25": [
+    {
+      "dataset": "scale_128d",
+      "initialization": "random",
+      "n_pairs": 5,
+      "left": [
+        "emeans",
+        5
+      ],
+      "right": [
+        "lloyd",
+        25
+      ],
+      "fraction_faster_and_within_1pct_loss": 1.0,
+      "test_mse_ratio": {
+        "median": 0.9812767727618016,
+        "ci_low": 0.9731674552335271,
+        "ci_high": 0.9855142964899789,
+        "n": 5
+      },
+      "speedup": {
+        "median": 1.2797322466845544,
+        "ci_low": 1.0576104448283172,
+        "ci_high": 2.4943616585020276,
+        "n": 5
+      },
+      "cpu_speedup": {
+        "median": 0.8333333333333334,
+        "ci_low": 0.6944444444444444,
+        "ci_high": 2.1666666666666665,
+        "n": 5
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 1.2794443567313853,
+        "ci_low": 1.057539688397851,
+        "ci_high": 2.4838689554224542,
+        "n": 5
+      },
+      "ari_delta": {
+        "median": 0.053411847966893355,
+        "ci_low": 0.004699478824925274,
+        "ci_high": 0.0842267251046398,
+        "n": 5
+      },
+      "macro_f1_delta": {
+        "median": 0.06507994016539109,
+        "ci_low": 0.05137382454459005,
+        "ci_high": 0.09484517600787856,
+        "n": 5
+      },
+      "rare_recall_delta": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "verdict": "e-means faster at comparable or lower loss"
+    }
+  ],
+  "equal_passes_5_vs_5": [
+    {
+      "dataset": "scale_128d",
+      "initialization": "random",
+      "n_pairs": 5,
+      "left": [
+        "emeans",
+        5
+      ],
+      "right": [
+        "lloyd",
+        5
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.4,
+      "test_mse_ratio": {
+        "median": 0.9672691229517905,
+        "ci_low": 0.9650990604300137,
+        "ci_high": 0.972880423196409,
+        "n": 5
+      },
+      "speedup": {
+        "median": 0.6874630232606326,
+        "ci_low": 0.06821049358007521,
+        "ci_high": 2.3483177978387824,
+        "n": 5
+      },
+      "cpu_speedup": {
+        "median": 0.6666666666666666,
+        "ci_low": 0.0975609756097561,
+        "ci_high": 2.1666666666666665,
+        "n": 5
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.687846877281005,
+        "ci_low": 0.06899634221223369,
+        "ci_high": 2.3388505458993767,
+        "n": 5
+      },
+      "ari_delta": {
+        "median": 0.09292270332133334,
+        "ci_low": 0.0390233170290879,
+        "ci_high": 0.10866431500116747,
+        "n": 5
+      },
+      "macro_f1_delta": {
+        "median": 0.08762719840599131,
+        "ci_low": 0.061643189948285326,
+        "ci_high": 0.10651242671936645,
+        "n": 5
+      },
+      "rare_recall_delta": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "verdict": "mixed or inconclusive"
+    }
+  ],
+  "no_revival_vs_defaults": [
+    {
+      "dataset": "scale_128d",
+      "initialization": "random",
+      "n_pairs": 5,
+      "left": [
+        "emeans_no_revival",
+        5
+      ],
+      "right": [
+        "emeans",
+        5
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 1.0434283893530722,
+        "ci_low": 1.0406239605796477,
+        "ci_high": 1.0500348456704298,
+        "n": 5
+      },
+      "speedup": {
+        "median": 1.011352160076595,
+        "ci_low": 0.7091363165564818,
+        "ci_high": 1.483603204025809,
+        "n": 5
+      },
+      "cpu_speedup": {
+        "median": 1.0789473684210527,
+        "ci_low": 0.5454545454545454,
+        "ci_high": 1.565217391304348,
+        "n": 5
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 1.0113424773461628,
+        "ci_low": 0.7105875549654826,
+        "ci_high": 1.4827225329275207,
+        "n": 5
+      },
+      "ari_delta": {
+        "median": -0.12014631719680824,
+        "ci_low": -0.15693095271513247,
+        "ci_high": -0.1047806809927061,
+        "n": 5
+      },
+      "macro_f1_delta": {
+        "median": -0.13189562916991227,
+        "ci_low": -0.14560386872637465,
+        "ci_high": -0.12295118801044325,
+        "n": 5
+      },
+      "rare_recall_delta": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "verdict": "k-means lower loss"
+    }
+  ],
+  "explicit_count_revival_vs_defaults": [],
+  "validation_target_runs": [
+    {
+      "dataset": "scale_128d",
+      "initialization": "random",
+      "seed": 0,
+      "validation_target_mse": 401.6448794721382,
+      "reached": true,
+      "selected_epochs": 3,
+      "selected_fit_seconds": 0.14145550000830553,
+      "speedup_vs_lloyd25": 1.5632626514615164,
+      "selected_test_mse_ratio": 0.9874776974186481
+    },
+    {
+      "dataset": "scale_128d",
+      "initialization": "random",
+      "seed": 1,
+      "validation_target_mse": 399.9470469872034,
+      "reached": true,
+      "selected_epochs": 2,
+      "selected_fit_seconds": 0.10288439999567345,
+      "speedup_vs_lloyd25": 3.22230581119013,
+      "selected_test_mse_ratio": 1.0027617334783587
+    },
+    {
+      "dataset": "scale_128d",
+      "initialization": "random",
+      "seed": 2,
+      "validation_target_mse": 401.9664003374515,
+      "reached": true,
+      "selected_epochs": 2,
+      "selected_fit_seconds": 0.1419513000000734,
+      "speedup_vs_lloyd25": 2.2410840902344904,
+      "selected_test_mse_ratio": 1.0039191496934634
+    },
+    {
+      "dataset": "scale_128d",
+      "initialization": "random",
+      "seed": 3,
+      "validation_target_mse": 401.98568747714813,
+      "reached": true,
+      "selected_epochs": 5,
+      "selected_fit_seconds": 0.03978120000101626,
+      "speedup_vs_lloyd25": 2.4943616585020276,
+      "selected_test_mse_ratio": 0.9812767727618016
+    },
+    {
+      "dataset": "scale_128d",
+      "initialization": "random",
+      "seed": 4,
+      "validation_target_mse": 402.4717512442665,
+      "reached": true,
+      "selected_epochs": 2,
+      "selected_fit_seconds": 0.07606399999349378,
+      "speedup_vs_lloyd25": 3.3231331512881543,
+      "selected_test_mse_ratio": 0.9928490849314672
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+# Version 2 addendum: official Flash-KMeans and product-image search
+
+V2 extends the original V1 benchmark and curation study. V1 results and media remain
+in the root README, report and post drafts. This folder records the completed
+Flash-KMeans/product-search extension; the immutable measured campaign lives in
+`results/comparison/`, including its original `source_snapshot.zip` and `run_manifest.json`.
+Live documentation and publication/preservation helpers can evolve without modifying
+that snapshot or any measurement.
+
+**1,220 fits · 140 search indexes · FP16/BF16/IEEE FP32 · five paired seeds.**
+
+- E-means reached the Flash@25 validation-loss target sooner in all 60 paired cases.
+- Flash completed equal numbers of low-precision passes sooner and won several
+  product-search comparisons that examined very few index buckets.
+- Overall search quality was similar. FP32 gave little consistent loss improvement.
+- V1's isolated rare-mode failure did not recur in this product-embedding workload;
+  disabling revival increased loss in every matched V2 ablation.
+
+[Full analysis and figures](analysis/REPORT.md) · [Original protocol](PROTOCOL.md)
+· [Paired training CSV](analysis/paired_crossings.csv) · [Paired search CSV](analysis/paired_search.csv)
+· [Both versions' animations](../../docs/ANIMATIONS.md)
+
+## Reproduce in a separate output directory
+
+Use an existing Python **3.10** installation and the NVIDIA driver. The project-local
+uv wrapper puts packages, caches and model weights inside the project. On Windows,
+the locked `triton-windows` distribution supplies Triton; neither upstream algorithm
+is patched and no system CUDA toolkit is installed by these commands.
+
+```powershell
+# From the project root, after scripts/bootstrap.ps1 has provided local uv:
+.\experiments\v2_flash\uv.ps1 sync --frozen --python python
+
+# Download/verify/extract the official dataset if not already present:
+.\experiments\v2_flash\uv.ps1 run --frozen python download_sop.py
+
+# Cache the official encoder weights inside this project if needed:
+.\experiments\v2_flash\uv.ps1 run --frozen python -c "from torchvision.models import ResNet18_Weights, resnet18; resnet18(weights=ResNet18_Weights.IMAGENET1K_V1)"
+
+# Hidden detached campaign; the published campaign remains unchanged:
+.\experiments\v2_flash\start-comparison.ps1 -ResultsDirectory results\v2-reproduction
+```
+
+Point `--python` at an existing Python 3.10 executable if `python` resolves to another
+version. The archive is 3,083,860,082 bytes (3.08 GB / 2.87 GiB), pinned to the
+[TensorFlow Datasets checksum](https://github.com/tensorflow/datasets/blob/master/tensorflow_datasets/datasets/stanford_online_products/checksums.tsv).
+Allow about 8 GiB for archive and extraction, plus environments/features/results.
+The download worker verifies SHA256, ZIP integrity, all 120,053 listed images, counts,
+and the official disjoint product classes. Downloads and derived data stay in `data/v2/`.
+
+The worker extracts frozen ResNet-18 features, then runs FP16, BF16 and IEEE FP32
+sequentially, followed by product-search evaluation. A fresh result directory gets a
+new plan/source snapshot. Reusing an incomplete result directory resumes verified
+fits; source changes require another fresh directory. A process lock prevents overlap.
+A completed output directory is left intact. The optional `EMEANS_V2_RESULTS` environment
+variable provides the same output selection for direct Python invocations, and must
+point inside this workspace.
+
+Progress for the example above is `results/v2-reproduction/status.json`. Shared
+embedding progress is `data/v2/stanford_online_products/embedding_status.json`.
+The feature cache is checked by model/data identity and hashes before reuse.
+
+## Publication and preservation
+
+The original V1 files are preserved byte-for-byte in
+`archives/v1-2026-11-21/protected-files.zip`, alongside their manifest. The original
+V1 publication bundles remain in the local archive directory too. The publication
+builder renders V1 from its original templates, appends V2 templates, and regenerates
+the README, both post drafts, media gallery and sharing bundles.
+
+The independent analysis verifies source against the immutable campaign snapshot;
+it also reports any differences in the current working copy. This makes later README,
+fresh-output and preservation improvements visible without rewriting experiment history.

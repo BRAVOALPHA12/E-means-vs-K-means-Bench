@@ -1,0 +1,419 @@
+{
+  "status": "passed",
+  "fit_files": 1220,
+  "centroid_hashes_verified": 1220,
+  "retrieval_indexes": 140,
+  "retrieval_settings": 560,
+  "source_hashes_verified": 18,
+  "source_verification_target": "immutable campaign source_snapshot.zip",
+  "working_copy_differences_from_campaign": [
+    "freeze_v1.py",
+    "README.md",
+    "start-comparison.ps1",
+    "study_common.py"
+  ],
+  "feature_split_and_receipt_hashes_verified": true,
+  "shared_starts_across_algorithms_precisions_and_budgets": true,
+  "padded_search_results": [
+    {
+      "job": "category_long_tail_k1024_s10_emeans_bf16_b2p0",
+      "nprobe": 1,
+      "missing_slots": 94
+    },
+    {
+      "job": "category_long_tail_k1024_s10_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 130
+    },
+    {
+      "job": "category_long_tail_k1024_s10_emeans_fp16_b1p8",
+      "nprobe": 1,
+      "missing_slots": 84
+    },
+    {
+      "job": "category_long_tail_k1024_s10_emeans_fp32_b2p0",
+      "nprobe": 1,
+      "missing_slots": 124
+    },
+    {
+      "job": "category_long_tail_k1024_s10_flash_bf16_b25",
+      "nprobe": 1,
+      "missing_slots": 93
+    },
+    {
+      "job": "category_long_tail_k1024_s10_flash_fp16_b25",
+      "nprobe": 1,
+      "missing_slots": 91
+    },
+    {
+      "job": "category_long_tail_k1024_s10_flash_fp32_b25",
+      "nprobe": 1,
+      "missing_slots": 93
+    },
+    {
+      "job": "category_long_tail_k1024_s11_emeans_bf16_b2p2",
+      "nprobe": 1,
+      "missing_slots": 64
+    },
+    {
+      "job": "category_long_tail_k1024_s11_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 111
+    },
+    {
+      "job": "category_long_tail_k1024_s11_emeans_fp16_b1p8",
+      "nprobe": 1,
+      "missing_slots": 109
+    },
+    {
+      "job": "category_long_tail_k1024_s11_emeans_fp32_b1p8",
+      "nprobe": 1,
+      "missing_slots": 46
+    },
+    {
+      "job": "category_long_tail_k1024_s11_flash_bf16_b25",
+      "nprobe": 1,
+      "missing_slots": 66
+    },
+    {
+      "job": "category_long_tail_k1024_s11_flash_fp16_b25",
+      "nprobe": 1,
+      "missing_slots": 68
+    },
+    {
+      "job": "category_long_tail_k1024_s11_flash_fp32_b25",
+      "nprobe": 1,
+      "missing_slots": 51
+    },
+    {
+      "job": "category_long_tail_k1024_s12_emeans_bf16_b2p4",
+      "nprobe": 1,
+      "missing_slots": 83
+    },
+    {
+      "job": "category_long_tail_k1024_s12_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 101
+    },
+    {
+      "job": "category_long_tail_k1024_s12_emeans_fp16_b2p6",
+      "nprobe": 1,
+      "missing_slots": 80
+    },
+    {
+      "job": "category_long_tail_k1024_s12_emeans_fp32_b2p2",
+      "nprobe": 1,
+      "missing_slots": 88
+    },
+    {
+      "job": "category_long_tail_k1024_s12_flash_bf16_b25",
+      "nprobe": 1,
+      "missing_slots": 50
+    },
+    {
+      "job": "category_long_tail_k1024_s12_flash_fp16_b25",
+      "nprobe": 1,
+      "missing_slots": 45
+    },
+    {
+      "job": "category_long_tail_k1024_s12_flash_fp32_b25",
+      "nprobe": 1,
+      "missing_slots": 54
+    },
+    {
+      "job": "category_long_tail_k1024_s13_emeans_bf16_b1p8",
+      "nprobe": 1,
+      "missing_slots": 145
+    },
+    {
+      "job": "category_long_tail_k1024_s13_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 99
+    },
+    {
+      "job": "category_long_tail_k1024_s13_emeans_fp16_b1p8",
+      "nprobe": 1,
+      "missing_slots": 162
+    },
+    {
+      "job": "category_long_tail_k1024_s13_emeans_fp32_b1p8",
+      "nprobe": 1,
+      "missing_slots": 126
+    },
+    {
+      "job": "category_long_tail_k1024_s13_flash_bf16_b25",
+      "nprobe": 1,
+      "missing_slots": 85
+    },
+    {
+      "job": "category_long_tail_k1024_s13_flash_fp16_b25",
+      "nprobe": 1,
+      "missing_slots": 91
+    },
+    {
+      "job": "category_long_tail_k1024_s13_flash_fp32_b25",
+      "nprobe": 1,
+      "missing_slots": 82
+    },
+    {
+      "job": "category_long_tail_k1024_s14_emeans_bf16_b2p0",
+      "nprobe": 1,
+      "missing_slots": 69
+    },
+    {
+      "job": "category_long_tail_k1024_s14_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 148
+    },
+    {
+      "job": "category_long_tail_k1024_s14_emeans_fp16_b1p6",
+      "nprobe": 1,
+      "missing_slots": 123
+    },
+    {
+      "job": "category_long_tail_k1024_s14_emeans_fp32_b1p8",
+      "nprobe": 1,
+      "missing_slots": 101
+    },
+    {
+      "job": "category_long_tail_k1024_s14_flash_bf16_b25",
+      "nprobe": 1,
+      "missing_slots": 133
+    },
+    {
+      "job": "category_long_tail_k1024_s14_flash_fp16_b25",
+      "nprobe": 1,
+      "missing_slots": 123
+    },
+    {
+      "job": "category_long_tail_k1024_s14_flash_fp32_b25",
+      "nprobe": 1,
+      "missing_slots": 100
+    },
+    {
+      "job": "category_long_tail_k256_s10_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 4
+    },
+    {
+      "job": "category_long_tail_k256_s11_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 29
+    },
+    {
+      "job": "category_long_tail_k256_s12_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 1
+    },
+    {
+      "job": "category_long_tail_k256_s13_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 18
+    },
+    {
+      "job": "category_long_tail_k256_s14_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 22
+    },
+    {
+      "job": "natural_k1024_s10_emeans_bf16_b2p0",
+      "nprobe": 1,
+      "missing_slots": 51
+    },
+    {
+      "job": "natural_k1024_s10_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 125
+    },
+    {
+      "job": "natural_k1024_s10_emeans_fp16_b2p0",
+      "nprobe": 1,
+      "missing_slots": 103
+    },
+    {
+      "job": "natural_k1024_s10_emeans_fp32_b2p0",
+      "nprobe": 1,
+      "missing_slots": 80
+    },
+    {
+      "job": "natural_k1024_s10_flash_bf16_b25",
+      "nprobe": 1,
+      "missing_slots": 60
+    },
+    {
+      "job": "natural_k1024_s10_flash_fp16_b25",
+      "nprobe": 1,
+      "missing_slots": 66
+    },
+    {
+      "job": "natural_k1024_s10_flash_fp32_b25",
+      "nprobe": 1,
+      "missing_slots": 71
+    },
+    {
+      "job": "natural_k1024_s11_emeans_bf16_b2p0",
+      "nprobe": 1,
+      "missing_slots": 95
+    },
+    {
+      "job": "natural_k1024_s11_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 80
+    },
+    {
+      "job": "natural_k1024_s11_emeans_fp16_b2p0",
+      "nprobe": 1,
+      "missing_slots": 98
+    },
+    {
+      "job": "natural_k1024_s11_emeans_fp32_b2p4",
+      "nprobe": 1,
+      "missing_slots": 65
+    },
+    {
+      "job": "natural_k1024_s11_flash_bf16_b25",
+      "nprobe": 1,
+      "missing_slots": 76
+    },
+    {
+      "job": "natural_k1024_s11_flash_fp16_b25",
+      "nprobe": 1,
+      "missing_slots": 53
+    },
+    {
+      "job": "natural_k1024_s11_flash_fp32_b25",
+      "nprobe": 1,
+      "missing_slots": 38
+    },
+    {
+      "job": "natural_k1024_s12_emeans_bf16_b1p6",
+      "nprobe": 1,
+      "missing_slots": 83
+    },
+    {
+      "job": "natural_k1024_s12_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 147
+    },
+    {
+      "job": "natural_k1024_s12_emeans_fp16_b1p8",
+      "nprobe": 1,
+      "missing_slots": 49
+    },
+    {
+      "job": "natural_k1024_s12_emeans_fp32_b2p0",
+      "nprobe": 1,
+      "missing_slots": 65
+    },
+    {
+      "job": "natural_k1024_s12_flash_bf16_b25",
+      "nprobe": 1,
+      "missing_slots": 47
+    },
+    {
+      "job": "natural_k1024_s12_flash_fp16_b25",
+      "nprobe": 1,
+      "missing_slots": 45
+    },
+    {
+      "job": "natural_k1024_s12_flash_fp32_b25",
+      "nprobe": 1,
+      "missing_slots": 51
+    },
+    {
+      "job": "natural_k1024_s13_emeans_bf16_b1p8",
+      "nprobe": 1,
+      "missing_slots": 83
+    },
+    {
+      "job": "natural_k1024_s13_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 157
+    },
+    {
+      "job": "natural_k1024_s13_emeans_fp16_b2p0",
+      "nprobe": 1,
+      "missing_slots": 84
+    },
+    {
+      "job": "natural_k1024_s13_emeans_fp32_b2p0",
+      "nprobe": 1,
+      "missing_slots": 61
+    },
+    {
+      "job": "natural_k1024_s13_flash_bf16_b25",
+      "nprobe": 1,
+      "missing_slots": 77
+    },
+    {
+      "job": "natural_k1024_s13_flash_fp16_b25",
+      "nprobe": 1,
+      "missing_slots": 76
+    },
+    {
+      "job": "natural_k1024_s13_flash_fp32_b25",
+      "nprobe": 1,
+      "missing_slots": 86
+    },
+    {
+      "job": "natural_k1024_s14_emeans_bf16_b1p8",
+      "nprobe": 1,
+      "missing_slots": 92
+    },
+    {
+      "job": "natural_k1024_s14_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 106
+    },
+    {
+      "job": "natural_k1024_s14_emeans_fp16_b1p8",
+      "nprobe": 1,
+      "missing_slots": 116
+    },
+    {
+      "job": "natural_k1024_s14_emeans_fp32_b2p0",
+      "nprobe": 1,
+      "missing_slots": 80
+    },
+    {
+      "job": "natural_k1024_s14_flash_bf16_b25",
+      "nprobe": 1,
+      "missing_slots": 119
+    },
+    {
+      "job": "natural_k1024_s14_flash_fp16_b25",
+      "nprobe": 1,
+      "missing_slots": 106
+    },
+    {
+      "job": "natural_k1024_s14_flash_fp32_b25",
+      "nprobe": 1,
+      "missing_slots": 107
+    },
+    {
+      "job": "natural_k256_s10_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 4
+    },
+    {
+      "job": "natural_k256_s11_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 19
+    },
+    {
+      "job": "natural_k256_s12_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 16
+    },
+    {
+      "job": "natural_k256_s13_emeans_bf16_no_revival_b5p0",
+      "nprobe": 1,
+      "missing_slots": 17
+    }
+  ],
+  "heartbeat_warning": "Exception in thread Thread-1 (heartbeat):\nTraceback (most recent call last):\n  File \"C:\\Users\\yashg\\AppData\\Local\\Programs\\Python\\Python310\\lib\\threading.py\", line 1009, in _bootstrap_inner\n    self.run()\n  File \"C:\\Users\\yashg\\AppData\\Local\\Programs\\Python\\Python310\\lib\\threading.py\", line 946, in run\n    self._target(*self._args, **self._kwargs)\n  File \"E:\\E-means\\experiments\\v2_flash\\run_comparison.py\", line 31, in heartbeat\n    status()\n  File \"E:\\E-means\\experiments\\v2_flash\\run_comparison.py\", line 26, in status\n    write_json(RESULTS / \"status.json\", STATE)\n  File \"E:\\E-means\\experiments\\v2_flash\\study_common.py\", line 54, in write_json\n    os.replace(temporary, path)\nPermissionError: [WinError 5] Access is denied: 'E:\\\\E-means\\\\experiments\\\\v2_flash\\\\results\\\\comparison\\\\status.json.writing' -> 'E:\\\\E-means\\\\experiments\\\\v2_flash\\\\results\\\\comparison\\\\status.json'",
+  "heartbeat_warning_effect": "Progress heartbeat thread stopped; controller completed all fits, indexes and summaries.",
+  "elapsed_minutes": 110.65731360999999,
+  "started_utc": "2026-11-21T07:32:00.023944+00:00",
+  "finished_utc": "2026-11-21T09:22:39.259705+00:00"
+}

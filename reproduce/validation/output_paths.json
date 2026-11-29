@@ -1,0 +1,18 @@
+{
+  "sha256": "53fa1406d6aa793bcec6711e3bdb72e6122c04ed94e2aa936865cef652c060da",
+  "checks": [
+    {
+      "case": "relative",
+      "status": "passed"
+    },
+    {
+      "case": "absolute",
+      "status": "passed"
+    },
+    {
+      "case": "outside_rejected",
+      "status": "passed"
+    }
+  ],
+  "scope": "Targeted follow-up for output-path normalization; relative behavior is unchanged from the clean-copy pipeline."
+}

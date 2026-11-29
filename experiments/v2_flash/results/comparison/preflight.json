@@ -1,0 +1,132 @@
+{
+  "status": "passed",
+  "completed_utc": "2026-11-21T07:32:14.787555+00:00",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "precision_checks": [
+    {
+      "method": "flash_fp16",
+      "validation_mse": 63.92711723309739,
+      "assigned_rows": 3072,
+      "seconds": 0.0031122999971557874
+    },
+    {
+      "method": "emeans_fp16",
+      "validation_mse": 63.926078689502816,
+      "assigned_rows": 3072,
+      "seconds": 0.011068700001487741
+    },
+    {
+      "method": "flash_bf16",
+      "validation_mse": 63.92807755642639,
+      "assigned_rows": 3072,
+      "seconds": 0.006420099998649675
+    },
+    {
+      "method": "emeans_bf16",
+      "validation_mse": 63.92725750093551,
+      "assigned_rows": 3072,
+      "seconds": 0.011631599998509046
+    },
+    {
+      "method": "flash_fp32",
+      "validation_mse": 63.927029622810466,
+      "assigned_rows": 3072,
+      "seconds": 0.00286450000203331
+    },
+    {
+      "method": "emeans_fp32",
+      "validation_mse": 63.926925598715485,
+      "assigned_rows": 3072,
+      "seconds": 0.00966320000225096
+    }
+  ],
+  "production_dimension_checks": [
+    {
+      "method": "flash_fp16",
+      "k": 256,
+      "d": 512,
+      "native_centroid_dtype": "torch.float16"
+    },
+    {
+      "method": "emeans_fp16",
+      "k": 256,
+      "d": 512,
+      "native_centroid_dtype": "torch.float32"
+    },
+    {
+      "method": "flash_fp16",
+      "k": 1024,
+      "d": 512,
+      "native_centroid_dtype": "torch.float16"
+    },
+    {
+      "method": "emeans_fp16",
+      "k": 1024,
+      "d": 512,
+      "native_centroid_dtype": "torch.float32"
+    },
+    {
+      "method": "flash_bf16",
+      "k": 256,
+      "d": 512,
+      "native_centroid_dtype": "torch.bfloat16"
+    },
+    {
+      "method": "emeans_bf16",
+      "k": 256,
+      "d": 512,
+      "native_centroid_dtype": "torch.float32"
+    },
+    {
+      "method": "flash_bf16",
+      "k": 1024,
+      "d": 512,
+      "native_centroid_dtype": "torch.bfloat16"
+    },
+    {
+      "method": "emeans_bf16",
+      "k": 1024,
+      "d": 512,
+      "native_centroid_dtype": "torch.float32"
+    },
+    {
+      "method": "flash_fp32",
+      "k": 256,
+      "d": 512,
+      "native_centroid_dtype": "torch.float32"
+    },
+    {
+      "method": "emeans_fp32",
+      "k": 256,
+      "d": 512,
+      "native_centroid_dtype": "torch.float32"
+    },
+    {
+      "method": "flash_fp32",
+      "k": 1024,
+      "d": 512,
+      "native_centroid_dtype": "torch.float32"
+    },
+    {
+      "method": "emeans_fp32",
+      "k": 1024,
+      "d": 512,
+      "native_centroid_dtype": "torch.float32"
+    }
+  ],
+  "fractional_epochs_verified": true,
+  "shared_initial_centers_verified": true,
+  "triton_fp32_default": "ieee",
+  "all_list_ivf_matches_exact_search": true,
+  "missing_ids_not_hits": true,
+  "real_images_embedded": 4,
+  "split_sizes": {
+    "fit": 53597,
+    "validation": 5954,
+    "query": 3000,
+    "gallery": 57502,
+    "long_tail_fit": 50034,
+    "long_tail_validation": 5558
+  },
+  "no_training_evaluation_product_overlap": true
+}

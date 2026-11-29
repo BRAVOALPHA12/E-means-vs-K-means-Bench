@@ -1,0 +1,72 @@
+## Version 2.1 addendum: another encoder, another visual domain
+
+**840 fresh fits · 120 paired comparisons · two datasets × two encoders · three precisions.** V2.1 extends the earlier studies above. It preserves their protocols, measurements and animations.
+
+We asked whether the training advantage transfers to **DINOv2-S/14** and **Oxford Flowers102**, and whether search quality changes when actual gallery-distance budgets or calibrated response-time ceilings are matched. SOP measures matching product identities; Flowers measures matching flower categories.
+
+| Question | Our measured finding |
+|---|---|
+| Who reached the Flash@25 validation-loss target? | E-means reached **114/120** targets and reached **101/120** sooner. SOP: **60/60 reached, 59/60 sooner**. Flowers: **54/60 reached, 42/60 sooner**. |
+| How large was the SOP training advantage? | Condition-median warm-fit speedups: FP16 **1.41–3.90×**, BF16 **1.60–4.15×**, IEEE FP32 **7.06–17.01×**. The paper-like BF16 e-means / FP16 Flash comparison gave **1.59–4.12×**. |
+| Where did Flash win on time? | Flowers / ResNet-18 / FP16 / k=32: **21.14 ms vs 23.28 ms**, Flash faster in all five seeds. At five passes each, Flash was faster in **80/80 FP16/BF16 pairs**, with different solution losses. |
+| Where did e-means miss the quality target? | Six Flowers/DINOv2 cases, all seed 12 across two k and three precisions, still missed at ten epochs. They repeat two initializations across precision modes. |
+| Who searched better at equal candidate budgets? | On SOP at 0.5% and 1% gallery budgets, Flash had higher median R@10 in **11/12 settings**. At 10%, settings split **6–6** and differences were small. Flowers had wins for both methods. |
+| What changed with the encoder? | Exact R@10: SOP **64.57% → 68.27%**; Flowers **93.53% → 100.00%**, ResNet-18 → DINOv2. These are fixed-query hit rates, not classification accuracies. |
+
+Warm-fit speedups exclude upload, warmup/compilation, feature extraction and index construction. Adding measured upload and CPU index construction reduced the SOP FP16/BF16 gains to about **1.03–1.32×**; build timing is indicative rather than a dedicated repeated benchmark. Target speedups exclude failed crossings, which remain in the counts. Independent test-loss differences are usually small; lower clustering loss does not guarantee higher retrieval recall.
+
+### Watch V2.1: the training advantage and a Flash timing win
+
+![Measured warm-fit comparison: e-means is faster on SOP, while Flash wins the small Flowers condition](docs/assets/animations/v2_1/v21_01_training_boundaries.gif)
+
+SOP / ResNet-18 / FP16 / k=1,024: median warm times **170.47 ms vs 43.66 ms**, Flash vs selected e-means. Flowers / ResNet-18 / FP16 / k=32 reverses the timing outcome. Medians of paired speedup ratios need not equal ratios of median times.
+
+### Watch V2.1: equal candidate budgets expose both winners
+
+![At the same 28-vector gallery budget, Flash wins the DINOv2 example and e-means wins the ResNet example](docs/assets/animations/v2_1/v21_02_equal_candidates.gif)
+
+The animation shows five-seed mean category R@10 at exactly 28 gallery distances per query. Centroid-routing costs are outside this count. It illustrates selected cases; all conditions remain in the report.
+
+### Watch V2.1: the encoder changes retrieval quality
+
+![Exact search compares ResNet-18 and DINOv2 on the same held-out images within each dataset](docs/assets/animations/v2_1/v21_03_encoders.gif)
+
+Exact flat search removes clustering from this comparison. Flowers' 100% R@10 means one relevant category match among ten results for each of 510 queries. Architecture, pretraining and preprocessing change together; pretraining-image overlap has not been audited.
+
+### Watch V2.1: a common latency ceiling can favor either index
+
+![Two calibrated latency examples show an e-means recall win and a Flash recall win, with limitations](docs/assets/animations/v2_1/v21_04_latency_ceilings.gif)
+
+Both methods met held-out p95 ceilings in **112/120 pairs at 0.10 ms**, **116/120 at 0.25 ms**, and **120/120 at 0.50 ms**. A common ceiling permits different observed latencies. The selected examples depend on the nprobe grid, calibration headroom and laptop timing variation; failed deadlines remain visible.
+
+[Complete V2.1 findings and all technical details](experiments/v2_1/analysis/DETAILED_FINDINGS.md) · [All 24 training conditions and search tables](experiments/v2_1/results/REPORT.md) · [Protocol](experiments/v2_1/PROTOCOL.md) · [Current experiment instructions](experiments/v2_1/README.md)
+
+### Run any version without completing another
+
+Use an existing Python 3.10 installation. The standalone launcher creates its own project-local uv environment and downloads only requested assets. The supported GPU path is Windows + NVIDIA; no system Python packages or CUDA toolkit are installed.
+
+```powershell
+# Offline checks: no images, checkpoint or earlier experiment outputs needed.
+.\scripts\reproduce.ps1 -Experiment v2_1 -Stage check
+
+# Real Flowers/ResNet smoke: seven fresh fits and one retrieval pair, detached.
+.\scripts\reproduce.ps1 -Experiment v2_1 -Stage all -Profile smoke `
+    -Dataset flowers102 -Encoder resnet18 -Detached
+
+# Full crossed V2.1 grid, detached. Run timed campaigns one at a time.
+.\scripts\reproduce.ps1 -Experiment v2_1 -Stage all -Profile full -Detached
+```
+
+V1, V2 and the budget comparison have independent entry points through the same launcher. Each version and dataset/encoder cell prepares its own prerequisites. Fixed source-row protocols replace dependencies on earlier runs' output files; the budget reproduction fits its own centers at the published selected budgets. New outputs go to `results/reproductions/`, preserving published measurements.
+
+[Fresh-checkout setup, independent commands and data sizes](docs/REPRODUCING.md) · [Clean-copy validation record](reproduce/validation/clean_checkout.json) · [Real-data smoke report](reproduce/validation/flowers_smoke_report.md)
+
+### Media, release contents and limits
+
+All **12 clips** remain available: four V1, four V2 and four V2.1. [The gallery](docs/ANIMATIONS.md) links GIFs, 1080-square H.264 MP4s, posters and SRT/VTT captions. [V2.1 video: 60 seconds](publishing/media/v2_1/study_explainer_v21.mp4) · [All three versions: 168 seconds](publishing/media/study_explainer_v1_v2_v21.mp4).
+
+`dist/e-means-github.zip` contains the source, independent setup, protocols, all versions' reported findings and animations. `dist/e-means-evidence.zip` holds the larger per-query prediction archives; attach it as an optional GitHub release asset. Separate `dist/platforms/github/`, `medium/` and `linkedin/` folders each include their own media, with individual ZIPs alongside them. `dist/e-means-social-media.zip` combines all three platform folders. The existing Medium and LinkedIn drafts remain unchanged pending the final editorial update.
+
+These results come from one RTX 3060 laptop setup and two fixed datasets. Five optimizer seeds quantify initialization sensitivity, not broad dataset/hardware replication. Flowers changes domain and scale together and is small enough for timing overhead to matter. V2.1 adds no new long-tail intervention; V1/V2 retain that evidence. The findings support faster convergence on SOP without reproducing a general 10–45× claim on these workloads.
+
+**Licensing:** the project license is pending the owner's choice. Upstream dependencies, source snapshots, datasets and checkpoints retain their respective terms; see [third-party notices](THIRD_PARTY_NOTICES.md). No open-source license has been added to the original project code yet.

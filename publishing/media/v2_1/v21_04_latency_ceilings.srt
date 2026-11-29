@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:07,500
+At a 0.10 millisecond p95 ceiling, products with ResNet-18, FP16 and 256 clusters favored e-means by a median paired 8.17 percentage points. More buckets fit the allowance.
+
+2
+00:00:07,500 --> 00:00:15,000
+At a 0.25 millisecond p95 ceiling, products with DINOv2, FP16 and 1,024 clusters favored Flash by 2.23 points. Each index chooses how many buckets fit the time budget.

@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "faiss": "1.16.0",
+  "strict_per_query_caps_checked": 36,
+  "all_gallery_budget_matches_exact": true,
+  "missing_ids_masked": true,
+  "latency_selection_and_infeasibility_checked": true,
+  "checked_utc": "2026-11-29T12:01:20.164914+00:00"
+}

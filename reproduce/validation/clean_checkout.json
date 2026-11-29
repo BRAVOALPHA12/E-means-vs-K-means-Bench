@@ -1,0 +1,143 @@
+{
+  "status": "complete",
+  "checkout": ".cache/release-checkout-20261129-175401",
+  "software_package_cache_reused": true,
+  "prior_experiment_outputs_supplied": false,
+  "cases": [
+    {
+      "case": "v1_tests",
+      "status": "passed",
+      "seconds": 8.58,
+      "synthetic_fixture": false
+    },
+    {
+      "case": "v1_smoke",
+      "status": "passed",
+      "seconds": 8.03,
+      "synthetic_fixture": true
+    },
+    {
+      "case": "v21_fixture",
+      "status": "passed",
+      "seconds": 38.33,
+      "synthetic_fixture": true
+    },
+    {
+      "case": "v2_fixture",
+      "status": "passed",
+      "seconds": 82.27,
+      "synthetic_fixture": true
+    },
+    {
+      "case": "budget_fixture",
+      "status": "passed",
+      "seconds": 10.53,
+      "synthetic_fixture": true
+    },
+    {
+      "case": "v21_real_flowers",
+      "status": "passed",
+      "seconds": 161.86,
+      "synthetic_fixture": false
+    }
+  ],
+  "started_utc": "2026-11-29T17:54:01.624314+00:00",
+  "phase": "finished",
+  "updated_utc": "2026-11-29T17:56:42.973991+00:00",
+  "source_hashes": {
+    "README.md": "5b376314bb454cef84e0d19ffca93df56adf16e4727496d3b46ba9b59fc835fd",
+    "REPORT.md": "ccfd245fb5107184a51b506bb799acd0dbe690e04d0ac65399f9f28c6bc694c9",
+    ".gitignore": "addc458e776335cbfe5ca0ae165029b8b8908f5cb0bba941317860c19880a015",
+    "pyproject.toml": "aa49e6951b5040ece5631454dcc04a246e60b267d9f8f00c96b60813fcbfe154",
+    "uv.lock": "05cbd85493227c5f9df5e3c831de6c1255766536050bcf4b9679f98c071559c5",
+    "reproduce/assets.py": "4415ecc495129a70f2c7be8571cc04001e439ee4e25b3b9c65747f4d1d5bd9ba",
+    "reproduce/common.py": "f774077b7e8ca48269abe71d17b295318804e6f20d58909d37515f4a908bc4e1",
+    "reproduce/datasets.py": "b3fecb5bb30b2b10f59537a1753e550d952bb3882b23be1e83af139d540e8b35",
+    "reproduce/features.py": "aa0513755e2b1c912d6d437e7a05cb366324c203103b83884d459cd8b669219f",
+    "reproduce/fit_backend.py": "b786c1ca2a4bcbd38533efb2f1029c18b62069c005f4e72f4cd34910a5c50eba",
+    "reproduce/fixture.py": "7ee011d4b36dacc4c8cff22194cc7389c300ffdd720d893a187d24738f7fd3b5",
+    "reproduce/pyproject.toml": "fc9ab1b6104da29f510eb0e1e68bc41af3f498171ba9213f2e0c31f4a019ba98",
+    "reproduce/report.py": "086f6df975e3aeb9d32a6a6fbb814865b0327d8c7ca5800b86708d582a551c64",
+    "reproduce/run.py": "348f43607df7cf1dbaaf2f68d834e82facedb3baf004d370b4a3b6298cbcb79a",
+    "reproduce/search.py": "e40707b28b5d13d46869514179f84e45cca538a8d6cb03fbc98e10a0152ff0ff",
+    "reproduce/search_backend.py": "8caa3fa720605ca97bca3cf28f0ae18c31f8c4cc59a16ffe9a13d3308435a6e4",
+    "reproduce/sop_download.py": "05331c343392af0adf5491a621a3850e67ff141a8fcb9e5106735f6092f003d1",
+    "reproduce/test_protocol.py": "7ddf49285274ca8adc1a1347efc469137ec47d06b0d7a24e0255077468a5dda1",
+    "reproduce/training.py": "ceb91c35c9e336277c2e67b96f04e747f777ce182dd7aefe3d806e9591d5118b",
+    "reproduce/uv.lock": "099c809d4e30412ed58d44f76aa96ea97657499047d4b31fc2cd17ee1f603561",
+    "reproduce/protocols/budget.json": "a5444f6bc02ef01f6a9c900bb21a0d99ac2adc029679e7c5bbdf91c173154a16",
+    "reproduce/protocols/budget_selected.json": "2c249e422c6157477d35d97b06584a541e935b135cf9db252f5f4a837cc53bc4",
+    "reproduce/protocols/sop_budget_rows.npz": "ac11a22663ad081edb07be4c5530b97ef206adb98f24dbcead15b3852b257f70",
+    "reproduce/protocols/sop_v2_1_rows.npz": "10ab98ef8c10ad9e61fbe2663a27d7ccc628bb0f16768c6511185a521aa62604",
+    "reproduce/protocols/sop_v2_rows.npz": "f3b155af751a2b57096bd1fb8ed05afb8aefb8ccad2539471a44fc4ecd219e25",
+    "reproduce/protocols/v2.json": "263e5ebaac7af9693e3ff09a31d3c5f7b753c256ddd49a92b3dcabb43c199085",
+    "reproduce/protocols/v2_1.json": "8e07f780fc78aaa0f8826fab3077acf020be19b11348cd833fcff2363c6d0f3e",
+    "emeans_bench/curation.py": "d30088f09ad3c6aa9817d425eb0b92625de61dd1aca83c632b4e4101e2d34077",
+    "emeans_bench/datasets.py": "089b8842ac471bb3e3d54ed5aa5844e23ab507b32ae58c5c4f560229592622e6",
+    "emeans_bench/environment.py": "0f4cf77f13144c178f49da25a64dedfdf049d45a9c942e4bb432e966a45da813",
+    "emeans_bench/experiment.py": "27eb9cfb38f80cf6dbfb1ac78e6229694c7a5a8b08d6cffbc86d2ab29411dba1",
+    "emeans_bench/gpu.py": "9957b1f0c0a4782ab7ce8a71fcbb336e2c70da131a5a879a0975531521ee6312",
+    "emeans_bench/metrics.py": "f986e3e87664efd177627bde6e207347f5876b4b1888dd6c84be213c51dfd4ce",
+    "emeans_bench/report.py": "81fd3bb59f5d67c2f6a43bab5ca21e07a5ceaf1739f7d90d5a08a84607f20354",
+    "emeans_bench/vision.py": "3f0086d3fc1f5ec6df76e971e39fb2ea58a1236fa712bdc698d17dc1a3ba3571",
+    "emeans_bench/__init__.py": "b1ecd69525e1c3d24f7697dc7703c013a2d8eaae918b21ef10cfa431fe4e1d84",
+    "emeans_bench/__main__.py": "7222228a21df3002ad797fc7790c1d794d7535d0bd8fa5d8a17e99c33b1c0d62",
+    "tests/test_benchmark.py": "a0404e2d2f924e5713ee0578e9075f91c933b683a273d601cf8bc708254ce433",
+    "gpu/pyproject.toml": "1d41b54627986afedf2484a9846ac0db13dbe3f8ba8baa49cf6a97afe0a79c1d",
+    "gpu/uv.lock": "dcbb811d6eaa446d0752709f9cf461fa4da38b04210fc93aa0f7e4b630139ae0",
+    "scripts/uv.ps1": "aa7fd3285724eaa5a3170a93b3ee90721f1c06cf2a30e6a2949fc7d4c9cd0e6e",
+    "scripts/bootstrap.ps1": "805b1fa7770a52a408e9a8e3fe5aabd0d1b5678b5fefcafa4553f7afc007c97f",
+    "scripts/repro-env.ps1": "2af2c6939281da8c1f298725b0a4f63523dac83cd36c10ee87d1cf40be0d410f",
+    "scripts/bootstrap-repro.ps1": "a51e44de85e9998b470675db6f65c192aaa36543bbe90b63f484bbadaab9fd09",
+    "scripts/reproduce.ps1": "bae08a96e9e69258c4af8f6725ac0654e53fe31dc5e58d58396038c2473dd4cb"
+  },
+  "initial_state_verified_empty": true,
+  "verified_raw_asset_cache_reused": [
+    {
+      "file": "102flowers.tgz",
+      "published_md5_verified": "52808999861908f626f3c1f4e79d11fa"
+    },
+    {
+      "file": "imagelabels.mat",
+      "published_md5_verified": "e0620be6f572b9609742df49c70aed4d"
+    },
+    {
+      "file": "setid.mat",
+      "published_md5_verified": "a5357ecc9cb78c4bef273ce3793fc85c"
+    }
+  ],
+  "real_data_run": {
+    "dataset": "Flowers102",
+    "encoder": "ResNet-18",
+    "precision": "BF16",
+    "fits": 7,
+    "retrieval_pairs": 1,
+    "raw_asset_cache_used": true,
+    "images_extracted_into_clean_checkout": true,
+    "checkpoint_downloaded_into_clean_checkout": true,
+    "features_and_fits_computed_from_raw_inputs": true,
+    "feature_sha256": "fd59514f236e14520684bc0aa6eabd93d8c290a43cb51230a2684ec56bce1a8f",
+    "feature_sha256_matches_recorded_campaign": true
+  },
+  "finished_utc": "2026-11-29T17:59:24.824245+00:00",
+  "validated_source_updates": {
+    "scripts/reproduce.ps1": {
+      "sha256": "53fa1406d6aa793bcec6711e3bdb72e6122c04ed94e2aa936865cef652c060da",
+      "checks": [
+        {
+          "case": "relative",
+          "status": "passed"
+        },
+        {
+          "case": "absolute",
+          "status": "passed"
+        },
+        {
+          "case": "outside_rejected",
+          "status": "passed"
+        }
+      ],
+      "scope": "Targeted follow-up for output-path normalization; relative behavior is unchanged from the clean-copy pipeline."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:07,500
+Products, ResNet-18, FP16, 1,024 clusters: Flash took 170.47 milliseconds; selected e-means took 43.66. Median paired speedup: 3.90 times.
+
+2
+00:00:07,500 --> 00:00:15,000
+Flowers, ResNet-18, FP16, 32 clusters: Flash was faster in all five seeds. Across all conditions e-means reached 114 of 120 targets, and reached 101 sooner.
+
+3
+00:00:15,000 --> 00:00:22,500
+Flowers with DINOv2, BF16, 32 clusters: examining 28 gallery vectors per query favored Flash in all five seeds. Bars show mean category hit rate at ten.
+
+4
+00:00:22,500 --> 00:00:30,000
+Flowers with ResNet-18, FP16, 32 clusters: the same 28-candidate budget favored e-means in four of five seeds.
+
+5
+00:00:30,000 --> 00:00:37,500
+Exact product search: ResNet-18 reached 64.57 percent R at ten; DINOv2 reached 68.27 percent on the same fixed queries and gallery.
+
+6
+00:00:37,500 --> 00:00:45,000
+Exact flower-category search: 93.53 versus 100 percent R at ten. DINOv2 finds a same-category image among ten results for each of the 510 queries.
+
+7
+00:00:45,000 --> 00:00:52,500
+At a 0.10 millisecond p95 ceiling, products with ResNet-18, FP16 and 256 clusters favored e-means by a median paired 8.17 percentage points. More buckets fit the allowance.
+
+8
+00:00:52,500 --> 00:01:00,000
+At a 0.25 millisecond p95 ceiling, products with DINOv2, FP16 and 1,024 clusters favored Flash by 2.23 points. Each index chooses how many buckets fit the time budget.

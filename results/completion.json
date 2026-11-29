@@ -1,0 +1,22 @@
+{
+  "status": "completed",
+  "study_date": "2026-11-21",
+  "completed_studies": [
+    "cpu-general",
+    "gpu-native-general",
+    "gpu-triton-general",
+    "gpu-triton-scale",
+    "cpu-images",
+    "gpu-triton-images",
+    "curation"
+  ],
+  "completed_phases": [
+    "image_embedding_preparation",
+    "gpu_scale_extension",
+    "cpu_image_benchmark",
+    "gpu_image_benchmark",
+    "image_dataset_curation"
+  ],
+  "clustering_fits": 2970,
+  "curation_evaluations": 62
+}

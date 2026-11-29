@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:07,500
+Flowers with DINOv2, BF16, 32 clusters: examining 28 gallery vectors per query favored Flash in all five seeds. Bars show mean category hit rate at ten.
+
+2
+00:00:07,500 --> 00:00:15,000
+Flowers with ResNet-18, FP16, 32 clusters: the same 28-candidate budget favored e-means in four of five seeds.

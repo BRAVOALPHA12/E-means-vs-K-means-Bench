@@ -1,0 +1,85 @@
+.venv/
+.venv-gpu/
+.uv-cache/
+.tools/
+.cache/
+data/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+results/**/centroids/
+dist/
+results/background*.log
+results/background.pid
+results/background-status.json
+publishing/build-status.json
+publishing/*.log
+results/animation-status.json
+results/animation*.log
+results/animation.pid
+
+# Version 2 large/runtime outputs
+experiments/v2_flash/results/comparison/centroids/
+experiments/v2_flash/results/comparison/logs/
+experiments/v2_flash/results/comparison/*.pid
+experiments/v2_flash/results/comparison/*.log
+experiments/v2_flash/results/comparison/worker.lock
+publishing/media/v2/render-status.json
+
+# New runs and local release checks; measured public artifacts stay separate.
+results/reproductions/
+results/release-validation/
+archives/**/preserved-publications.zip
+archives/**/e-means-*.zip
+archives/media-copy-before-refresh/
+experiments/v2_1/results/retrieval/*.npz
+experiments/v2_budget/results/predictions/*.npz
+
+# All experiment folders: local worker output, fitted centers and partial writes.
+# Keep published tables, fit records, completed status receipts, initial centers,
+# source snapshots, row-index protocols and README media versioned.
+logs/
+centroids/
+*.log
+*.pid
+*.lock
+!uv.lock
+*.writing
+*.part
+*.tmp
+*.temp
+background-status.json
+animation-status.json
+build-status.json
+render-status.json
+download_status.json
+
+# Other local Python environments, caches and packaging/coverage artifacts.
+.venv-*/
+venv/
+*.pyo
+*.pyd
+.mypy_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+*.egg-info/
+/build/
+
+# Output directories used by the README's example commands.
+/results/my-*/
+/results/*-reproduction/
+
+# Editor/OS files and private environment settings; keep example configs.
+.vscode/
+.idea/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+Desktop.ini
+.env
+.env.*
+!.env.example
+!.env.sample

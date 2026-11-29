@@ -1,0 +1,23 @@
+{
+  "version": "v2",
+  "status": "passed",
+  "input": "official raw SOP metadata; no feature or fit inputs",
+  "splits": {
+    "sop": {
+      "fit": 53597,
+      "validation": 5954,
+      "natural_validation": 5954,
+      "evaluation": 3000,
+      "gallery": 57502,
+      "calibration": 0
+    },
+    "sop_long_tail": {
+      "fit": 50034,
+      "validation": 5558,
+      "natural_validation": 5954,
+      "evaluation": 3000,
+      "gallery": 57502,
+      "calibration": 0
+    }
+  }
+}

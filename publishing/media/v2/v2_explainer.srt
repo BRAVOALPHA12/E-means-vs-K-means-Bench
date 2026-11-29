@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:05,000
+FP16, natural product embeddings, 1,024 clusters. Flash uses 25 passes; e-means reaches the validation-loss target in a median 2 epochs.
+
+2
+00:00:05,000 --> 00:00:10,000
+Median warm GPU fit times: Flash 167.3 ms; e-means 44.4 ms. Median paired speedup: 3.74x.
+
+3
+00:00:10,000 --> 00:00:14,000
+E-means reached the target faster in all 60 paired cases. Uploads, warmup and scoring are excluded.
+
+4
+00:00:14,000 --> 00:00:18,000
+Compare both algorithms in FP16, BF16 and IEEE FP32 at the same validation-loss target.
+
+5
+00:00:18,000 --> 00:00:22,000
+FP16: Flash 167.3 ms, e-means 44.4 ms. BF16: Flash 181.8 ms, e-means 41.8 ms.
+
+6
+00:00:22,000 --> 00:00:25,000
+FP32: Flash 982.4 ms, e-means 60.9 ms. The larger ratio uses a slower FP32 baseline.
+
+7
+00:00:25,000 --> 00:00:28,000
+FP32 gave little consistent loss improvement. These are median warm GPU times, not end-to-end pipeline timings.
+
+8
+00:00:28,000 --> 00:00:31,500
+Search one index bucket: Flash finds a correct product in the top ten for 35.87% of queries, versus 34.81% with e-means. Flash wins all five seeds.
+
+9
+00:00:31,500 --> 00:00:35,000
+Searching four buckets raises product recall for both methods. The index lists can contain different numbers of images.
+
+10
+00:00:35,000 --> 00:00:38,500
+At 16 buckets, recall is similar: Flash 60.73%, e-means 60.92%.
+
+11
+00:00:38,500 --> 00:00:42,000
+Searching 64 buckets reduces misses further. Better clustering loss did not ensure better product search.
+
+12
+00:00:42,000 --> 00:00:46,000
+In the V1 isolated synthetic rare-group test, default revival lost the rare group; disabling revival preserved it.
+
+13
+00:00:46,000 --> 00:00:51,000
+In V2 long-tail product embeddings, disabling revival increased validation loss by 2.50% at 1,024 clusters and five BF16 epochs.
+
+14
+00:00:51,000 --> 00:00:56,000
+The datasets and metrics differ. All 20 V2 matched ablations had worse loss without revival; the earlier synthetic failure did not recur.

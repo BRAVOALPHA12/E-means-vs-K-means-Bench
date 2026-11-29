@@ -1,0 +1,20 @@
+I benchmarked e-means against k-means on a laptop with a 6 GB RTX 3060.
+
+The question: does the advantage survive outside large research GPU benchmarks—and what happens to rare groups?
+
+After {{TOTAL_FITS}} clustering fits and {{CURATION_COUNT}}, the answer is workload-dependent:
+
+→ Larger GPU case: {{SCALE_SPEEDUP}}x median training speedup and {{SCALE_REDUCTION}}% lower held-out loss for five e-means epochs versus 25 Lloyd iterations. This was a separate exploratory scale test.
+
+→ Rare-group stress case: default e-means had {{RARE_INCREASE}}% higher held-out loss than Lloyd with matched k-means++ starts. The revival ablation preserved the rare group.
+
+→ {{CURATION_SOCIAL}}
+
+The comparison uses shared starts, held-out evaluation, fixed seeds, CPU/GPU runs and project-local uv environments. GPU Lloyd is a shared-primitive reference, not Flash-KMeans. The rare-group mechanism was already documented; this is an independent evaluation.
+
+The useful outcome is a reproducible picture of where each method helps, with the losses included.
+
+📖 Full experiment and findings: {{MEDIUM_URL}}
+💻 Code, protocol and raw results: {{GITHUB_URL}}
+
+#MachineLearning #ComputerVision #OpenSource #FAISS

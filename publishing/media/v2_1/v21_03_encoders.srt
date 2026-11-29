@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:07,500
+Exact product search: ResNet-18 reached 64.57 percent R at ten; DINOv2 reached 68.27 percent on the same fixed queries and gallery.
+
+2
+00:00:07,500 --> 00:00:15,000
+Exact flower-category search: 93.53 versus 100 percent R at ten. DINOv2 finds a same-category image among ten results for each of the 510 queries.

@@ -1,0 +1,139 @@
+1
+00:00:00,000 --> 00:00:03,000
+Both methods start from the same centers on 2,000 points in two dimensions.
+
+2
+00:00:03,000 --> 00:00:07,000
+Lloyd computes means after reading all rows. e-means updates on mini-batches.
+
+3
+00:00:07,000 --> 00:00:12,000
+Same rows read, different update schedules: watch when the centers move.
+
+4
+00:00:12,000 --> 00:00:16,000
+A 0.6% rare-group share is below the nominal 1.25% revival cutoff.
+
+5
+00:00:16,000 --> 00:00:20,000
+Default revival reassigns the centroid. The ablation preserves it.
+
+6
+00:00:20,000 --> 00:00:26,000
+For this seed, keeping the rare group's center preserves the group.
+
+7
+00:00:26,000 --> 00:00:30,000
+Start from 5,000 frozen ResNet-18 embeddings of CIFAR-10 training images.
+
+8
+00:00:30,000 --> 00:00:34,000
+Keep 1,250 representatives without labels. These are real selected images.
+
+9
+00:00:34,000 --> 00:00:37,000
+Subsets reach about 81% test accuracy; full data reaches 84.5%.
+
+10
+00:00:37,000 --> 00:00:40,000
+Paired intervals do not show an e-means accuracy advantage.
+
+11
+00:00:40,000 --> 00:00:44,000
+One measured workload favors e-means; the rare-group case favors Lloyd.
+
+12
+00:00:44,000 --> 00:00:48,000
+1.28x median training speedup; the GPU baseline is a Lloyd reference.
+
+13
+00:00:48,000 --> 00:00:52,000
+Curation shows no clear accuracy advantage. All wins and losses remain available.
+
+14
+00:00:52,000 --> 00:00:57,000
+FP16, natural product embeddings, 1,024 clusters. Flash uses 25 passes; e-means reaches the validation-loss target in a median 2 epochs.
+
+15
+00:00:57,000 --> 00:01:02,000
+Median warm GPU fit times: Flash 167.3 ms; e-means 44.4 ms. Median paired speedup: 3.74x.
+
+16
+00:01:02,000 --> 00:01:06,000
+E-means reached the target faster in all 60 paired cases. Uploads, warmup and scoring are excluded.
+
+17
+00:01:06,000 --> 00:01:10,000
+Compare both algorithms in FP16, BF16 and IEEE FP32 at the same validation-loss target.
+
+18
+00:01:10,000 --> 00:01:14,000
+FP16: Flash 167.3 ms, e-means 44.4 ms. BF16: Flash 181.8 ms, e-means 41.8 ms.
+
+19
+00:01:14,000 --> 00:01:17,000
+FP32: Flash 982.4 ms, e-means 60.9 ms. The larger ratio uses a slower FP32 baseline.
+
+20
+00:01:17,000 --> 00:01:20,000
+FP32 gave little consistent loss improvement. These are median warm GPU times, not end-to-end pipeline timings.
+
+21
+00:01:20,000 --> 00:01:23,500
+Search one index bucket: Flash finds a correct product in the top ten for 35.87% of queries, versus 34.81% with e-means. Flash wins all five seeds.
+
+22
+00:01:23,500 --> 00:01:27,000
+Searching four buckets raises product recall for both methods. The index lists can contain different numbers of images.
+
+23
+00:01:27,000 --> 00:01:30,500
+At 16 buckets, recall is similar: Flash 60.73%, e-means 60.92%.
+
+24
+00:01:30,500 --> 00:01:34,000
+Searching 64 buckets reduces misses further. Better clustering loss did not ensure better product search.
+
+25
+00:01:34,000 --> 00:01:38,000
+In the V1 isolated synthetic rare-group test, default revival lost the rare group; disabling revival preserved it.
+
+26
+00:01:38,000 --> 00:01:43,000
+In V2 long-tail product embeddings, disabling revival increased validation loss by 2.50% at 1,024 clusters and five BF16 epochs.
+
+27
+00:01:43,000 --> 00:01:48,000
+The datasets and metrics differ. All 20 V2 matched ablations had worse loss without revival; the earlier synthetic failure did not recur.
+
+28
+00:01:48,000 --> 00:01:55,500
+Products, ResNet-18, FP16, 1,024 clusters: Flash took 170.47 milliseconds; selected e-means took 43.66. Median paired speedup: 3.90 times.
+
+29
+00:01:55,500 --> 00:02:03,000
+Flowers, ResNet-18, FP16, 32 clusters: Flash was faster in all five seeds. Across all conditions e-means reached 114 of 120 targets, and reached 101 sooner.
+
+30
+00:02:03,000 --> 00:02:10,500
+Flowers with DINOv2, BF16, 32 clusters: examining 28 gallery vectors per query favored Flash in all five seeds. Bars show mean category hit rate at ten.
+
+31
+00:02:10,500 --> 00:02:18,000
+Flowers with ResNet-18, FP16, 32 clusters: the same 28-candidate budget favored e-means in four of five seeds.
+
+32
+00:02:18,000 --> 00:02:25,500
+Exact product search: ResNet-18 reached 64.57 percent R at ten; DINOv2 reached 68.27 percent on the same fixed queries and gallery.
+
+33
+00:02:25,500 --> 00:02:33,000
+Exact flower-category search: 93.53 versus 100 percent R at ten. DINOv2 finds a same-category image among ten results for each of the 510 queries.
+
+34
+00:02:33,000 --> 00:02:40,500
+At a 0.10 millisecond p95 ceiling, products with ResNet-18, FP16 and 256 clusters favored e-means by a median paired 8.17 percentage points. More buckets fit the allowance.
+
+35
+00:02:40,500 --> 00:02:48,000
+At a 0.25 millisecond p95 ceiling, products with DINOv2, FP16 and 1,024 clusters favored Flash by 2.23 points. Each index chooses how many buckets fit the time budget.

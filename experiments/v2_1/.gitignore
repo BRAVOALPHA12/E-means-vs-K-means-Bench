@@ -1,0 +1,6 @@
+.cache/
+results/**/centroids/
+results/**/logs/
+results/**/*.log
+results/**/*.pid
+results/**/*.lock

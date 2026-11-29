@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:04,000
+Start from 5,000 frozen ResNet-18 embeddings of CIFAR-10 training images.
+
+2
+00:00:04,000 --> 00:00:08,000
+Keep 1,250 representatives without labels. These are real selected images.
+
+3
+00:00:08,000 --> 00:00:11,000
+Subsets reach about 81% test accuracy; full data reaches 84.5%.
+
+4
+00:00:11,000 --> 00:00:14,000
+Paired intervals do not show an e-means accuracy advantage.

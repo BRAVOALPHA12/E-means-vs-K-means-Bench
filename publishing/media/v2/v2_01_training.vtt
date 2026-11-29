@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+FP16, natural product embeddings, 1,024 clusters. Flash uses 25 passes; e-means reaches the validation-loss target in a median 2 epochs.
+
+00:00:05.000 --> 00:00:10.000
+Median warm GPU fit times: Flash 167.3 ms; e-means 44.4 ms. Median paired speedup: 3.74x.
+
+00:00:10.000 --> 00:00:14.000
+E-means reached the target faster in all 60 paired cases. Uploads, warmup and scoring are excluded.

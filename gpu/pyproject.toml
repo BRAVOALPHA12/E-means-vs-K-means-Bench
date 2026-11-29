@@ -1,0 +1,27 @@
+[project]
+name = "e-means-benchmark-gpu"
+version = "0.1.0"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "faiss-cpu==1.16.0", "numpy>=2.0,<2.3", "scipy>=1.14,<1.16",
+  "scikit-learn>=1.6,<1.8", "matplotlib>=3.9,<3.11", "psutil>=7,<8",
+  "threadpoolctl>=3.5,<4", "torch==2.9.1+cu128", "torchvision==0.24.1+cu128",
+  "pillow>=11,<12", "tzdata>=2025",
+]
+
+[project.optional-dependencies]
+triton = ["triton-windows>=3.5.0.post13,<3.6; sys_platform == 'win32'"]
+
+[tool.uv]
+package = false
+cache-dir = "../.uv-cache"
+python-downloads = "never"
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cuda" }
+torchvision = { index = "pytorch-cuda" }

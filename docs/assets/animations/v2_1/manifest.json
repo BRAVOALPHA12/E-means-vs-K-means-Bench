@@ -1,0 +1,65 @@
+{
+  "status": "complete",
+  "source_findings_sha256": "dfa57539875a8a8270a320482adc8055ad28b650ca1b44dea77b246bead205ce",
+  "source_overview_sha256": "8d1be39f7102448331bfc17aad3e8eb6ddd4892572df7becd60c6f1eb11c0525",
+  "renderer_sha256": "a1c1f012bb06b8b5abb7d2527cc8d22c0db49a1fee04a62ac3f917bc3f8855c3",
+  "assets": [
+    {
+      "name": "v21_01_training_boundaries",
+      "gif": "docs/assets/animations/v2_1/v21_01_training_boundaries.gif",
+      "mp4": "publishing/media/v2_1/v21_01_training_boundaries.mp4",
+      "poster": "docs/assets/animations/v2_1/v21_01_training_boundaries_poster.png",
+      "seconds": 15,
+      "gif_sha256": "c3591a9eee040e1c44cbb9678172183027f2ee922438c95a73632e14203a9756",
+      "mp4_sha256": "eea4218831394fa8d94b2b378a7dcf131c85a98d41ae73f518b6430ec1e98b75",
+      "gif_bytes": 186513,
+      "interpretation": "Animated reveal of completed measurements, not optimizer motion or elapsed-time playback."
+    },
+    {
+      "name": "v21_02_equal_candidates",
+      "gif": "docs/assets/animations/v2_1/v21_02_equal_candidates.gif",
+      "mp4": "publishing/media/v2_1/v21_02_equal_candidates.mp4",
+      "poster": "docs/assets/animations/v2_1/v21_02_equal_candidates_poster.png",
+      "seconds": 15,
+      "gif_sha256": "8fa1a676e378539cce79cb702ad9e8ecdb6585fb5a3e50c07c2fcb7168acf419",
+      "mp4_sha256": "87c915245ceceeefb333a7197ae1a954af1d65640813b2a9e8b0315a85329283",
+      "gif_bytes": 145829,
+      "interpretation": "Animated reveal of completed measurements, not optimizer motion or elapsed-time playback."
+    },
+    {
+      "name": "v21_03_encoders",
+      "gif": "docs/assets/animations/v2_1/v21_03_encoders.gif",
+      "mp4": "publishing/media/v2_1/v21_03_encoders.mp4",
+      "poster": "docs/assets/animations/v2_1/v21_03_encoders_poster.png",
+      "seconds": 15,
+      "gif_sha256": "d6f155b5ed0205e6ecca07a65f6cb761132f5512c19eadcd9928270f90b9bc15",
+      "mp4_sha256": "9f6fb352f9b38965aeb581bae5c201b0f5123f98df660660f8b9eb03113a26fe",
+      "gif_bytes": 169062,
+      "interpretation": "Animated reveal of completed measurements, not optimizer motion or elapsed-time playback."
+    },
+    {
+      "name": "v21_04_latency_ceilings",
+      "gif": "docs/assets/animations/v2_1/v21_04_latency_ceilings.gif",
+      "mp4": "publishing/media/v2_1/v21_04_latency_ceilings.mp4",
+      "poster": "docs/assets/animations/v2_1/v21_04_latency_ceilings_poster.png",
+      "seconds": 15,
+      "gif_sha256": "3daba5402c229a6b203a7fc880f8da45e07eedaacf1ef5891edb77dcb5889604",
+      "mp4_sha256": "d4b38b0516912620fcc78e2e500f8db66902a4cad9dff88a8b69053e7a474599",
+      "gif_bytes": 122026,
+      "interpretation": "Animated reveal of completed measurements, not optimizer motion or elapsed-time playback."
+    }
+  ],
+  "combined": [
+    {
+      "path": "publishing/media/v2_1/study_explainer_v21.mp4",
+      "seconds": 60,
+      "sha256": "21ae9b730119c6ae0459b6243497be348b1f522e0e8252bb832704dfa8369314"
+    },
+    {
+      "path": "publishing/media/study_explainer_v1_v2_v21.mp4",
+      "seconds": 168,
+      "sha256": "c56b255bb06f92273c4f0f0e9450b2c40fc260728be9eee2c345882b309e195d"
+    }
+  ],
+  "render_source": "docs/assets/animations/v2_1/render_source.py"
+}

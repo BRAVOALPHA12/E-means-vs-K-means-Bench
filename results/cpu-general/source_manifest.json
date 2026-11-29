@@ -1,0 +1,17 @@
+{
+  "capture": "after CPU general run; source included in workspace",
+  "sha256": {
+    "emeans_bench\\curation.py": "b850216b8bf252f28bdde5ba25b29a1344469216ce8d69715017a7af55b70db4",
+    "emeans_bench\\datasets.py": "f22d769b9351786e6250b996c6d75df6698faad322a997f27a09d87565c48b71",
+    "emeans_bench\\environment.py": "825edb24d6af849bdf34447746c77748f3c0beb471813c92aef3db1a9aef54a1",
+    "emeans_bench\\experiment.py": "e895b027b0d1c9a55edf851741196b6c67ef9b6bf7b4f8ac3dde9fbe520f3720",
+    "emeans_bench\\gpu.py": "9957b1f0c0a4782ab7ce8a71fcbb336e2c70da131a5a879a0975531521ee6312",
+    "emeans_bench\\metrics.py": "f986e3e87664efd177627bde6e207347f5876b4b1888dd6c84be213c51dfd4ce",
+    "emeans_bench\\report.py": "00f7cb53736b54b2ef6c8c51baaae3156587f969b81c2894ad6e6a6d166365cb",
+    "emeans_bench\\vision.py": "3f0086d3fc1f5ec6df76e971e39fb2ea58a1236fa712bdc698d17dc1a3ba3571",
+    "emeans_bench\\__init__.py": "b1ecd69525e1c3d24f7697dc7703c013a2d8eaae918b21ef10cfa431fe4e1d84",
+    "emeans_bench\\__main__.py": "f7af4467a845c2f32a99a9704d758ef2161f2b3a5cc8406522076c6ac28707ce",
+    "pyproject.toml": "e851795c94393f42b658565229a862b94ca1b24de6a86ab0eb817cd3212f8c8d",
+    "uv.lock": "085b450c1cb494d8916e470cb1a3cebf11fdf9d56767d6dc0e9bb52d25351eef"
+  }
+}

@@ -1,0 +1,422 @@
+﻿[
+    {
+        "precision":  "fp16",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  10,
+        "crossing_epochs":  2.2
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  11,
+        "crossing_epochs":  2.6
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  12,
+        "crossing_epochs":  2.2
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  13,
+        "crossing_epochs":  5.0
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  14,
+        "crossing_epochs":  2.8
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  10,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  11,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  12,
+        "crossing_epochs":  1.8
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  13,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  14,
+        "crossing_epochs":  1.8
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  10,
+        "crossing_epochs":  2.2
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  11,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  12,
+        "crossing_epochs":  1.6
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  13,
+        "crossing_epochs":  5.0
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  14,
+        "crossing_epochs":  2.4
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  10,
+        "crossing_epochs":  1.8
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  11,
+        "crossing_epochs":  1.8
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  12,
+        "crossing_epochs":  2.6
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  13,
+        "crossing_epochs":  1.8
+    },
+    {
+        "precision":  "fp16",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  14,
+        "crossing_epochs":  1.6
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  10,
+        "crossing_epochs":  1.4
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  11,
+        "crossing_epochs":  2.2
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  12,
+        "crossing_epochs":  2.6
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  13,
+        "crossing_epochs":  5.0
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  14,
+        "crossing_epochs":  2.8
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  10,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  11,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  12,
+        "crossing_epochs":  1.6
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  13,
+        "crossing_epochs":  1.8
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  14,
+        "crossing_epochs":  1.8
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  10,
+        "crossing_epochs":  2.2
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  11,
+        "crossing_epochs":  1.6
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  12,
+        "crossing_epochs":  2.2
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  13,
+        "crossing_epochs":  3.0
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  14,
+        "crossing_epochs":  1.8
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  10,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  11,
+        "crossing_epochs":  2.2
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  12,
+        "crossing_epochs":  2.4
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  13,
+        "crossing_epochs":  1.8
+    },
+    {
+        "precision":  "bf16",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  14,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  10,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  11,
+        "crossing_epochs":  2.8
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  12,
+        "crossing_epochs":  2.4
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  13,
+        "crossing_epochs":  4.0
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "natural",
+        "k":  256,
+        "seed":  14,
+        "crossing_epochs":  2.8
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  10,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  11,
+        "crossing_epochs":  2.4
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  12,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  13,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "natural",
+        "k":  1024,
+        "seed":  14,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  10,
+        "crossing_epochs":  2.6
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  11,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  12,
+        "crossing_epochs":  2.4
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  13,
+        "crossing_epochs":  3.0
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "category_long_tail",
+        "k":  256,
+        "seed":  14,
+        "crossing_epochs":  2.2
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  10,
+        "crossing_epochs":  2.0
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  11,
+        "crossing_epochs":  1.8
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  12,
+        "crossing_epochs":  2.2
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  13,
+        "crossing_epochs":  1.8
+    },
+    {
+        "precision":  "fp32",
+        "workload":  "category_long_tail",
+        "k":  1024,
+        "seed":  14,
+        "crossing_epochs":  1.8
+    }
+]

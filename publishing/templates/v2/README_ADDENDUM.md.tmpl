@@ -1,0 +1,98 @@
+## Version 2 addendum: official Flash-KMeans and product-image search
+
+V2 extends the V1 results above. It compares **official Flash-KMeans 0.3.1** with
+**official FAISS 1.16.0 e-means** on a new application: finding matching products in
+Stanford Online Products. V1's GPU baseline was a local Lloyd reference, so the two
+versions' speedup numbers describe different comparisons.
+
+**{{V2_FITS}} fit configurations · {{V2_INDEXES}} search indexes · 3 precisions · 5 paired seeds**
+
+### What each method did better
+
+| Question | What our measurements support |
+|---|---|
+| Who reached the Flash@25 validation-loss target sooner? | **E-means in all 60/60 paired cases.** Median warm-fit speedups: FP16 **{{FP16_RANGE}}**, BF16 **{{BF16_RANGE}}**, IEEE FP32 **{{FP32_RANGE}}** across the four workload/cluster settings. |
+| Who completed equal numbers of low-precision passes sooner? | **Flash-KMeans in all 200/200 FP16/BF16 same-pass comparisons.** The solutions had different loss; equal passes are a different comparison from equal quality. |
+| Who found more matching products when searching very few buckets? | **Flash in several conditions.** Natural workload, FP16, k=1,024, one bucket: **{{FLASH_R10}}% vs {{EMEANS_R10}}%** mean product recall@10; Flash won all five seeds. |
+| Who had better product search overall? | **No clear general winner.** At 16 buckets, mean e-means recall differences ranged from −0.15 to +0.31 percentage points; 11/12 pointwise seed-bootstrap intervals included zero. |
+| Did FP32 consistently improve loss? | **No.** Fixed-budget group-mean differences between precisions stayed below 0.08%; large FP32 speedup ratios used a slower FP32 baseline. |
+| Did disabling revival help the V2 rare-category case? | **No.** It worsened loss in all 20 matched five-epoch BF16 ablations. V1's isolated synthetic failure remains a separate, valid finding. |
+
+The measured contribution is a reproducible picture of **training efficiency versus
+application quality**, including the settings where Flash wins. It is an external
+benchmark on one dataset and laptop, rather than a new clustering algorithm or an
+upstream-accepted contribution. See [community scope](docs/COMMUNITY_CONTRIBUTION.md).
+
+### Watch V2: cheaper training to the same target
+
+![Measured FP16 training comparison: e-means reaches the target with a median two epochs and a 3.74x paired warm-fit speedup](docs/assets/animations/v2/v2_01_training.gif)
+
+Natural workload, k=1,024: median warm times **167.3 ms for Flash@25** and **44.4 ms
+for e-means**. Speedup is the median of paired ratios, not the ratio of those medians.
+Animation reveals completed measurements; playback is not training time. Uploads,
+warmup, budget-search cost and scoring are excluded from the warm-fit speedup.
+
+### Watch V2: a real Flash-KMeans search win
+
+![Searching one bucket favors Flash product recall; searching more buckets narrows the difference](docs/assets/animations/v2/v2_03_search_tradeoff.gif)
+
+Recall means that a correct product appears among the first ten results. Both indexes
+use the same queries/gallery and FP32 vectors. Equal bucket counts can scan different
+numbers of candidate images. Lower clustering MSE did not guarantee higher product recall.
+
+| V2 experiment | Setup |
+|---|---|
+| Features | 120,053 images; frozen ImageNet ResNet-18; normalized 512D FP32 vectors |
+| Natural clustering split | 53,597 fitting images; 5,954 validation images |
+| Long-tail training | Retain 5% of one supercategory; keep the same test queries/gallery |
+| Search | 3,000 queries; 57,502 gallery images; test product identities absent from training |
+| Precision | FP16 → BF16 → IEEE FP32, with both algorithms in every phase; TF32 off |
+| Initialization | Identical source rows for both methods, every precision and budget |
+| Selection | First independently trained e-means budget meeting paired Flash@25 validation MSE |
+| Downstream index | FAISS CPU IVF-Flat, supplied centroids, no retraining, four CPU threads |
+
+At a fixed five-epoch budget, e-means had **0.20–0.79% lower validation MSE** than
+Flash@25 across condition averages, with lower loss in all 60 matched cases. This
+is a small quality gain alongside a larger reduction in training work. Including
+index construction reduced FP16/BF16 fit-plus-build gains to roughly **1.09–1.43x**;
+embedding extraction was shared preprocessing and took about ten minutes.
+
+The paper-like **BF16 e-means vs FP16 Flash** comparison gave **{{PAPER_RANGE}}**
+median warm-fit speedups. Our laptop workload does not reproduce the paper's 10–45x
+headline under its original conditions: we use smaller data and RTX 3060/Triton,
+rather than H100/CuTe. The large FP32 control ratios should not be presented as that
+reproduction.
+
+[V2 full report and four scientific figures](experiments/v2_flash/analysis/REPORT.md)
+· [Paired training results](experiments/v2_flash/analysis/paired_crossings.csv)
+· [Paired search results](experiments/v2_flash/analysis/paired_search.csv)
+· [Independent integrity audit](experiments/v2_flash/analysis/audit.json)
+· [Frozen campaign source](experiments/v2_flash/results/comparison/source_snapshot.zip)
+· [V2 protocol](experiments/v2_flash/PROTOCOL.md)
+
+The [animation gallery](docs/ANIMATIONS.md#version-2-addendum) also includes precision
+and revival explanations, static posters and captions. Attach the
+[56-second V2 video](publishing/media/v2/v2_explainer.mp4), or the
+[108-second V1 + V2 video](publishing/media/study_explainer_v1_v2.mp4), to a social post.
+
+### Rebuild the addendum and media
+
+All media dependencies are already locked in the project-local uv environment.
+
+```powershell
+.\scripts\uv.ps1 sync --frozen --extra vision --extra media --group dev --python python
+.\scripts\uv.ps1 run --frozen --extra vision --extra media python scripts/build_animations_v2.py
+.\scripts\uv.ps1 run --frozen --extra vision --extra media python scripts/build_publication_v2.py
+```
+
+No benchmark is rerun by these publication commands. Frozen original V1 files and
+publication bundles remain in `archives/v1-2026-11-21/`; V2's measured source and raw
+results remain under `experiments/v2_flash/results/comparison/`. Environments, caches,
+downloaded images and large centroid arrays are excluded from the GitHub upload bundle.
+
+To reproduce the benchmark in a fresh output directory without changing the completed
+campaign, follow [V2 setup](experiments/v2_flash/README.md), then run:
+
+```powershell
+.\experiments\v2_flash\start-comparison.ps1 -ResultsDirectory results\v2-reproduction
+```

@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "phase": "finished",
+  "started_utc": "2026-11-29T12:01:20.103477+00:00",
+  "completed_pairs": 60,
+  "total_pairs": 60,
+  "updated_utc": "2026-11-29T12:40:47.958677+00:00",
+  "worker_pid": 33004,
+  "active_pair": null,
+  "setting": "nprobe=64",
+  "elapsed_seconds": 2367.859186699963,
+  "finished_utc": "2026-11-29T12:40:47.958677+00:00",
+  "publication_files_unchanged": true,
+  "report": "E:\\E-means\\experiments\\v2_budget\\results\\REPORT.md"
+}

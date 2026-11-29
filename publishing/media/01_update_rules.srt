@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:03,000
+Both methods start from the same centers on 2,000 points in two dimensions.
+
+2
+00:00:03,000 --> 00:00:07,000
+Lloyd computes means after reading all rows. e-means updates on mini-batches.
+
+3
+00:00:07,000 --> 00:00:12,000
+Same rows read, different update schedules: watch when the centers move.

@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:04,000
+In the V1 isolated synthetic rare-group test, default revival lost the rare group; disabling revival preserved it.
+
+2
+00:00:04,000 --> 00:00:09,000
+In V2 long-tail product embeddings, disabling revival increased validation loss by 2.50% at 1,024 clusters and five BF16 epochs.
+
+3
+00:00:09,000 --> 00:00:14,000
+The datasets and metrics differ. All 20 V2 matched ablations had worse loss without revival; the earlier synthetic failure did not recur.

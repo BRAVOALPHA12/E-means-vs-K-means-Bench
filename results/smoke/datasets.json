@@ -1,0 +1,68 @@
+[
+  {
+    "name": "rare_isolated_8d",
+    "k": 8,
+    "dimension": 8,
+    "train_rows": 20000,
+    "validation_rows": 5000,
+    "test_rows": 5000,
+    "train_class_counts": [
+      2846,
+      2839,
+      2839,
+      2839,
+      2839,
+      2839,
+      2839,
+      120
+    ],
+    "sha256": "01adf183ab944ac615d51307dd015ce7cb4830ea7dd750c5e96ba0c6fd867ffb",
+    "file": "data\\prepared\\rare_isolated_8d.npz",
+    "source": "synthetic Gaussian mixture",
+    "data_seed": 20261121,
+    "kind": "rare",
+    "weights": [
+      0.142,
+      0.142,
+      0.142,
+      0.142,
+      0.142,
+      0.142,
+      0.142,
+      0.006
+    ],
+    "rare_classes": [
+      7
+    ]
+  },
+  {
+    "name": "tiny_4d",
+    "k": 6,
+    "dimension": 4,
+    "train_rows": 240,
+    "validation_rows": 2000,
+    "test_rows": 2000,
+    "train_class_counts": [
+      40,
+      40,
+      40,
+      40,
+      40,
+      40
+    ],
+    "sha256": "bad28768c35a3b7e2878d817f8ef3e2d3604ed6483ef0ef0e217aee0169cb474",
+    "file": "data\\prepared\\tiny_4d.npz",
+    "source": "synthetic Gaussian mixture",
+    "data_seed": 20261121,
+    "kind": "balanced",
+    "weights": [
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "rare_classes": []
+  }
+]

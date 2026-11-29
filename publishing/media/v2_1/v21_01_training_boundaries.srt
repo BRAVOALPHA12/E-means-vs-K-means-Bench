@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:07,500
+Products, ResNet-18, FP16, 1,024 clusters: Flash took 170.47 milliseconds; selected e-means took 43.66. Median paired speedup: 3.90 times.
+
+2
+00:00:07,500 --> 00:00:15,000
+Flowers, ResNet-18, FP16, 32 clusters: Flash was faster in all five seeds. Across all conditions e-means reached 114 of 120 targets, and reached 101 sooner.

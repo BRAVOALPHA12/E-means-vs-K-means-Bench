@@ -1,0 +1,13 @@
+V2 ADDENDUM — official Flash-KMeans + product-image search
+
+I kept V1 and added {{V2_FITS}} fits plus {{V2_INDEXES}} search indexes on Stanford Online Products, across FP16, BF16 and IEEE FP32.
+
+Where e-means won: faster to the paired Flash@25 validation-loss target in all 60 cases. Median warm-fit speedups across conditions: {{FP16_RANGE}} FP16; {{BF16_RANGE}} BF16.
+
+Where Flash won: faster at equal FP16/BF16 pass counts (200/200 comparisons), and better product recall in several searches with very few buckets. One FP16 example: {{FLASH_R10}}% vs {{EMEANS_R10}}% recall@10; Flash won all five seeds.
+
+Overall search quality was similar. Large FP32 ratios used a slower baseline, with little consistent loss improvement. Faster cluster training did not ensure better product search.
+
+The contribution: two reproducible experiments, explicit precision controls, raw evidence and both methods' wins. One dataset/laptop; five optimizer seeds. Eight animations explain V1 + V2.
+
+Reproduce it on your GPU, or contribute another dataset through the same protocol.

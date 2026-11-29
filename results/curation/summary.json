@@ -1,0 +1,646 @@
+{
+  "groups": [
+    {
+      "dataset": "cifar10_resnet18",
+      "fraction": 0.1,
+      "method": "emeans",
+      "n": 5,
+      "test_accuracy": {
+        "median": 0.786,
+        "ci_low": 0.778,
+        "ci_high": 0.7925,
+        "n": 5
+      },
+      "test_balanced_accuracy": {
+        "median": 0.7859999999999999,
+        "ci_low": 0.778,
+        "ci_high": 0.7925,
+        "n": 5
+      },
+      "test_rare_recall": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "selection_seconds": {
+        "median": 0.07569109997712076,
+        "ci_low": 0.07321900001261383,
+        "ci_high": 0.0871218999964185,
+        "n": 5
+      },
+      "pipeline_seconds": {
+        "median": 0.1871817999635823,
+        "ci_low": 0.1765830000222195,
+        "ci_high": 0.2086708999995608,
+        "n": 5
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18",
+      "fraction": 0.1,
+      "method": "lloyd",
+      "n": 5,
+      "test_accuracy": {
+        "median": 0.7855,
+        "ci_low": 0.773,
+        "ci_high": 0.7985,
+        "n": 5
+      },
+      "test_balanced_accuracy": {
+        "median": 0.7855,
+        "ci_low": 0.773,
+        "ci_high": 0.7985,
+        "n": 5
+      },
+      "test_rare_recall": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "selection_seconds": {
+        "median": 0.07207419999758713,
+        "ci_low": 0.0701291999721434,
+        "ci_high": 0.08470680000027642,
+        "n": 5
+      },
+      "pipeline_seconds": {
+        "median": 0.1850556000135839,
+        "ci_low": 0.16435109998565167,
+        "ci_high": 0.25496260001091287,
+        "n": 5
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18",
+      "fraction": 0.1,
+      "method": "random",
+      "n": 5,
+      "test_accuracy": {
+        "median": 0.7795,
+        "ci_low": 0.774,
+        "ci_high": 0.785,
+        "n": 5
+      },
+      "test_balanced_accuracy": {
+        "median": 0.7795,
+        "ci_low": 0.774,
+        "ci_high": 0.785,
+        "n": 5
+      },
+      "test_rare_recall": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "selection_seconds": {
+        "median": 0.00013990001752972603,
+        "ci_low": 5.91999851167202e-05,
+        "ci_high": 0.0001568000006955117,
+        "n": 5
+      },
+      "pipeline_seconds": {
+        "median": 0.11258950000046752,
+        "ci_low": 0.09476219999487512,
+        "ci_high": 0.14804350002668798,
+        "n": 5
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18",
+      "fraction": 0.25,
+      "method": "emeans",
+      "n": 5,
+      "test_accuracy": {
+        "median": 0.812,
+        "ci_low": 0.8095,
+        "ci_high": 0.819,
+        "n": 5
+      },
+      "test_balanced_accuracy": {
+        "median": 0.812,
+        "ci_low": 0.8095000000000001,
+        "ci_high": 0.8190000000000002,
+        "n": 5
+      },
+      "test_rare_recall": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "selection_seconds": {
+        "median": 0.14230259996838868,
+        "ci_low": 0.1047559000144247,
+        "ci_high": 0.15248609997797757,
+        "n": 5
+      },
+      "pipeline_seconds": {
+        "median": 0.3404191000154242,
+        "ci_low": 0.2993914000107907,
+        "ci_high": 0.37307460003648885,
+        "n": 5
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18",
+      "fraction": 0.25,
+      "method": "lloyd",
+      "n": 5,
+      "test_accuracy": {
+        "median": 0.8165,
+        "ci_low": 0.8035,
+        "ci_high": 0.818,
+        "n": 5
+      },
+      "test_balanced_accuracy": {
+        "median": 0.8165000000000001,
+        "ci_low": 0.8035,
+        "ci_high": 0.818,
+        "n": 5
+      },
+      "test_rare_recall": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "selection_seconds": {
+        "median": 0.1629518999834545,
+        "ci_low": 0.10802919999696314,
+        "ci_high": 0.1788531000202056,
+        "n": 5
+      },
+      "pipeline_seconds": {
+        "median": 0.35713440002291463,
+        "ci_low": 0.30200980001245625,
+        "ci_high": 0.3663968000328168,
+        "n": 5
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18",
+      "fraction": 0.25,
+      "method": "random",
+      "n": 5,
+      "test_accuracy": {
+        "median": 0.811,
+        "ci_low": 0.803,
+        "ci_high": 0.8165,
+        "n": 5
+      },
+      "test_balanced_accuracy": {
+        "median": 0.8109999999999999,
+        "ci_low": 0.8030000000000002,
+        "ci_high": 0.8165000000000001,
+        "n": 5
+      },
+      "test_rare_recall": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "selection_seconds": {
+        "median": 0.00013770000077784061,
+        "ci_low": 9.370001498609781e-05,
+        "ci_high": 0.00014069999451749027,
+        "n": 5
+      },
+      "pipeline_seconds": {
+        "median": 0.19987709997803904,
+        "ci_low": 0.16985640002531,
+        "ci_high": 0.2134790999989491,
+        "n": 5
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18",
+      "fraction": 1.0,
+      "method": "full",
+      "n": 1,
+      "test_accuracy": {
+        "median": 0.845,
+        "ci_low": 0.845,
+        "ci_high": 0.845,
+        "n": 1
+      },
+      "test_balanced_accuracy": {
+        "median": 0.8450000000000001,
+        "ci_low": 0.8450000000000001,
+        "ci_high": 0.8450000000000001,
+        "n": 1
+      },
+      "test_rare_recall": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "selection_seconds": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 1
+      },
+      "pipeline_seconds": {
+        "median": 1.3235915999975987,
+        "ci_low": 1.3235915999975987,
+        "ci_high": 1.3235915999975987,
+        "n": 1
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18_longtail_balanced_test",
+      "fraction": 0.1,
+      "method": "emeans",
+      "n": 5,
+      "test_accuracy": {
+        "median": 0.3925,
+        "ci_low": 0.362,
+        "ci_high": 0.404,
+        "n": 5
+      },
+      "test_balanced_accuracy": {
+        "median": 0.39249999999999996,
+        "ci_low": 0.362,
+        "ci_high": 0.404,
+        "n": 5
+      },
+      "test_rare_recall": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 5
+      },
+      "selection_seconds": {
+        "median": 0.05276859996956773,
+        "ci_low": 0.04266000000643544,
+        "ci_high": 0.061334700003499165,
+        "n": 5
+      },
+      "pipeline_seconds": {
+        "median": 0.10860380000667647,
+        "ci_low": 0.08645370000158437,
+        "ci_high": 0.11568650000845082,
+        "n": 5
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18_longtail_balanced_test",
+      "fraction": 0.1,
+      "method": "lloyd",
+      "n": 5,
+      "test_accuracy": {
+        "median": 0.3755,
+        "ci_low": 0.3195,
+        "ci_high": 0.4065,
+        "n": 5
+      },
+      "test_balanced_accuracy": {
+        "median": 0.3755,
+        "ci_low": 0.3195,
+        "ci_high": 0.4065,
+        "n": 5
+      },
+      "test_rare_recall": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 5
+      },
+      "selection_seconds": {
+        "median": 0.035685200011357665,
+        "ci_low": 0.02538569999160245,
+        "ci_high": 0.04585249998490326,
+        "n": 5
+      },
+      "pipeline_seconds": {
+        "median": 0.08973130001686513,
+        "ci_low": 0.08629050001036376,
+        "ci_high": 0.10582060000160709,
+        "n": 5
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18_longtail_balanced_test",
+      "fraction": 0.1,
+      "method": "random",
+      "n": 5,
+      "test_accuracy": {
+        "median": 0.367,
+        "ci_low": 0.33,
+        "ci_high": 0.3815,
+        "n": 5
+      },
+      "test_balanced_accuracy": {
+        "median": 0.367,
+        "ci_low": 0.32999999999999996,
+        "ci_high": 0.38150000000000006,
+        "n": 5
+      },
+      "test_rare_recall": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 5
+      },
+      "selection_seconds": {
+        "median": 0.00010040000779554248,
+        "ci_low": 4.2100000428035855e-05,
+        "ci_high": 0.00011860000086016953,
+        "n": 5
+      },
+      "pipeline_seconds": {
+        "median": 0.05755880003562197,
+        "ci_low": 0.048807900020619854,
+        "ci_high": 0.06272250000620261,
+        "n": 5
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18_longtail_balanced_test",
+      "fraction": 0.25,
+      "method": "emeans",
+      "n": 5,
+      "test_accuracy": {
+        "median": 0.437,
+        "ci_low": 0.4155,
+        "ci_high": 0.453,
+        "n": 5
+      },
+      "test_balanced_accuracy": {
+        "median": 0.437,
+        "ci_low": 0.4154999999999999,
+        "ci_high": 0.453,
+        "n": 5
+      },
+      "test_rare_recall": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 5
+      },
+      "selection_seconds": {
+        "median": 0.03409480000846088,
+        "ci_low": 0.031053299986524507,
+        "ci_high": 0.08423059998312965,
+        "n": 5
+      },
+      "pipeline_seconds": {
+        "median": 0.12350580000202172,
+        "ci_low": 0.10147459994186647,
+        "ci_high": 0.17406799996388145,
+        "n": 5
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18_longtail_balanced_test",
+      "fraction": 0.25,
+      "method": "lloyd",
+      "n": 5,
+      "test_accuracy": {
+        "median": 0.422,
+        "ci_low": 0.393,
+        "ci_high": 0.437,
+        "n": 5
+      },
+      "test_balanced_accuracy": {
+        "median": 0.42200000000000004,
+        "ci_low": 0.39299999999999996,
+        "ci_high": 0.43699999999999994,
+        "n": 5
+      },
+      "test_rare_recall": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0075,
+        "n": 5
+      },
+      "selection_seconds": {
+        "median": 0.023507799982326105,
+        "ci_low": 0.02301360000274144,
+        "ci_high": 0.03590260000783019,
+        "n": 5
+      },
+      "pipeline_seconds": {
+        "median": 0.1123527999734506,
+        "ci_low": 0.10221569996792823,
+        "ci_high": 0.12234610001905821,
+        "n": 5
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18_longtail_balanced_test",
+      "fraction": 0.25,
+      "method": "random",
+      "n": 5,
+      "test_accuracy": {
+        "median": 0.4255,
+        "ci_low": 0.3995,
+        "ci_high": 0.449,
+        "n": 5
+      },
+      "test_balanced_accuracy": {
+        "median": 0.4255,
+        "ci_low": 0.39949999999999997,
+        "ci_high": 0.449,
+        "n": 5
+      },
+      "test_rare_recall": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 5
+      },
+      "selection_seconds": {
+        "median": 0.00010569998994469643,
+        "ci_low": 4.779998562298715e-05,
+        "ci_high": 0.00013020000187680125,
+        "n": 5
+      },
+      "pipeline_seconds": {
+        "median": 0.08884240000043064,
+        "ci_low": 0.07634079997660592,
+        "ci_high": 0.09487609995994717,
+        "n": 5
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18_longtail_balanced_test",
+      "fraction": 1.0,
+      "method": "full",
+      "n": 1,
+      "test_accuracy": {
+        "median": 0.524,
+        "ci_low": 0.524,
+        "ci_high": 0.524,
+        "n": 1
+      },
+      "test_balanced_accuracy": {
+        "median": 0.524,
+        "ci_low": 0.524,
+        "ci_high": 0.524,
+        "n": 1
+      },
+      "test_rare_recall": {
+        "median": 0.01,
+        "ci_low": 0.01,
+        "ci_high": 0.01,
+        "n": 1
+      },
+      "selection_seconds": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 1
+      },
+      "pipeline_seconds": {
+        "median": 0.22027020002133213,
+        "ci_low": 0.22027020002133213,
+        "ci_high": 0.22027020002133213,
+        "n": 1
+      }
+    }
+  ],
+  "paired": [
+    {
+      "dataset": "cifar10_resnet18",
+      "fraction": 0.1,
+      "emeans_vs": {
+        "lloyd": {
+          "accuracy_delta": {
+            "median": -0.0010000000000000009,
+            "ci_low": -0.013000000000000012,
+            "ci_high": 0.015499999999999958,
+            "n": 5
+          },
+          "selection_speedup": {
+            "median": 0.9732583071650868,
+            "ci_low": 0.8272799376568926,
+            "ci_high": 1.042459876006421,
+            "n": 5
+          }
+        },
+        "random": {
+          "accuracy_delta": {
+            "median": 0.006000000000000005,
+            "ci_low": 0.0,
+            "ci_high": 0.014499999999999957,
+            "n": 5
+          },
+          "selection_speedup": {
+            "median": 0.0016057962181205549,
+            "ci_low": 0.0007821261037904675,
+            "ci_high": 0.0020763811731449202,
+            "n": 5
+          }
+        }
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18",
+      "fraction": 0.25,
+      "emeans_vs": {
+        "lloyd": {
+          "accuracy_delta": {
+            "median": -0.0029999999999998916,
+            "ci_low": -0.008499999999999952,
+            "ci_high": 0.007000000000000006,
+            "n": 5
+          },
+          "selection_speedup": {
+            "median": 1.0821659534516979,
+            "ci_low": 0.8334319550262914,
+            "ci_high": 1.1729141216546033,
+            "n": 5
+          }
+        },
+        "random": {
+          "accuracy_delta": {
+            "median": 0.0030000000000000027,
+            "ci_low": -0.006000000000000005,
+            "ci_high": 0.009000000000000008,
+            "n": 5
+          },
+          "selection_speedup": {
+            "median": 0.0009676562537046373,
+            "ci_low": 0.0006222631713172081,
+            "ci_high": 0.001343122387360675,
+            "n": 5
+          }
+        }
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18_longtail_balanced_test",
+      "fraction": 0.1,
+      "emeans_vs": {
+        "lloyd": {
+          "accuracy_delta": {
+            "median": 0.0030000000000000027,
+            "ci_low": -0.013999999999999957,
+            "ci_high": 0.07400000000000001,
+            "n": 5
+          },
+          "selection_speedup": {
+            "median": 0.6762582299310146,
+            "ci_low": 0.5005254534221002,
+            "ci_high": 0.7475784504087793,
+            "n": 5
+          }
+        },
+        "random": {
+          "accuracy_delta": {
+            "median": 0.01100000000000001,
+            "ci_low": -0.014500000000000013,
+            "ci_high": 0.0635,
+            "n": 5
+          },
+          "selection_speedup": {
+            "median": 0.001891676538555069,
+            "ci_low": 0.0006863977556853467,
+            "ci_high": 0.002353492915621114,
+            "n": 5
+          }
+        }
+      }
+    },
+    {
+      "dataset": "cifar10_resnet18_longtail_balanced_test",
+      "fraction": 0.25,
+      "emeans_vs": {
+        "lloyd": {
+          "accuracy_delta": {
+            "median": 0.01050000000000001,
+            "ci_low": -0.02150000000000002,
+            "ci_high": 0.06,
+            "n": 5
+          },
+          "selection_speedup": {
+            "median": 0.7195862976296312,
+            "ci_low": 0.273221370942992,
+            "ci_high": 1.095817577656351,
+            "n": 5
+          }
+        },
+        "random": {
+          "accuracy_delta": {
+            "median": 0.010499999999999954,
+            "ci_low": -0.01200000000000001,
+            "ci_high": 0.044499999999999984,
+            "n": 5
+          },
+          "selection_speedup": {
+            "median": 0.0016626492054481327,
+            "ci_low": 0.0013629251252148056,
+            "ci_high": 0.004192791166584588,
+            "n": 5
+          }
+        }
+      }
+    }
+  ]
+}

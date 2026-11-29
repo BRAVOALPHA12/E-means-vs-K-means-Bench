@@ -1,0 +1,105 @@
+{
+  "started_utc": "2026-11-21T07:31:59.991808+00:00",
+  "plan": {
+    "study": "v2-sop-flash-2026-11-21",
+    "split_seed": 20261121,
+    "seeds": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "clusters": [
+      256,
+      1024
+    ],
+    "workloads": [
+      "natural",
+      "category_long_tail"
+    ],
+    "flash_iterations": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      25
+    ],
+    "emeans_epochs": [
+      1.0,
+      1.2,
+      1.4,
+      1.6,
+      1.8,
+      2.0,
+      2.2,
+      2.4,
+      2.6,
+      2.8,
+      3.0,
+      4.0,
+      5.0,
+      10.0
+    ],
+    "precisions_in_order": [
+      "fp16",
+      "bf16",
+      "fp32"
+    ],
+    "no_revival_epochs": 5.0,
+    "batch_law": "throughput",
+    "triton_f32_default": "ieee",
+    "validation_fraction": 0.1,
+    "rare_superclass": 1,
+    "rare_training_fraction": 0.05,
+    "query_count": 3000,
+    "nprobe": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "search_repeats": 3,
+    "search_threads": 4,
+    "embedding_batch_size": 64,
+    "embedding_workers": 2,
+    "embedding_model": "ResNet18_Weights.IMAGENET1K_V1",
+    "embedding_precision": "float32; TF32 off; no autocast",
+    "timing": "fresh process per fit; exact-shape warmup; CUDA synchronized wall time; median of 3 if first call under 2s, otherwise 1",
+    "selection": "first e-means budget meeting paired Flash@25 validation MSE; if none, record uncrossed and evaluate fixed maximum budget without a speedup claim"
+  },
+  "source_files": {
+    "check_flash.py": "9625b830ac17116fd70e2368b68e1b354211d12445b51e0f17ac78204fed3de0",
+    "comparison-detached.ps1": "25ee7d60575f2ad9483043fc914bd04b2e58ee02eb5801e24d3af4f7cf2fe06c",
+    "comparison_plan.json": "263e5ebaac7af9693e3ff09a31d3c5f7b753c256ddd49a92b3dcabb43c199085",
+    "download-detached.ps1": "076ce6f1c07f4861e18b1085e7c4762e1516d4aa30cbbd30e85ae78dbf8783e2",
+    "download_sop.py": "055dbb5232e5a84fcc6e7156e35307f702b4f2b68311a6c06eb1a5f004711f96",
+    "fit_one.py": "57415c18a4264b14792730860380ec65a98f77703f099805397329b07b3fb713",
+    "freeze_v1.py": "585c3378da60be21b2739124af4ee9332e571fb7fd24942e7401fc6ba7263169",
+    "preflight.py": "f6b5deed0c3ae4a624728b68f730e64a31885bcdafbea6a62fadd9852c3f9eb0",
+    "prepare_features.py": "84344c35ffb314589ab94f2b31834374811913f88e740885c4966198e05f978e",
+    "PROTOCOL.md": "12153e7223bbb8102a8b28d0393edee98ab6fce9d185b51531d5fe9e16175c8e",
+    "pyproject.toml": "fc9ab1b6104da29f510eb0e1e68bc41af3f498171ba9213f2e0c31f4a019ba98",
+    "README.md": "b50fadb240ac22e008c1b2fc8b65f13bd06bf2d1724dd2ec629eef4f5454311a",
+    "retrieval.py": "a8005bcaf5953fb92dba6d33430887bb21e0d5a023ec3736a5d193b34b4f5faa",
+    "run_comparison.py": "36e06b7aadae7027d9d718cf7decba0aa58ee0e1837b88d0c8784611bf1bdf48",
+    "start-comparison.ps1": "c4c7f0af25f3bb67253b8603fb9a15ecdbbd4f333c157eac2f1c7dbc1dc17ac9",
+    "study_common.py": "6109b57b6ad450ea6c7513d4e5e62a466f58606ee5850efbf48b2e805ad19b03",
+    "uv.lock": "099c809d4e30412ed58d44f76aa96ea97657499047d4b31fc2cd17ee1f603561",
+    "uv.ps1": "57083d68420d779d44cad373427dfa3fb8603a8ec81d74f5ec0256691595e8fd"
+  },
+  "packages": {
+    "torch": "2.9.1+cu128",
+    "torchvision": "0.24.1+cu128",
+    "flash-kmeans": "0.3.1",
+    "faiss-cpu": "1.16.0",
+    "triton-windows": "3.5.1.post24",
+    "numpy": "2.2.6"
+  },
+  "python": "3.10.0 (tags/v3.10.0:b494f59, Oct  4 2021, 19:00:18) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "dataset_receipt_sha256": "10fa31abc8c67491edcb7c83f0660c4ab199baabc967c618bf2fa3a0524e602a",
+  "fit_configurations": 1220,
+  "scope": "Application-scale RTX 3060/Triton study; not an H100/CuTe reproduction"
+}

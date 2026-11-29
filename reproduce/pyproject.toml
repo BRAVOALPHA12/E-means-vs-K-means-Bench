@@ -1,0 +1,37 @@
+[project]
+name = "e-means-flash-kmeans-v2"
+version = "0.1.0"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+  "faiss-cpu==1.16.0",
+  "flash-kmeans==0.3.1",
+  "numpy==2.2.6",
+  "scipy==1.15.3",
+  "scikit-learn==1.7.2",
+  "torch==2.9.1+cu128",
+  "torchvision==0.24.1+cu128",
+  "triton-windows==3.5.1.post24",
+  "pillow==11.3.0",
+  "gdown==5.2.0",
+  "tqdm>=4.67,<5",
+]
+
+[tool.uv]
+package = false
+cache-dir = "../../.uv-cache"
+python-downloads = "never"
+environments = ["sys_platform == 'win32'"]
+# Windows uses the compatible Triton distribution providing the same `triton` module.
+# Upstream Flash-KMeans source is not changed by this dependency substitution.
+exclude-dependencies = [
+  { package = { name = "flash-kmeans", version = "0.3.1" }, dependencies = ["triton"] },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cuda"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cuda" }
+torchvision = { index = "pytorch-cuda" }

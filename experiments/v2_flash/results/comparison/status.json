@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "phase": "finished",
+  "started_utc": "2026-11-21T07:32:00.023944+00:00",
+  "total_fits": 1220,
+  "completed_fits": 1220,
+  "updated_utc": "2026-11-21T09:22:39.259705+00:00",
+  "worker_pid": 12920,
+  "child_pid": 3728,
+  "child_log": "E:\\E-means\\experiments\\v2_flash\\results\\comparison\\logs\\category_long_tail_k1024_s14_emeans_bf16_no_revival_b5p0.log",
+  "embedding_progress": "E:\\E-means\\data\\v2\\stanford_online_products\\embedding_status.json",
+  "active_precision": "bf16",
+  "active_job": null,
+  "current_fit": {
+    "workload": "category_long_tail",
+    "k": 1024,
+    "seed": 14,
+    "precision": "bf16",
+    "method": "emeans_bf16_no_revival",
+    "budget": 5.0
+  },
+  "selected_indexes": 140,
+  "completed_indexes": 140,
+  "elapsed_seconds": 6639.438816599999,
+  "finished_utc": "2026-11-21T09:22:39.259705+00:00"
+}

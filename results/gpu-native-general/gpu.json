@@ -1,0 +1,17 @@
+{
+  "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "total_memory_bytes": 6441926656,
+  "compute_capability": [
+    8,
+    6
+  ],
+  "torch": "2.9.1+cu128",
+  "cuda_runtime": "12.8",
+  "assignment_backend": "native, shared upstream assignment primitive",
+  "e_means_class": "faiss.contrib.e_means.QuantizedEmeans(quantizer=None)",
+  "precision": "float32, TF32 disabled; no automatic BF16 conversion",
+  "lloyd": "local full-batch Lloyd reference with upstream exact assignment",
+  "empty_cluster_policy": "Lloyd retains empty centers; e-means uses recorded revival",
+  "timing": "CUDA synchronized wall time, data already on GPU; transfers recorded separately",
+  "limits": "Windows full-batch reference baseline; not Flash-KMeans. Does not reproduce paper speed claims. index_add reductions can vary slightly."
+}

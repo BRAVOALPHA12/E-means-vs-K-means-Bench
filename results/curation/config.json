@@ -1,0 +1,29 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "device": "cuda",
+  "gpu_backend": "triton",
+  "threads": 4,
+  "fractions": [
+    0.1,
+    0.25
+  ],
+  "lloyd_iterations": 25,
+  "emeans_epochs": 5,
+  "selection": "nearest final member per occupied cluster; random fill for empty clusters",
+  "initialization": "paired random training rows; k equals subset budget",
+  "labels": "unused during clustering/selection; used for downstream supervised linear probe",
+  "classifier": "LogisticRegression on frozen L2-normalized ResNet18 embeddings",
+  "regularization": "C in [0.1,1,10], selected on validation accuracy; smaller C breaks ties",
+  "test": "untouched balanced CIFAR10 split; no end-to-end image-model retraining",
+  "controls": [
+    "uniform random subset at identical budget",
+    "all training images"
+  ],
+  "timing": "selection includes initialization, transfers, clustering, representatives; pipeline also includes classifier grid fits. Cached embedding extraction excluded."
+}

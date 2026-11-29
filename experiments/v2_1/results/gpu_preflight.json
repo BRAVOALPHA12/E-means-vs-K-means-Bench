@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "encoders": {
+    "resnet18": {
+      "identity": {
+        "weights_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+        "encoder": "resnet18",
+        "transform": "ImageClassification(\n    crop_size=[224]\n    resize_size=[256]\n    mean=[0.485, 0.456, 0.406]\n    std=[0.229, 0.224, 0.225]\n    interpolation=InterpolationMode.BILINEAR\n)",
+        "output_dimension": 512,
+        "embedding_precision": "float32, TF32 off, no autocast, L2 normalization"
+      },
+      "batch_size": 64,
+      "planned_batch_peak_bytes": 494337024
+    },
+    "dinov2_s14": {
+      "identity": {
+        "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+        "source_revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8",
+        "source_zip_sha256": "04276715cddb29d45d05bff3a6fc132224dc27749b279ac98ad2ce4620e20d48",
+        "optional_xformers": "disabled",
+        "encoder": "dinov2_s14",
+        "transform": "Compose(\n    Resize(size=256, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    ToTensor()\n    Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])\n)",
+        "output_dimension": 384,
+        "embedding_precision": "float32, TF32 off, no autocast, L2 normalization"
+      },
+      "batch_size": 16,
+      "planned_batch_peak_bytes": 177815040
+    }
+  },
+  "precision_checks": [
+    "fp16",
+    "bf16",
+    "fp32"
+  ]
+}

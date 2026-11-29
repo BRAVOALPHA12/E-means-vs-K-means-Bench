@@ -1,0 +1,84 @@
+{
+  "status": "passed",
+  "scope": "GPU compatibility and correctness smoke check, not a benchmark",
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "capability": [
+      8,
+      6
+    ],
+    "torch": "2.9.1+cu128",
+    "cuda": "12.8",
+    "flash_kmeans": "0.3.1",
+    "triton_windows": "3.5.1.post24",
+    "flash_function_module": "flash_kmeans.kmeans_triton_impl",
+    "flash_source": "E:\\E-means\\experiments\\v2_flash\\.venv\\lib\\site-packages\\flash_kmeans\\kmeans_triton_impl.py",
+    "flash_source_sha256": "dbf35bc9da140d515fecfcd5582b415670828ac465b0e1258b7f9ec105c25e0e",
+    "dependency_note": "The Windows Triton distribution replaces the Linux-only package requirement; upstream source is unchanged.",
+    "lock_sha256": "099c809d4e30412ed58d44f76aa96ea97657499047d4b31fc2cd17ee1f603561"
+  },
+  "checks": [
+    {
+      "n": 1024,
+      "d": 32,
+      "k": 8,
+      "dtype": "torch.float32",
+      "flash_iterations": 3,
+      "flash_loss_vs_exact_lloyd": 0.9999999999567127,
+      "emeans_loss_vs_exact_lloyd": 0.9999999999642031,
+      "cold_call_seconds": 3.027887300006114,
+      "all_outputs_finite": true,
+      "initial_centroids_unchanged": true
+    },
+    {
+      "n": 4096,
+      "d": 128,
+      "k": 64,
+      "dtype": "torch.float16",
+      "flash_iterations": 3,
+      "flash_loss_vs_exact_lloyd": 1.000069941692479,
+      "emeans_loss_vs_exact_lloyd": 1.0,
+      "cold_call_seconds": 0.771937200013781,
+      "all_outputs_finite": true,
+      "initial_centroids_unchanged": true
+    },
+    {
+      "n": 4096,
+      "d": 512,
+      "k": 32,
+      "dtype": "torch.float16",
+      "flash_iterations": 3,
+      "flash_loss_vs_exact_lloyd": 1.0000677552976824,
+      "emeans_loss_vs_exact_lloyd": 0.9999999999999998,
+      "cold_call_seconds": 1.4454306999978144,
+      "all_outputs_finite": true,
+      "initial_centroids_unchanged": true
+    }
+  ],
+  "observed_cuda_kernels": [
+    "Memcpy DtoD (Device -> Device)",
+    "Memcpy DtoH (Device -> Pinned)",
+    "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIN3c104HalfENS0_10NormTwoOpsIS4_fS4_EEjS4_Li4ELi4EEEEEvT1_",
+    "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIN3c104HalfENS0_14func_wrapper_tIS4_NS0_13MaxNanFunctorIS4_EEEEjS4_Li4ELi4EEEEEvT1_",
+    "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIN3c104HalfENS0_14func_wrapper_tIS4_ZNS0_11sum_functorIS4_fS4_EclERNS_14TensorIteratorEEUlffE_EEjS4_Li4ELi4EEEEEvT1_",
+    "_ZN2at6native13reduce_kernelILi512ELi1ENS0_8ReduceOpIfNS0_14func_wrapper_tIfZNS0_11sum_functorIfffEclERNS_14TensorIteratorEEUlffE_EEjfLi4ELi4EEEEEvT1_",
+    "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastINS0_13BinaryFunctorIfffNS0_15binary_internal10DivFunctorIfEEEEEEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastIZZZNS0_49_GLOBAL__N__97375e57_16_TensorCompare_cu_71e06f4e17where_kernel_implERNS_14TensorIteratorEENKUlvE_clEvENKUlvE9_clEvEUlbffE_EEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+    "_ZN2at6native18radixSortKVInPlaceILin2ELin1ELi128ELi32EixjEEvNS_4cuda6detail10TensorInfoIT3_T5_EES6_S6_S6_NS4_IT4_S6_EES6_b",
+    "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE1_clEvEUliE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+    "_ZN2at6native27unrolled_elementwise_kernelIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EELi4E23TrivialOffsetCalculatorILi1EjESB_NS0_6memory12LoadWithCastILi1EEENSC_13StoreWithCastILi1EEEEEviT_T0_T2_T3_T4_T5_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_11FillFunctorIfEESt5arrayIPcLy1EEEEviT0_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_11FillFunctorIiEESt5arrayIPcLy1EEEEviT0_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13AUnaryFunctorIiibNS0_51_GLOBAL__N__ec705ec5_18_CompareEQKernel_cu_d8008c9616CompareEqFunctorIiEEEESt5arrayIPcLy2EEEEviT0_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIN3c104HalfEEESt5arrayIPcLy3EEEEviT0_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_21compare_scalar_kernelIN3c104HalfEEEvRNS_18TensorIteratorBaseENS0_50_GLOBAL__N__3a2b9ae4_17_CompareKernels_cu_8f1b29aa6OpTypeET_EUlS4_E_St5arrayIPcLy2EEEEviT0_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_24float16_copy_kernel_cudaERNS_18TensorIteratorBaseEEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_50_GLOBAL__N__f7789698_12_PowKernel_cu_93b4992e_498029pow_tensor_scalar_kernel_implIN3c104HalfES5_EEvRNS_18TensorIteratorBaseET0_EUlS5_E_St5arrayIPcLy2EEEEviS8_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZNS0_50_GLOBAL__N__f7789698_12_PowKernel_cu_93b4992e_498029pow_tensor_scalar_kernel_implIffEEvRNS_18TensorIteratorBaseET0_EUlfE_St5arrayIPcLy2EEEEviS6_T1_",
+    "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_49_GLOBAL__N__97375e57_16_TensorCompare_cu_71e06f4e19launch_clamp_scalarERNS_18TensorIteratorBaseEN3c106ScalarES6_NS0_6detail11ClampLimitsEENKUlvE_clEvENKUlvE5_clEvEUlfE_St5arrayIPcLy2EEEEviT0_T1_",
+    "_ZN50_GLOBAL__N__2530b397_17_RangeFactories_cu_4cc9e74429elementwise_kernel_with_indexIiZZZN2at6native15arange_cuda_outERKN3c106ScalarES6_S6_RNS1_6TensorEENKUlvE_clEvENKUlvE2_clEvEUlxE_EEvT_T0_PN15function_traitsISD_E11result_typeE",
+    "_centroid_update_chunk_kernel",
+    "_euclid_assign_kernel_split_d"
+  ],
+  "profiler_error": null
+}

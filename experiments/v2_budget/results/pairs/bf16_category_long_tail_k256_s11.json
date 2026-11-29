@@ -1,0 +1,2286 @@
+{
+  "status": "complete",
+  "pair": {
+    "precision": "bf16",
+    "workload": "category_long_tail",
+    "k": 256,
+    "seed": 11,
+    "baseline_job": "category_long_tail_k256_s11_flash_bf16_b25",
+    "selected_emeans_job": "category_long_tail_k256_s11_emeans_bf16_b1p6",
+    "crossed": true,
+    "crossing_epochs": 1.6,
+    "speedup_at_validation_target": 2.0221342566584912,
+    "baseline_seconds": 0.06242469999779132,
+    "baseline_validation_mse": 0.2923958749802233,
+    "selected_validation_mse": 0.29229832545125345,
+    "fallback_policy": null
+  },
+  "index_retrained": false,
+  "calibration": {
+    "flash": [
+      {
+        "nprobe": 1,
+        "metrics": {
+          "product_recall_at_1": 0.326,
+          "product_recall_at_10": 0.424,
+          "ann_recall_at_10": 0.4624,
+          "rare_product_recall_at_10": 0.38589211618257263,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.34615384615384615,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.4172601124382141,
+          "per_supercategory_recall_at_10": {
+            "1": 0.34615384615384615,
+            "2": 0.52,
+            "3": 0.3695652173913043,
+            "4": 0.45454545454545453,
+            "5": 0.26666666666666666,
+            "6": 0.45098039215686275,
+            "7": 0.6875,
+            "8": 0.288135593220339,
+            "9": 0.41025641025641024,
+            "10": 0.47368421052631576,
+            "11": 0.32786885245901637,
+            "12": 0.4117647058823529
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.0436,
+          "p95_ms": 0.07807999999999983,
+          "p99_ms": 0.17342899999999997,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "flash_cal_np1"
+      },
+      {
+        "nprobe": 2,
+        "metrics": {
+          "product_recall_at_1": 0.372,
+          "product_recall_at_10": 0.49,
+          "ann_recall_at_10": 0.6216,
+          "rare_product_recall_at_10": 0.4107883817427386,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.4230769230769231,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.4749478940759256,
+          "per_supercategory_recall_at_10": {
+            "1": 0.4230769230769231,
+            "2": 0.62,
+            "3": 0.43478260869565216,
+            "4": 0.42424242424242425,
+            "5": 0.3333333333333333,
+            "6": 0.5294117647058824,
+            "7": 0.7291666666666666,
+            "8": 0.3898305084745763,
+            "9": 0.48717948717948717,
+            "10": 0.5,
+            "11": 0.47540983606557374,
+            "12": 0.35294117647058826
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.0682,
+          "p95_ms": 0.15440999999999983,
+          "p99_ms": 0.3533189999999998,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "flash_cal_np2"
+      },
+      {
+        "nprobe": 4,
+        "metrics": {
+          "product_recall_at_1": 0.438,
+          "product_recall_at_10": 0.562,
+          "ann_recall_at_10": 0.77,
+          "rare_product_recall_at_10": 0.49377593360995853,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.5534135664869888,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.66,
+            "3": 0.6086956521739131,
+            "4": 0.45454545454545453,
+            "5": 0.5333333333333333,
+            "6": 0.5098039215686274,
+            "7": 0.7916666666666666,
+            "8": 0.423728813559322,
+            "9": 0.5384615384615384,
+            "10": 0.5526315789473685,
+            "11": 0.6065573770491803,
+            "12": 0.5
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.1116,
+          "p95_ms": 0.22000999999999998,
+          "p99_ms": 0.35014,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "flash_cal_np4"
+      },
+      {
+        "nprobe": 8,
+        "metrics": {
+          "product_recall_at_1": 0.464,
+          "product_recall_at_10": 0.594,
+          "ann_recall_at_10": 0.8708,
+          "rare_product_recall_at_10": 0.5352697095435685,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.5836197625357059,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.72,
+            "3": 0.6521739130434783,
+            "4": 0.5454545454545454,
+            "5": 0.5333333333333333,
+            "6": 0.5490196078431373,
+            "7": 0.8333333333333334,
+            "8": 0.4576271186440678,
+            "9": 0.5128205128205128,
+            "10": 0.631578947368421,
+            "11": 0.6065573770491803,
+            "12": 0.5
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.19505,
+          "p95_ms": 0.3373699999999998,
+          "p99_ms": 0.459555,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "flash_cal_np8"
+      },
+      {
+        "nprobe": 16,
+        "metrics": {
+          "product_recall_at_1": 0.47,
+          "product_recall_at_10": 0.614,
+          "ann_recall_at_10": 0.9372,
+          "rare_product_recall_at_10": 0.5601659751037344,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.6031083368332065,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.72,
+            "3": 0.6739130434782609,
+            "4": 0.5151515151515151,
+            "5": 0.6,
+            "6": 0.5490196078431373,
+            "7": 0.8333333333333334,
+            "8": 0.5254237288135594,
+            "9": 0.5384615384615384,
+            "10": 0.7105263157894737,
+            "11": 0.639344262295082,
+            "12": 0.47058823529411764
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.3523,
+          "p95_ms": 0.55005,
+          "p99_ms": 0.641431,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "flash_cal_np16"
+      },
+      {
+        "nprobe": 32,
+        "metrics": {
+          "product_recall_at_1": 0.478,
+          "product_recall_at_10": 0.628,
+          "ann_recall_at_10": 0.9730000000000001,
+          "rare_product_recall_at_10": 0.5767634854771784,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.617813268567371,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.72,
+            "3": 0.6956521739130435,
+            "4": 0.5151515151515151,
+            "5": 0.6,
+            "6": 0.5490196078431373,
+            "7": 0.8333333333333334,
+            "8": 0.5423728813559322,
+            "9": 0.5384615384615384,
+            "10": 0.7894736842105263,
+            "11": 0.639344262295082,
+            "12": 0.5294117647058824
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.68565,
+          "p95_ms": 0.9588599999999999,
+          "p99_ms": 1.0808579999999999,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "flash_cal_np32"
+      },
+      {
+        "nprobe": 64,
+        "metrics": {
+          "product_recall_at_1": 0.482,
+          "product_recall_at_10": 0.632,
+          "ann_recall_at_10": 0.9896,
+          "rare_product_recall_at_10": 0.5767634854771784,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.6208133757140547,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.72,
+            "3": 0.6956521739130435,
+            "4": 0.5151515151515151,
+            "5": 0.6,
+            "6": 0.5686274509803921,
+            "7": 0.8333333333333334,
+            "8": 0.5423728813559322,
+            "9": 0.5384615384615384,
+            "10": 0.7894736842105263,
+            "11": 0.6557377049180327,
+            "12": 0.5294117647058824
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 1.3537,
+          "p95_ms": 1.7667399999999998,
+          "p99_ms": 1.987134,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "flash_cal_np64"
+      },
+      {
+        "nprobe": 128,
+        "metrics": {
+          "product_recall_at_1": 0.486,
+          "product_recall_at_10": 0.634,
+          "ann_recall_at_10": 0.9982,
+          "rare_product_recall_at_10": 0.5767634854771784,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.6224473626421594,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.72,
+            "3": 0.6956521739130435,
+            "4": 0.5151515151515151,
+            "5": 0.6,
+            "6": 0.5882352941176471,
+            "7": 0.8333333333333334,
+            "8": 0.5423728813559322,
+            "9": 0.5384615384615384,
+            "10": 0.7894736842105263,
+            "11": 0.6557377049180327,
+            "12": 0.5294117647058824
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 2.5972999999999997,
+          "p95_ms": 3.163834999999998,
+          "p99_ms": 3.599824,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "flash_cal_np128"
+      }
+    ],
+    "emeans": [
+      {
+        "nprobe": 1,
+        "metrics": {
+          "product_recall_at_1": 0.33,
+          "product_recall_at_10": 0.412,
+          "ann_recall_at_10": 0.4546,
+          "rare_product_recall_at_10": 0.37344398340248963,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.41794745787099935,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.5,
+            "3": 0.45652173913043476,
+            "4": 0.30303030303030304,
+            "5": 0.4666666666666667,
+            "6": 0.39215686274509803,
+            "7": 0.625,
+            "8": 0.2542372881355932,
+            "9": 0.3333333333333333,
+            "10": 0.42105263157894735,
+            "11": 0.36065573770491804,
+            "12": 0.4411764705882353
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.0439,
+          "p95_ms": 0.07044499999999997,
+          "p99_ms": 0.17451699999999998,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "emeans_cal_np1"
+      },
+      {
+        "nprobe": 2,
+        "metrics": {
+          "product_recall_at_1": 0.392,
+          "product_recall_at_10": 0.496,
+          "ann_recall_at_10": 0.6146,
+          "rare_product_recall_at_10": 0.42323651452282157,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.4230769230769231,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.49009605541891355,
+          "per_supercategory_recall_at_10": {
+            "1": 0.4230769230769231,
+            "2": 0.6,
+            "3": 0.5434782608695652,
+            "4": 0.36363636363636365,
+            "5": 0.4666666666666667,
+            "6": 0.49019607843137253,
+            "7": 0.75,
+            "8": 0.3389830508474576,
+            "9": 0.4358974358974359,
+            "10": 0.5526315789473685,
+            "11": 0.47540983606557374,
+            "12": 0.4411764705882353
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.067,
+          "p95_ms": 0.10500999999999999,
+          "p99_ms": 0.20890899999999998,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "emeans_cal_np2"
+      },
+      {
+        "nprobe": 4,
+        "metrics": {
+          "product_recall_at_1": 0.442,
+          "product_recall_at_10": 0.57,
+          "ann_recall_at_10": 0.7687999999999999,
+          "rare_product_recall_at_10": 0.4979253112033195,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.38461538461538464,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.5581026275209985,
+          "per_supercategory_recall_at_10": {
+            "1": 0.38461538461538464,
+            "2": 0.7,
+            "3": 0.6086956521739131,
+            "4": 0.45454545454545453,
+            "5": 0.5333333333333333,
+            "6": 0.5294117647058824,
+            "7": 0.8125,
+            "8": 0.4067796610169492,
+            "9": 0.5128205128205128,
+            "10": 0.631578947368421,
+            "11": 0.6229508196721312,
+            "12": 0.5
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.12125,
+          "p95_ms": 0.21367499999999984,
+          "p99_ms": 0.3722929999999999,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "emeans_cal_np4"
+      },
+      {
+        "nprobe": 8,
+        "metrics": {
+          "product_recall_at_1": 0.466,
+          "product_recall_at_10": 0.602,
+          "ann_recall_at_10": 0.8766,
+          "rare_product_recall_at_10": 0.5311203319502075,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.5938061875031647,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.72,
+            "3": 0.6304347826086957,
+            "4": 0.5151515151515151,
+            "5": 0.6,
+            "6": 0.5294117647058824,
+            "7": 0.8125,
+            "8": 0.4915254237288136,
+            "9": 0.5384615384615384,
+            "10": 0.6578947368421053,
+            "11": 0.639344262295082,
+            "12": 0.5294117647058824
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.2033,
+          "p95_ms": 0.34752999999999995,
+          "p99_ms": 0.45901400000000003,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "emeans_cal_np8"
+      },
+      {
+        "nprobe": 16,
+        "metrics": {
+          "product_recall_at_1": 0.474,
+          "product_recall_at_10": 0.618,
+          "ann_recall_at_10": 0.9358000000000001,
+          "rare_product_recall_at_10": 0.5560165975103735,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.6072973198340815,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.72,
+            "3": 0.6521739130434783,
+            "4": 0.5151515151515151,
+            "5": 0.6,
+            "6": 0.5686274509803921,
+            "7": 0.8125,
+            "8": 0.559322033898305,
+            "9": 0.5384615384615384,
+            "10": 0.7368421052631579,
+            "11": 0.6229508196721312,
+            "12": 0.5
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.37235,
+          "p95_ms": 0.5867049999999999,
+          "p99_ms": 0.717008,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "emeans_cal_np16"
+      },
+      {
+        "nprobe": 32,
+        "metrics": {
+          "product_recall_at_1": 0.482,
+          "product_recall_at_10": 0.626,
+          "ann_recall_at_10": 0.9752000000000001,
+          "rare_product_recall_at_10": 0.5643153526970954,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.6153291572927202,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.72,
+            "3": 0.6956521739130435,
+            "4": 0.5151515151515151,
+            "5": 0.6,
+            "6": 0.5882352941176471,
+            "7": 0.8333333333333334,
+            "8": 0.5423728813559322,
+            "9": 0.5384615384615384,
+            "10": 0.7368421052631579,
+            "11": 0.6229508196721312,
+            "12": 0.5294117647058824
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.8031,
+          "p95_ms": 1.3478049999999995,
+          "p99_ms": 1.922638,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "emeans_cal_np32"
+      },
+      {
+        "nprobe": 64,
+        "metrics": {
+          "product_recall_at_1": 0.484,
+          "product_recall_at_10": 0.63,
+          "ann_recall_at_10": 0.9906,
+          "rare_product_recall_at_10": 0.5726141078838174,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.6197151222050009,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.72,
+            "3": 0.6956521739130435,
+            "4": 0.5151515151515151,
+            "5": 0.6,
+            "6": 0.5882352941176471,
+            "7": 0.8333333333333334,
+            "8": 0.5423728813559322,
+            "9": 0.5384615384615384,
+            "10": 0.7894736842105263,
+            "11": 0.6229508196721312,
+            "12": 0.5294117647058824
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 1.4306,
+          "p95_ms": 1.83482,
+          "p99_ms": 2.12385,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "emeans_cal_np64"
+      },
+      {
+        "nprobe": 128,
+        "metrics": {
+          "product_recall_at_1": 0.486,
+          "product_recall_at_10": 0.634,
+          "ann_recall_at_10": 0.998,
+          "rare_product_recall_at_10": 0.5767634854771784,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.6224473626421594,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.72,
+            "3": 0.6956521739130435,
+            "4": 0.5151515151515151,
+            "5": 0.6,
+            "6": 0.5882352941176471,
+            "7": 0.8333333333333334,
+            "8": 0.5423728813559322,
+            "9": 0.5384615384615384,
+            "10": 0.7894736842105263,
+            "11": 0.6557377049180327,
+            "12": 0.5294117647058824
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 2.7434000000000003,
+          "p95_ms": 3.4002499999999998,
+          "p99_ms": 3.7097379999999993,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "emeans_cal_np128"
+      }
+    ]
+  },
+  "candidates": {
+    "64": {
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.13933333333333334,
+          "product_recall_at_10": 0.18166666666666667,
+          "ann_recall_at_10": 0.1302,
+          "rare_product_recall_at_10": 0.1435124508519004,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.0784313725490196,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.1850688780766917,
+          "per_supercategory_recall_at_10": {
+            "1": 0.0784313725490196,
+            "2": 0.25609756097560976,
+            "3": 0.17785234899328858,
+            "4": 0.1394422310756972,
+            "5": 0.3142857142857143,
+            "6": 0.125,
+            "7": 0.22784810126582278,
+            "8": 0.12742382271468145,
+            "9": 0.22857142857142856,
+            "10": 0.19383259911894274,
+            "11": 0.17378048780487804,
+            "12": 0.1782608695652174
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.0231594,
+            0.022958,
+            0.0239064
+          ],
+          "batch_seconds_median": 0.0231594,
+          "queries_per_second": 129537.03463820305,
+          "amortized_ms_per_query": 0.007719800000000001,
+          "gallery_distance_counts": [
+            192000,
+            192000,
+            192000
+          ],
+          "mean_gallery_distances": 64.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "emeans_candidates_64"
+      },
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.14933333333333335,
+          "product_recall_at_10": 0.19233333333333333,
+          "ann_recall_at_10": 0.13183333333333333,
+          "rare_product_recall_at_10": 0.15858453473132372,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.0784313725490196,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.1960688968012411,
+          "per_supercategory_recall_at_10": {
+            "1": 0.0784313725490196,
+            "2": 0.21138211382113822,
+            "3": 0.1644295302013423,
+            "4": 0.13147410358565736,
+            "5": 0.34285714285714286,
+            "6": 0.17916666666666667,
+            "7": 0.2689873417721519,
+            "8": 0.13850415512465375,
+            "9": 0.24761904761904763,
+            "10": 0.20704845814977973,
+            "11": 0.18292682926829268,
+            "12": 0.2
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.0240331,
+            0.0222888,
+            0.0222016
+          ],
+          "batch_seconds_median": 0.0222888,
+          "queries_per_second": 134596.74814256487,
+          "amortized_ms_per_query": 0.007429600000000001,
+          "gallery_distance_counts": [
+            192000,
+            192000,
+            192000
+          ],
+          "mean_gallery_distances": 64.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "flash_candidates_64"
+      }
+    },
+    "128": {
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.23033333333333333,
+          "product_recall_at_10": 0.2966666666666667,
+          "ann_recall_at_10": 0.25256666666666666,
+          "rare_product_recall_at_10": 0.2608125819134993,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.13725490196078433,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.2973993010813892,
+          "per_supercategory_recall_at_10": {
+            "1": 0.13725490196078433,
+            "2": 0.3130081300813008,
+            "3": 0.3053691275167785,
+            "4": 0.24302788844621515,
+            "5": 0.4142857142857143,
+            "6": 0.26666666666666666,
+            "7": 0.37658227848101267,
+            "8": 0.22160664819944598,
+            "9": 0.3238095238095238,
+            "10": 0.3436123348017621,
+            "11": 0.3018292682926829,
+            "12": 0.3217391304347826
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.0320934,
+            0.0359019,
+            0.0322644
+          ],
+          "batch_seconds_median": 0.0322644,
+          "queries_per_second": 92981.73838658088,
+          "amortized_ms_per_query": 0.0107548,
+          "gallery_distance_counts": [
+            384000,
+            384000,
+            384000
+          ],
+          "mean_gallery_distances": 128.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "flash_candidates_128"
+      },
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.225,
+          "product_recall_at_10": 0.294,
+          "ann_recall_at_10": 0.2531,
+          "rare_product_recall_at_10": 0.2503276539973788,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.1437908496732026,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.29430421261461587,
+          "per_supercategory_recall_at_10": {
+            "1": 0.1437908496732026,
+            "2": 0.34552845528455284,
+            "3": 0.31208053691275167,
+            "4": 0.23107569721115537,
+            "5": 0.4142857142857143,
+            "6": 0.23333333333333334,
+            "7": 0.3639240506329114,
+            "8": 0.2188365650969529,
+            "9": 0.30952380952380953,
+            "10": 0.33480176211453744,
+            "11": 0.3201219512195122,
+            "12": 0.30434782608695654
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.0326328,
+            0.0323179,
+            0.0330377
+          ],
+          "batch_seconds_median": 0.0326328,
+          "queries_per_second": 91932.0438331985,
+          "amortized_ms_per_query": 0.0108776,
+          "gallery_distance_counts": [
+            384000,
+            384000,
+            384000
+          ],
+          "mean_gallery_distances": 128.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "emeans_candidates_128"
+      }
+    },
+    "256": {
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.32233333333333336,
+          "product_recall_at_10": 0.4176666666666667,
+          "ann_recall_at_10": 0.43499999999999994,
+          "rare_product_recall_at_10": 0.3735255570117955,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.19607843137254902,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.4150324846331966,
+          "per_supercategory_recall_at_10": {
+            "1": 0.19607843137254902,
+            "2": 0.43902439024390244,
+            "3": 0.436241610738255,
+            "4": 0.3386454183266932,
+            "5": 0.5142857142857142,
+            "6": 0.3541666666666667,
+            "7": 0.5126582278481012,
+            "8": 0.3157894736842105,
+            "9": 0.4666666666666667,
+            "10": 0.4933920704845815,
+            "11": 0.47865853658536583,
+            "12": 0.43478260869565216
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.0518472,
+            0.0513418,
+            0.0559752
+          ],
+          "batch_seconds_median": 0.0518472,
+          "queries_per_second": 57862.333935101604,
+          "amortized_ms_per_query": 0.0172824,
+          "gallery_distance_counts": [
+            768000,
+            768000,
+            768000
+          ],
+          "mean_gallery_distances": 256.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "emeans_candidates_256"
+      },
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.3303333333333333,
+          "product_recall_at_10": 0.4176666666666667,
+          "ann_recall_at_10": 0.4380333333333334,
+          "rare_product_recall_at_10": 0.381389252948886,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.16993464052287582,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.4141435382532945,
+          "per_supercategory_recall_at_10": {
+            "1": 0.16993464052287582,
+            "2": 0.44308943089430897,
+            "3": 0.4228187919463087,
+            "4": 0.3386454183266932,
+            "5": 0.5,
+            "6": 0.37083333333333335,
+            "7": 0.5158227848101266,
+            "8": 0.3379501385041551,
+            "9": 0.4666666666666667,
+            "10": 0.5110132158590308,
+            "11": 0.4451219512195122,
+            "12": 0.44782608695652176
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.0524058,
+            0.0545927,
+            0.0549135
+          ],
+          "batch_seconds_median": 0.0545927,
+          "queries_per_second": 54952.402061081426,
+          "amortized_ms_per_query": 0.018197566666666668,
+          "gallery_distance_counts": [
+            768000,
+            768000,
+            768000
+          ],
+          "mean_gallery_distances": 256.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "flash_candidates_256"
+      }
+    },
+    "512": {
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.3993333333333333,
+          "product_recall_at_10": 0.5203333333333333,
+          "ann_recall_at_10": 0.6160333333333333,
+          "rare_product_recall_at_10": 0.4724770642201835,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.30718954248366015,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.5164197766298229,
+          "per_supercategory_recall_at_10": {
+            "1": 0.30718954248366015,
+            "2": 0.5609756097560976,
+            "3": 0.5369127516778524,
+            "4": 0.44223107569721115,
+            "5": 0.5714285714285714,
+            "6": 0.4708333333333333,
+            "7": 0.6392405063291139,
+            "8": 0.42382271468144045,
+            "9": 0.5714285714285714,
+            "10": 0.6211453744493393,
+            "11": 0.551829268292683,
+            "12": 0.5
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.1090604,
+            0.0953862,
+            0.0906442
+          ],
+          "batch_seconds_median": 0.0953862,
+          "queries_per_second": 31451.09040930449,
+          "amortized_ms_per_query": 0.0317954,
+          "gallery_distance_counts": [
+            1536000,
+            1536000,
+            1536000
+          ],
+          "mean_gallery_distances": 512.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "flash_candidates_512"
+      },
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.3893333333333333,
+          "product_recall_at_10": 0.5103333333333333,
+          "ann_recall_at_10": 0.6138333333333333,
+          "rare_product_recall_at_10": 0.4639580602883355,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.2875816993464052,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.5073866076576642,
+          "per_supercategory_recall_at_10": {
+            "1": 0.2875816993464052,
+            "2": 0.5487804878048781,
+            "3": 0.5201342281879194,
+            "4": 0.42231075697211157,
+            "5": 0.5928571428571429,
+            "6": 0.4583333333333333,
+            "7": 0.629746835443038,
+            "8": 0.40166204986149584,
+            "9": 0.5714285714285714,
+            "10": 0.6035242290748899,
+            "11": 0.5609756097560976,
+            "12": 0.49130434782608695
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.0882197,
+            0.0893118,
+            0.0865587
+          ],
+          "batch_seconds_median": 0.0882197,
+          "queries_per_second": 34006.00999549987,
+          "amortized_ms_per_query": 0.02940656666666667,
+          "gallery_distance_counts": [
+            1536000,
+            1536000,
+            1536000
+          ],
+          "mean_gallery_distances": 512.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "emeans_candidates_512"
+      }
+    },
+    "1024": {
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.43833333333333335,
+          "product_recall_at_10": 0.5776666666666667,
+          "ann_recall_at_10": 0.7669333333333334,
+          "rare_product_recall_at_10": 0.5314547837483617,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.43790849673202614,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.5756201810681189,
+          "per_supercategory_recall_at_10": {
+            "1": 0.43790849673202614,
+            "2": 0.6300813008130082,
+            "3": 0.5771812080536913,
+            "4": 0.47410358565737054,
+            "5": 0.6142857142857143,
+            "6": 0.525,
+            "7": 0.6930379746835443,
+            "8": 0.48476454293628807,
+            "9": 0.6333333333333333,
+            "10": 0.6784140969162996,
+            "11": 0.6158536585365854,
+            "12": 0.5434782608695652
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.161659,
+            0.1613792,
+            0.167273
+          ],
+          "batch_seconds_median": 0.161659,
+          "queries_per_second": 18557.581081164673,
+          "amortized_ms_per_query": 0.05388633333333333,
+          "gallery_distance_counts": [
+            3072000,
+            3072000,
+            3072000
+          ],
+          "mean_gallery_distances": 1024.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "emeans_candidates_1024"
+      },
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.44666666666666666,
+          "product_recall_at_10": 0.586,
+          "ann_recall_at_10": 0.7720666666666667,
+          "rare_product_recall_at_10": 0.5360419397116645,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.43790849673202614,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.5827267759707458,
+          "per_supercategory_recall_at_10": {
+            "1": 0.43790849673202614,
+            "2": 0.6341463414634146,
+            "3": 0.6006711409395973,
+            "4": 0.50199203187251,
+            "5": 0.6,
+            "6": 0.5291666666666667,
+            "7": 0.6962025316455697,
+            "8": 0.4930747922437673,
+            "9": 0.6238095238095238,
+            "10": 0.6916299559471366,
+            "11": 0.6189024390243902,
+            "12": 0.5652173913043478
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.1574444,
+            0.1618675,
+            0.162035
+          ],
+          "batch_seconds_median": 0.1618675,
+          "queries_per_second": 18533.677236010935,
+          "amortized_ms_per_query": 0.053955833333333335,
+          "gallery_distance_counts": [
+            3072000,
+            3072000,
+            3072000
+          ],
+          "mean_gallery_distances": 1024.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "flash_candidates_1024"
+      }
+    },
+    "2048": {
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.476,
+          "product_recall_at_10": 0.6316666666666667,
+          "ann_recall_at_10": 0.8872,
+          "rare_product_recall_at_10": 0.5799475753604194,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5555555555555556,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.6313495908092674,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5555555555555556,
+            "2": 0.6707317073170732,
+            "3": 0.6375838926174496,
+            "4": 0.5298804780876494,
+            "5": 0.65,
+            "6": 0.5583333333333333,
+            "7": 0.7215189873417721,
+            "8": 0.5457063711911357,
+            "9": 0.6761904761904762,
+            "10": 0.7312775330396476,
+            "11": 0.6646341463414634,
+            "12": 0.6347826086956522
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.3111496,
+            0.3095819,
+            0.302077
+          ],
+          "batch_seconds_median": 0.3095819,
+          "queries_per_second": 9690.489011146969,
+          "amortized_ms_per_query": 0.10319396666666668,
+          "gallery_distance_counts": [
+            6144000,
+            6144000,
+            6144000
+          ],
+          "mean_gallery_distances": 2048.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "flash_candidates_2048"
+      },
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.4696666666666667,
+          "product_recall_at_10": 0.6236666666666667,
+          "ann_recall_at_10": 0.8807666666666666,
+          "rare_product_recall_at_10": 0.5753604193971167,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5620915032679739,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.6228269320950898,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5620915032679739,
+            "2": 0.6666666666666666,
+            "3": 0.6342281879194631,
+            "4": 0.5219123505976095,
+            "5": 0.6142857142857143,
+            "6": 0.5541666666666667,
+            "7": 0.7088607594936709,
+            "8": 0.5318559556786704,
+            "9": 0.680952380952381,
+            "10": 0.7268722466960352,
+            "11": 0.6676829268292683,
+            "12": 0.6043478260869565
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.307165,
+            0.3039151,
+            0.3175895
+          ],
+          "batch_seconds_median": 0.307165,
+          "queries_per_second": 9766.737746813602,
+          "amortized_ms_per_query": 0.10238833333333335,
+          "gallery_distance_counts": [
+            6144000,
+            6144000,
+            6144000
+          ],
+          "mean_gallery_distances": 2048.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "emeans_candidates_2048"
+      }
+    },
+    "4096": {
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.48233333333333334,
+          "product_recall_at_10": 0.6443333333333333,
+          "ann_recall_at_10": 0.9462666666666667,
+          "rare_product_recall_at_10": 0.5937090432503277,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5882352941176471,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.6434384612397223,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5882352941176471,
+            "2": 0.6829268292682927,
+            "3": 0.6711409395973155,
+            "4": 0.549800796812749,
+            "5": 0.6428571428571429,
+            "6": 0.5666666666666667,
+            "7": 0.7373417721518988,
+            "8": 0.5484764542936288,
+            "9": 0.6761904761904762,
+            "10": 0.7268722466960352,
+            "11": 0.6829268292682927,
+            "12": 0.6478260869565218
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.5912206,
+            0.58954,
+            0.5922533
+          ],
+          "batch_seconds_median": 0.5912206,
+          "queries_per_second": 5074.2480894610235,
+          "amortized_ms_per_query": 0.19707353333333333,
+          "gallery_distance_counts": [
+            12288000,
+            12288000,
+            12288000
+          ],
+          "mean_gallery_distances": 4096.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "emeans_candidates_4096"
+      },
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.49,
+          "product_recall_at_10": 0.651,
+          "ann_recall_at_10": 0.9517,
+          "rare_product_recall_at_10": 0.5996068152031455,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5882352941176471,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.6509482727926795,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5882352941176471,
+            "2": 0.6829268292682927,
+            "3": 0.6711409395973155,
+            "4": 0.5537848605577689,
+            "5": 0.6714285714285714,
+            "6": 0.5708333333333333,
+            "7": 0.7373417721518988,
+            "8": 0.5623268698060941,
+            "9": 0.6952380952380952,
+            "10": 0.7312775330396476,
+            "11": 0.6859756097560976,
+            "12": 0.6608695652173913
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.5901443,
+            0.6132889,
+            0.5921304
+          ],
+          "batch_seconds_median": 0.5921304,
+          "queries_per_second": 5066.45157890897,
+          "amortized_ms_per_query": 0.19737679999999996,
+          "gallery_distance_counts": [
+            12288000,
+            12288000,
+            12288000
+          ],
+          "mean_gallery_distances": 4096.0,
+          "candidate_cap_verified": true,
+          "nprobe": 256
+        },
+        "prediction_prefix": "flash_candidates_4096"
+      }
+    }
+  },
+  "controls": {
+    "1": {
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.33,
+          "product_recall_at_10": 0.42333333333333334,
+          "ann_recall_at_10": 0.4476,
+          "rare_product_recall_at_10": 0.3885976408912189,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5032679738562091,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.4309545140769553,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5032679738562091,
+            "2": 0.42276422764227645,
+            "3": 0.42953020134228187,
+            "4": 0.3187250996015936,
+            "5": 0.4857142857142857,
+            "6": 0.38333333333333336,
+            "7": 0.4936708860759494,
+            "8": 0.3074792243767313,
+            "9": 0.48095238095238096,
+            "10": 0.4669603524229075,
+            "11": 0.4573170731707317,
+            "12": 0.4217391304347826
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.0477914,
+            0.0453455,
+            0.0409978
+          ],
+          "batch_seconds_median": 0.0453455,
+          "queries_per_second": 66158.71475670133,
+          "amortized_ms_per_query": 0.015115166666666664,
+          "gallery_distance_counts": [
+            843256,
+            843256,
+            843256
+          ],
+          "mean_gallery_distances": 281.0853333333333,
+          "candidate_cap_verified": false,
+          "nprobe": 1
+        },
+        "prediction_prefix": "emeans_test_np1",
+        "nprobe": 1,
+        "latency": {
+          "p50_ms": 0.0439,
+          "p95_ms": 0.0831,
+          "p99_ms": 0.1745500000000001,
+          "calls": 1536,
+          "queries": 512,
+          "threads": 1
+        }
+      },
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.332,
+          "product_recall_at_10": 0.42,
+          "ann_recall_at_10": 0.45236666666666664,
+          "rare_product_recall_at_10": 0.3905635648754915,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5032679738562091,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.4266833985968408,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5032679738562091,
+            "2": 0.4268292682926829,
+            "3": 0.3959731543624161,
+            "4": 0.32669322709163345,
+            "5": 0.4785714285714286,
+            "6": 0.38333333333333336,
+            "7": 0.4873417721518987,
+            "8": 0.3545706371191136,
+            "9": 0.4666666666666667,
+            "10": 0.47577092511013214,
+            "11": 0.4298780487804878,
+            "12": 0.391304347826087
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.0411467,
+            0.0415392,
+            0.0421282
+          ],
+          "batch_seconds_median": 0.0415392,
+          "queries_per_second": 72220.93829443032,
+          "amortized_ms_per_query": 0.0138464,
+          "gallery_distance_counts": [
+            837859,
+            837859,
+            837859
+          ],
+          "mean_gallery_distances": 279.28633333333335,
+          "candidate_cap_verified": false,
+          "nprobe": 1
+        },
+        "prediction_prefix": "flash_test_np1",
+        "nprobe": 1,
+        "latency": {
+          "p50_ms": 0.0429,
+          "p95_ms": 0.10250000000000001,
+          "p99_ms": 0.17249500000000004,
+          "calls": 1536,
+          "queries": 512,
+          "threads": 1
+        }
+      }
+    },
+    "4": {
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.436,
+          "product_recall_at_10": 0.5766666666666667,
+          "ann_recall_at_10": 0.7591,
+          "rare_product_recall_at_10": 0.5249017038007864,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5816993464052288,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.5797336506969301,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5816993464052288,
+            "2": 0.6056910569105691,
+            "3": 0.5637583892617449,
+            "4": 0.46215139442231074,
+            "5": 0.6071428571428571,
+            "6": 0.525,
+            "7": 0.689873417721519,
+            "8": 0.4792243767313019,
+            "9": 0.6285714285714286,
+            "10": 0.6696035242290749,
+            "11": 0.600609756097561,
+            "12": 0.5434782608695652
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.1461305,
+            0.1455708,
+            0.1439962
+          ],
+          "batch_seconds_median": 0.1455708,
+          "queries_per_second": 20608.528633489685,
+          "amortized_ms_per_query": 0.0485236,
+          "gallery_distance_counts": [
+            3004192,
+            3004192,
+            3004192
+          ],
+          "mean_gallery_distances": 1001.3973333333333,
+          "candidate_cap_verified": false,
+          "nprobe": 4
+        },
+        "prediction_prefix": "emeans_test_np4",
+        "nprobe": 4,
+        "latency": {
+          "p50_ms": 0.1105,
+          "p95_ms": 0.20545000000000002,
+          "p99_ms": 0.34845500000000007,
+          "calls": 1536,
+          "queries": 512,
+          "threads": 1
+        }
+      },
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.44133333333333336,
+          "product_recall_at_10": 0.5816666666666667,
+          "ann_recall_at_10": 0.7609,
+          "rare_product_recall_at_10": 0.5353866317169069,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5620915032679739,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.5819880611488516,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5620915032679739,
+            "2": 0.6260162601626016,
+            "3": 0.5838926174496645,
+            "4": 0.4860557768924303,
+            "5": 0.5857142857142857,
+            "6": 0.5208333333333334,
+            "7": 0.680379746835443,
+            "8": 0.5041551246537396,
+            "9": 0.6047619047619047,
+            "10": 0.6828193832599119,
+            "11": 0.6036585365853658,
+            "12": 0.5434782608695652
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.1460936,
+            0.1432447,
+            0.1501428
+          ],
+          "batch_seconds_median": 0.1460936,
+          "queries_per_second": 20534.780442127514,
+          "amortized_ms_per_query": 0.04869786666666666,
+          "gallery_distance_counts": [
+            2957269,
+            2957269,
+            2957269
+          ],
+          "mean_gallery_distances": 985.7563333333334,
+          "candidate_cap_verified": false,
+          "nprobe": 4
+        },
+        "prediction_prefix": "flash_test_np4",
+        "nprobe": 4,
+        "latency": {
+          "p50_ms": 0.1072,
+          "p95_ms": 0.2397,
+          "p99_ms": 0.362365,
+          "calls": 1536,
+          "queries": 512,
+          "threads": 1
+        }
+      }
+    },
+    "16": {
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.481,
+          "product_recall_at_10": 0.6423333333333333,
+          "ann_recall_at_10": 0.9385,
+          "rare_product_recall_at_10": 0.591743119266055,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5947712418300654,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.642016151971827,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5947712418300654,
+            "2": 0.6788617886178862,
+            "3": 0.6577181208053692,
+            "4": 0.549800796812749,
+            "5": 0.6428571428571429,
+            "6": 0.5708333333333333,
+            "7": 0.7341772151898734,
+            "8": 0.5457063711911357,
+            "9": 0.6761904761904762,
+            "10": 0.7268722466960352,
+            "11": 0.6829268292682927,
+            "12": 0.6434782608695652
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.5201466,
+            0.5243677,
+            0.5280473
+          ],
+          "batch_seconds_median": 0.5243677,
+          "queries_per_second": 5721.176189914062,
+          "amortized_ms_per_query": 0.17478923333333335,
+          "gallery_distance_counts": [
+            11068960,
+            11068960,
+            11068960
+          ],
+          "mean_gallery_distances": 3689.653333333333,
+          "candidate_cap_verified": false,
+          "nprobe": 16
+        },
+        "prediction_prefix": "emeans_test_np16",
+        "nprobe": 16
+      },
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.489,
+          "product_recall_at_10": 0.6483333333333333,
+          "ann_recall_at_10": 0.9376666666666666,
+          "rare_product_recall_at_10": 0.5943643512450852,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5882352941176471,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.6483010040882988,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5882352941176471,
+            "2": 0.6829268292682927,
+            "3": 0.6677852348993288,
+            "4": 0.549800796812749,
+            "5": 0.6642857142857143,
+            "6": 0.5708333333333333,
+            "7": 0.7373417721518988,
+            "8": 0.556786703601108,
+            "9": 0.6952380952380952,
+            "10": 0.7312775330396476,
+            "11": 0.6829268292682927,
+            "12": 0.6521739130434783
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.5207248,
+            0.5241307,
+            0.5025496
+          ],
+          "batch_seconds_median": 0.5207248,
+          "queries_per_second": 5761.2005420137475,
+          "amortized_ms_per_query": 0.17357493333333332,
+          "gallery_distance_counts": [
+            10595174,
+            10595174,
+            10595174
+          ],
+          "mean_gallery_distances": 3531.7246666666665,
+          "candidate_cap_verified": false,
+          "nprobe": 16
+        },
+        "prediction_prefix": "flash_test_np16",
+        "nprobe": 16
+      }
+    },
+    "64": {
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.495,
+          "product_recall_at_10": 0.6606666666666666,
+          "ann_recall_at_10": 0.9941000000000001,
+          "rare_product_recall_at_10": 0.6146788990825688,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.6013071895424836,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.6605627596656465,
+          "per_supercategory_recall_at_10": {
+            "1": 0.6013071895424836,
+            "2": 0.6951219512195121,
+            "3": 0.6812080536912751,
+            "4": 0.5617529880478087,
+            "5": 0.6785714285714286,
+            "6": 0.5791666666666667,
+            "7": 0.75,
+            "8": 0.5678670360110804,
+            "9": 0.6952380952380952,
+            "10": 0.7400881057268722,
+            "11": 0.698170731707317,
+            "12": 0.6782608695652174
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            2.0100831,
+            2.0407757,
+            2.011565
+          ],
+          "batch_seconds_median": 2.011565,
+          "queries_per_second": 1491.376117599978,
+          "amortized_ms_per_query": 0.6705216666666667,
+          "gallery_distance_counts": [
+            42455116,
+            42455116,
+            42455116
+          ],
+          "mean_gallery_distances": 14151.705333333333,
+          "candidate_cap_verified": false,
+          "nprobe": 64
+        },
+        "prediction_prefix": "emeans_test_np64",
+        "nprobe": 64
+      },
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.49533333333333335,
+          "product_recall_at_10": 0.662,
+          "ann_recall_at_10": 0.9927333333333334,
+          "rare_product_recall_at_10": 0.6179554390563565,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.6013071895424836,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.6617917125838855,
+          "per_supercategory_recall_at_10": {
+            "1": 0.6013071895424836,
+            "2": 0.6951219512195121,
+            "3": 0.6812080536912751,
+            "4": 0.5617529880478087,
+            "5": 0.6785714285714286,
+            "6": 0.5833333333333334,
+            "7": 0.75,
+            "8": 0.5706371191135734,
+            "9": 0.7,
+            "10": 0.7400881057268722,
+            "11": 0.7012195121951219,
+            "12": 0.6782608695652174
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            1.8952863,
+            1.9120232,
+            1.9257652
+          ],
+          "batch_seconds_median": 1.9120232,
+          "queries_per_second": 1569.0186186025358,
+          "amortized_ms_per_query": 0.6373410666666666,
+          "gallery_distance_counts": [
+            39924772,
+            39924772,
+            39924772
+          ],
+          "mean_gallery_distances": 13308.257333333333,
+          "candidate_cap_verified": false,
+          "nprobe": 64
+        },
+        "prediction_prefix": "flash_test_np64",
+        "nprobe": 64
+      }
+    }
+  },
+  "latency": {
+    "0.1": {
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.33,
+          "product_recall_at_10": 0.42333333333333334,
+          "ann_recall_at_10": 0.4476,
+          "rare_product_recall_at_10": 0.3885976408912189,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5032679738562091,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.4309545140769553,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5032679738562091,
+            "2": 0.42276422764227645,
+            "3": 0.42953020134228187,
+            "4": 0.3187250996015936,
+            "5": 0.4857142857142857,
+            "6": 0.38333333333333336,
+            "7": 0.4936708860759494,
+            "8": 0.3074792243767313,
+            "9": 0.48095238095238096,
+            "10": 0.4669603524229075,
+            "11": 0.4573170731707317,
+            "12": 0.4217391304347826
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.0477914,
+            0.0453455,
+            0.0409978
+          ],
+          "batch_seconds_median": 0.0453455,
+          "queries_per_second": 66158.71475670133,
+          "amortized_ms_per_query": 0.015115166666666664,
+          "gallery_distance_counts": [
+            843256,
+            843256,
+            843256
+          ],
+          "mean_gallery_distances": 281.0853333333333,
+          "candidate_cap_verified": false,
+          "nprobe": 1
+        },
+        "prediction_prefix": "emeans_test_np1",
+        "nprobe": 1,
+        "latency": {
+          "p50_ms": 0.0439,
+          "p95_ms": 0.0831,
+          "p99_ms": 0.1745500000000001,
+          "calls": 1536,
+          "queries": 512,
+          "threads": 1
+        },
+        "calibration_feasible": true,
+        "calibration_p95_ms": 0.07044499999999997,
+        "test_deadline_met": true
+      },
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.332,
+          "product_recall_at_10": 0.42,
+          "ann_recall_at_10": 0.45236666666666664,
+          "rare_product_recall_at_10": 0.3905635648754915,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5032679738562091,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.4266833985968408,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5032679738562091,
+            "2": 0.4268292682926829,
+            "3": 0.3959731543624161,
+            "4": 0.32669322709163345,
+            "5": 0.4785714285714286,
+            "6": 0.38333333333333336,
+            "7": 0.4873417721518987,
+            "8": 0.3545706371191136,
+            "9": 0.4666666666666667,
+            "10": 0.47577092511013214,
+            "11": 0.4298780487804878,
+            "12": 0.391304347826087
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.0411467,
+            0.0415392,
+            0.0421282
+          ],
+          "batch_seconds_median": 0.0415392,
+          "queries_per_second": 72220.93829443032,
+          "amortized_ms_per_query": 0.0138464,
+          "gallery_distance_counts": [
+            837859,
+            837859,
+            837859
+          ],
+          "mean_gallery_distances": 279.28633333333335,
+          "candidate_cap_verified": false,
+          "nprobe": 1
+        },
+        "prediction_prefix": "flash_test_np1",
+        "nprobe": 1,
+        "latency": {
+          "p50_ms": 0.0429,
+          "p95_ms": 0.10250000000000001,
+          "p99_ms": 0.17249500000000004,
+          "calls": 1536,
+          "queries": 512,
+          "threads": 1
+        },
+        "calibration_feasible": true,
+        "calibration_p95_ms": 0.07807999999999983,
+        "test_deadline_met": false
+      },
+      "both_test_deadlines_met": false
+    },
+    "0.25": {
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.436,
+          "product_recall_at_10": 0.5766666666666667,
+          "ann_recall_at_10": 0.7591,
+          "rare_product_recall_at_10": 0.5249017038007864,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5816993464052288,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.5797336506969301,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5816993464052288,
+            "2": 0.6056910569105691,
+            "3": 0.5637583892617449,
+            "4": 0.46215139442231074,
+            "5": 0.6071428571428571,
+            "6": 0.525,
+            "7": 0.689873417721519,
+            "8": 0.4792243767313019,
+            "9": 0.6285714285714286,
+            "10": 0.6696035242290749,
+            "11": 0.600609756097561,
+            "12": 0.5434782608695652
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.1461305,
+            0.1455708,
+            0.1439962
+          ],
+          "batch_seconds_median": 0.1455708,
+          "queries_per_second": 20608.528633489685,
+          "amortized_ms_per_query": 0.0485236,
+          "gallery_distance_counts": [
+            3004192,
+            3004192,
+            3004192
+          ],
+          "mean_gallery_distances": 1001.3973333333333,
+          "candidate_cap_verified": false,
+          "nprobe": 4
+        },
+        "prediction_prefix": "emeans_test_np4",
+        "nprobe": 4,
+        "latency": {
+          "p50_ms": 0.1105,
+          "p95_ms": 0.20545000000000002,
+          "p99_ms": 0.34845500000000007,
+          "calls": 1536,
+          "queries": 512,
+          "threads": 1
+        },
+        "calibration_feasible": true,
+        "calibration_p95_ms": 0.21367499999999984,
+        "test_deadline_met": true
+      },
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.44133333333333336,
+          "product_recall_at_10": 0.5816666666666667,
+          "ann_recall_at_10": 0.7609,
+          "rare_product_recall_at_10": 0.5353866317169069,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5620915032679739,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.5819880611488516,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5620915032679739,
+            "2": 0.6260162601626016,
+            "3": 0.5838926174496645,
+            "4": 0.4860557768924303,
+            "5": 0.5857142857142857,
+            "6": 0.5208333333333334,
+            "7": 0.680379746835443,
+            "8": 0.5041551246537396,
+            "9": 0.6047619047619047,
+            "10": 0.6828193832599119,
+            "11": 0.6036585365853658,
+            "12": 0.5434782608695652
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.1460936,
+            0.1432447,
+            0.1501428
+          ],
+          "batch_seconds_median": 0.1460936,
+          "queries_per_second": 20534.780442127514,
+          "amortized_ms_per_query": 0.04869786666666666,
+          "gallery_distance_counts": [
+            2957269,
+            2957269,
+            2957269
+          ],
+          "mean_gallery_distances": 985.7563333333334,
+          "candidate_cap_verified": false,
+          "nprobe": 4
+        },
+        "prediction_prefix": "flash_test_np4",
+        "nprobe": 4,
+        "latency": {
+          "p50_ms": 0.1072,
+          "p95_ms": 0.2397,
+          "p99_ms": 0.362365,
+          "calls": 1536,
+          "queries": 512,
+          "threads": 1
+        },
+        "calibration_feasible": true,
+        "calibration_p95_ms": 0.22000999999999998,
+        "test_deadline_met": true
+      },
+      "both_test_deadlines_met": true
+    },
+    "0.5": {
+      "emeans": {
+        "metrics": {
+          "product_recall_at_1": 0.466,
+          "product_recall_at_10": 0.6206666666666667,
+          "ann_recall_at_10": 0.8682333333333334,
+          "rare_product_recall_at_10": 0.572083879423329,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5751633986928104,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.6200971664002212,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5751633986928104,
+            "2": 0.6544715447154471,
+            "3": 0.6208053691275168,
+            "4": 0.5219123505976095,
+            "5": 0.6142857142857143,
+            "6": 0.55,
+            "7": 0.7183544303797469,
+            "8": 0.5346260387811634,
+            "9": 0.6761904761904762,
+            "10": 0.7224669603524229,
+            "11": 0.6615853658536586,
+            "12": 0.591304347826087
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.2716825,
+            0.2692076,
+            0.279287
+          ],
+          "batch_seconds_median": 0.2716825,
+          "queries_per_second": 11042.301215573325,
+          "amortized_ms_per_query": 0.09056083333333334,
+          "gallery_distance_counts": [
+            5714176,
+            5714176,
+            5714176
+          ],
+          "mean_gallery_distances": 1904.7253333333333,
+          "candidate_cap_verified": false,
+          "nprobe": 8
+        },
+        "prediction_prefix": "emeans_test_np8",
+        "nprobe": 8,
+        "latency": {
+          "p50_ms": 0.1928,
+          "p95_ms": 0.332225,
+          "p99_ms": 0.45524000000000064,
+          "calls": 1536,
+          "queries": 512,
+          "threads": 1
+        },
+        "calibration_feasible": true,
+        "calibration_p95_ms": 0.34752999999999995,
+        "test_deadline_met": true
+      },
+      "flash": {
+        "metrics": {
+          "product_recall_at_1": 0.471,
+          "product_recall_at_10": 0.6236666666666667,
+          "ann_recall_at_10": 0.8684333333333333,
+          "rare_product_recall_at_10": 0.5674967234600262,
+          "rare_product_queries": 1526,
+          "underrepresented_category_recall_at_10": 0.5816993464052288,
+          "underrepresented_category_queries": 153,
+          "macro_supercategory_recall_at_10": 0.6241496594410899,
+          "per_supercategory_recall_at_10": {
+            "1": 0.5816993464052288,
+            "2": 0.6504065040650406,
+            "3": 0.6375838926174496,
+            "4": 0.5258964143426295,
+            "5": 0.6357142857142857,
+            "6": 0.5583333333333333,
+            "7": 0.7151898734177216,
+            "8": 0.5373961218836565,
+            "9": 0.6714285714285714,
+            "10": 0.7180616740088106,
+            "11": 0.649390243902439,
+            "12": 0.6086956521739131
+          },
+          "missing_result_slots": 0
+        },
+        "batch": {
+          "batch_seconds_calls": [
+            0.324673,
+            0.2665115,
+            0.2837098
+          ],
+          "batch_seconds_median": 0.2837098,
+          "queries_per_second": 10574.185311892645,
+          "amortized_ms_per_query": 0.09456993333333334,
+          "gallery_distance_counts": [
+            5556307,
+            5556307,
+            5556307
+          ],
+          "mean_gallery_distances": 1852.1023333333333,
+          "candidate_cap_verified": false,
+          "nprobe": 8
+        },
+        "prediction_prefix": "flash_test_np8",
+        "nprobe": 8,
+        "latency": {
+          "p50_ms": 0.1873,
+          "p95_ms": 0.349375,
+          "p99_ms": 0.476325,
+          "calls": 1536,
+          "queries": 512,
+          "threads": 1
+        },
+        "calibration_feasible": true,
+        "calibration_p95_ms": 0.3373699999999998,
+        "test_deadline_met": true
+      },
+      "both_test_deadlines_met": true
+    }
+  },
+  "calibration_choices": {
+    "0.1": {
+      "emeans": {
+        "nprobe": 1,
+        "metrics": {
+          "product_recall_at_1": 0.33,
+          "product_recall_at_10": 0.412,
+          "ann_recall_at_10": 0.4546,
+          "rare_product_recall_at_10": 0.37344398340248963,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.41794745787099935,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.5,
+            "3": 0.45652173913043476,
+            "4": 0.30303030303030304,
+            "5": 0.4666666666666667,
+            "6": 0.39215686274509803,
+            "7": 0.625,
+            "8": 0.2542372881355932,
+            "9": 0.3333333333333333,
+            "10": 0.42105263157894735,
+            "11": 0.36065573770491804,
+            "12": 0.4411764705882353
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.0439,
+          "p95_ms": 0.07044499999999997,
+          "p99_ms": 0.17451699999999998,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "emeans_cal_np1"
+      },
+      "flash": {
+        "nprobe": 1,
+        "metrics": {
+          "product_recall_at_1": 0.326,
+          "product_recall_at_10": 0.424,
+          "ann_recall_at_10": 0.4624,
+          "rare_product_recall_at_10": 0.38589211618257263,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.34615384615384615,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.4172601124382141,
+          "per_supercategory_recall_at_10": {
+            "1": 0.34615384615384615,
+            "2": 0.52,
+            "3": 0.3695652173913043,
+            "4": 0.45454545454545453,
+            "5": 0.26666666666666666,
+            "6": 0.45098039215686275,
+            "7": 0.6875,
+            "8": 0.288135593220339,
+            "9": 0.41025641025641024,
+            "10": 0.47368421052631576,
+            "11": 0.32786885245901637,
+            "12": 0.4117647058823529
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.0436,
+          "p95_ms": 0.07807999999999983,
+          "p99_ms": 0.17342899999999997,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "flash_cal_np1"
+      }
+    },
+    "0.25": {
+      "emeans": {
+        "nprobe": 4,
+        "metrics": {
+          "product_recall_at_1": 0.442,
+          "product_recall_at_10": 0.57,
+          "ann_recall_at_10": 0.7687999999999999,
+          "rare_product_recall_at_10": 0.4979253112033195,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.38461538461538464,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.5581026275209985,
+          "per_supercategory_recall_at_10": {
+            "1": 0.38461538461538464,
+            "2": 0.7,
+            "3": 0.6086956521739131,
+            "4": 0.45454545454545453,
+            "5": 0.5333333333333333,
+            "6": 0.5294117647058824,
+            "7": 0.8125,
+            "8": 0.4067796610169492,
+            "9": 0.5128205128205128,
+            "10": 0.631578947368421,
+            "11": 0.6229508196721312,
+            "12": 0.5
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.12125,
+          "p95_ms": 0.21367499999999984,
+          "p99_ms": 0.3722929999999999,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "emeans_cal_np4"
+      },
+      "flash": {
+        "nprobe": 4,
+        "metrics": {
+          "product_recall_at_1": 0.438,
+          "product_recall_at_10": 0.562,
+          "ann_recall_at_10": 0.77,
+          "rare_product_recall_at_10": 0.49377593360995853,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.5534135664869888,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.66,
+            "3": 0.6086956521739131,
+            "4": 0.45454545454545453,
+            "5": 0.5333333333333333,
+            "6": 0.5098039215686274,
+            "7": 0.7916666666666666,
+            "8": 0.423728813559322,
+            "9": 0.5384615384615384,
+            "10": 0.5526315789473685,
+            "11": 0.6065573770491803,
+            "12": 0.5
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.1116,
+          "p95_ms": 0.22000999999999998,
+          "p99_ms": 0.35014,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "flash_cal_np4"
+      }
+    },
+    "0.5": {
+      "emeans": {
+        "nprobe": 8,
+        "metrics": {
+          "product_recall_at_1": 0.466,
+          "product_recall_at_10": 0.602,
+          "ann_recall_at_10": 0.8766,
+          "rare_product_recall_at_10": 0.5311203319502075,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.5938061875031647,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.72,
+            "3": 0.6304347826086957,
+            "4": 0.5151515151515151,
+            "5": 0.6,
+            "6": 0.5294117647058824,
+            "7": 0.8125,
+            "8": 0.4915254237288136,
+            "9": 0.5384615384615384,
+            "10": 0.6578947368421053,
+            "11": 0.639344262295082,
+            "12": 0.5294117647058824
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.2033,
+          "p95_ms": 0.34752999999999995,
+          "p99_ms": 0.45901400000000003,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "emeans_cal_np8"
+      },
+      "flash": {
+        "nprobe": 8,
+        "metrics": {
+          "product_recall_at_1": 0.464,
+          "product_recall_at_10": 0.594,
+          "ann_recall_at_10": 0.8708,
+          "rare_product_recall_at_10": 0.5352697095435685,
+          "rare_product_queries": 241,
+          "underrepresented_category_recall_at_10": 0.46153846153846156,
+          "underrepresented_category_queries": 26,
+          "macro_supercategory_recall_at_10": 0.5836197625357059,
+          "per_supercategory_recall_at_10": {
+            "1": 0.46153846153846156,
+            "2": 0.72,
+            "3": 0.6521739130434783,
+            "4": 0.5454545454545454,
+            "5": 0.5333333333333333,
+            "6": 0.5490196078431373,
+            "7": 0.8333333333333334,
+            "8": 0.4576271186440678,
+            "9": 0.5128205128205128,
+            "10": 0.631578947368421,
+            "11": 0.6065573770491803,
+            "12": 0.5
+          },
+          "missing_result_slots": 0
+        },
+        "latency": {
+          "p50_ms": 0.19505,
+          "p95_ms": 0.3373699999999998,
+          "p99_ms": 0.459555,
+          "calls": 600,
+          "queries": 200,
+          "threads": 1
+        },
+        "prediction_prefix": "flash_cal_np8"
+      }
+    }
+  },
+  "prediction_sha256": "8792229d3d9e7b56a0a0c6888e5207b12ac4b077e8dbc765a1b9ae17afe2ce33",
+  "completed_utc": "2026-11-29T12:22:41.430764+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "study": "v2.1-crossed-datasets-encoders-2026-11-29",
+  "seed": 20261129,
+  "datasets": {
+    "sop": {"metric": "product_identity_recall", "clusters": [256, 1024], "clustering_test_products": 500, "calibration_queries": 500, "evaluation_queries": 3000},
+    "flowers102": {"metric": "category_recall", "clusters": [32, 64], "validation_per_class": 5, "calibration_queries_per_class": 1, "evaluation_queries_per_class": 5}
+  },
+  "encoders": {
+    "resnet18": {"dimension": 512, "weights": "ResNet18_Weights.IMAGENET1K_V1", "resize": 256, "crop": 224, "interpolation": "bilinear"},
+    "dinov2_s14": {"dimension": 384, "repository": "facebookresearch/dinov2", "revision": "7764ea0f912e53c92e82eb78a2a1631e92725fc8", "entrypoint": "dinov2_vits14", "resize": 256, "crop": 224, "interpolation": "bicubic", "weight_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth"}
+  },
+  "precisions": ["fp16", "bf16", "fp32"],
+  "optimizer_seeds": [10, 11, 12, 13, 14],
+  "flash_iterations": [5, 25],
+  "emeans_epochs": [1, 2, 3, 5, 10],
+  "batch_law": "throughput",
+  "reuse_sop_resnet18_features": true,
+  "reuse_historical_fit_times": false,
+  "embedding_precision": "float32, TF32 off, no autocast, L2 normalization",
+  "embedding_batch_size": {"resnet18": 64, "dinov2_s14": 16},
+  "embedding_workers": 2,
+  "candidate_fractions": [0.005, 0.01, 0.02, 0.05, 0.1],
+  "latency_ceilings_ms": [0.1, 0.25, 0.5],
+  "latency_headroom": 0.9,
+  "nprobe_grid": [1, 2, 4, 8, 16, 32, 64, 128],
+  "batch_threads": 4,
+  "single_query_threads": 1,
+  "batch_repeats": 3,
+  "latency_repeats": 3,
+  "calibration_latency_sample": 200,
+  "evaluation_latency_sample": 512,
+  "topk": 10,
+  "selection": "First measured e-means budget meeting paired Flash@25 validation MSE; report uncrossed cases and use fixed 10-epoch fallback without claiming a target speedup.",
+  "protected": "Do not modify V1, V2, v2_budget, publication files, root README or dist bundles",
+  "active_budget_run": "experiments/v2_budget/results/status.json"
+}

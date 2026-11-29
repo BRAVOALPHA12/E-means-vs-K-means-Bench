@@ -1,0 +1,976 @@
+{
+  "fits": 100,
+  "primary_5_vs_25": [
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "kmeans++",
+      "n_pairs": 2,
+      "left": [
+        "emeans",
+        5
+      ],
+      "right": [
+        "lloyd",
+        25
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 1.811741456338202,
+        "ci_low": 1.8114875243344837,
+        "ci_high": 1.8119953883419202,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.05415445613011055,
+        "ci_low": 0.05096930830271056,
+        "ci_high": 0.05733960395751054,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.17699701109335414,
+        "ci_low": 0.17422968893020047,
+        "ci_high": 0.17976433325650784,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": -0.050149279511087164,
+        "ci_low": -0.050640630679465004,
+        "ci_high": -0.04965792834270932,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": -0.12758977900552493,
+        "ci_low": -0.12758977900552493,
+        "ci_high": -0.12758977900552493,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": -1.0,
+        "ci_low": -1.0,
+        "ci_high": -1.0,
+        "n": 2
+      },
+      "verdict": "k-means lower loss"
+    },
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "oracle",
+      "n_pairs": 2,
+      "left": [
+        "emeans",
+        5
+      ],
+      "right": [
+        "lloyd",
+        25
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 1.8111356967044163,
+        "ci_low": 1.811042733988511,
+        "ci_high": 1.8112286594203217,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.058629136542725564,
+        "ci_low": 0.058061121092657195,
+        "ci_high": 0.059197151992793934,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.05871599520595329,
+        "ci_low": 0.058154524201343656,
+        "ci_high": 0.059277466210562915,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": -0.04969650927144981,
+        "ci_low": -0.049701419700676874,
+        "ci_high": -0.04969159884222274,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": -0.12758977900552493,
+        "ci_low": -0.12758977900552493,
+        "ci_high": -0.12758977900552493,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": -1.0,
+        "ci_low": -1.0,
+        "ci_high": -1.0,
+        "n": 2
+      },
+      "verdict": "k-means lower loss"
+    },
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "random",
+      "n_pairs": 2,
+      "left": [
+        "emeans",
+        5
+      ],
+      "right": [
+        "lloyd",
+        25
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 0.9999550839532152,
+        "ci_low": 0.999883744591376,
+        "ci_high": 1.0000264233150544,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.3884129401107992,
+        "ci_low": 0.3411495961624542,
+        "ci_high": 0.4356762840591441,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 0.34375,
+        "ci_low": 0.25,
+        "ci_high": 0.4375,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.38976873048255245,
+        "ci_low": 0.34221048165010115,
+        "ci_high": 0.43732697931500375,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": -3.017791297194039e-05,
+        "ci_low": -0.00011925467326934225,
+        "ci_high": 5.889884732546147e-05,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "verdict": "k-means faster at comparable loss"
+    },
+    {
+      "dataset": "tiny_4d",
+      "initialization": "kmeans++",
+      "n_pairs": 2,
+      "left": [
+        "emeans",
+        5
+      ],
+      "right": [
+        "lloyd",
+        25
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 0.9999999622031434,
+        "ci_low": 0.9999999436301747,
+        "ci_high": 0.999999980776112,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.005661768351488719,
+        "ci_low": 0.005565442057550769,
+        "ci_high": 0.00575809464542667,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.04507608922939581,
+        "ci_low": 0.04265186084242749,
+        "ci_high": 0.04750031761636412,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "verdict": "k-means faster at comparable loss"
+    },
+    {
+      "dataset": "tiny_4d",
+      "initialization": "random",
+      "n_pairs": 2,
+      "left": [
+        "emeans",
+        5
+      ],
+      "right": [
+        "lloyd",
+        25
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 0.9999999622031434,
+        "ci_low": 0.9999999436301747,
+        "ci_high": 0.999999980776112,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.0063076428412750865,
+        "ci_low": 0.006137009035021592,
+        "ci_high": 0.006478276647528581,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.009184672766422396,
+        "ci_low": 0.00909934711318714,
+        "ci_high": 0.009269998419657652,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "verdict": "k-means faster at comparable loss"
+    }
+  ],
+  "equal_passes_5_vs_5": [
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "kmeans++",
+      "n_pairs": 2,
+      "left": [
+        "emeans",
+        5
+      ],
+      "right": [
+        "lloyd",
+        5
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 1.811741456338202,
+        "ci_low": 1.8114875243344837,
+        "ci_high": 1.8119953883419202,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.05634113173477062,
+        "ci_low": 0.05542896250429959,
+        "ci_high": 0.05725330096524165,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 0.125,
+        "ci_low": 0.0,
+        "ci_high": 0.25,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.17889967225162495,
+        "ci_low": 0.17810182969439617,
+        "ci_high": 0.1796975148088537,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": -0.050149279511087164,
+        "ci_low": -0.050640630679465004,
+        "ci_high": -0.04965792834270932,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": -0.12758977900552493,
+        "ci_low": -0.12758977900552493,
+        "ci_high": -0.12758977900552493,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": -1.0,
+        "ci_low": -1.0,
+        "ci_high": -1.0,
+        "n": 2
+      },
+      "verdict": "k-means lower loss"
+    },
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "oracle",
+      "n_pairs": 2,
+      "left": [
+        "emeans",
+        5
+      ],
+      "right": [
+        "lloyd",
+        5
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 1.8111356967044163,
+        "ci_low": 1.811042733988511,
+        "ci_high": 1.8112286594203217,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.05976956682263816,
+        "ci_low": 0.05850609717617934,
+        "ci_high": 0.061033036469096975,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 0.058823529411764705,
+        "ci_low": 0.0,
+        "ci_high": 0.11764705882352941,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.059856307634488216,
+        "ci_low": 0.05858647038773979,
+        "ci_high": 0.06112614488123664,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": -0.04969650927144981,
+        "ci_low": -0.049701419700676874,
+        "ci_high": -0.04969159884222274,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": -0.12758977900552493,
+        "ci_low": -0.12758977900552493,
+        "ci_high": -0.12758977900552493,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": -1.0,
+        "ci_low": -1.0,
+        "ci_high": -1.0,
+        "n": 2
+      },
+      "verdict": "k-means lower loss"
+    },
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "random",
+      "n_pairs": 2,
+      "left": [
+        "emeans",
+        5
+      ],
+      "right": [
+        "lloyd",
+        5
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 0.9999697039030017,
+        "ci_low": 0.9999385352106291,
+        "ci_high": 1.0000008725953742,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.08311276731332835,
+        "ci_low": 0.08174504215154199,
+        "ci_high": 0.08448049247511472,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.08519104409211702,
+        "ci_low": 0.08322362265034283,
+        "ci_high": 0.0871584655338912,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": -0.00012940976587560993,
+        "ci_low": -0.00022726835776409882,
+        "ci_high": -3.155117398712104e-05,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "verdict": "k-means faster at comparable loss"
+    },
+    {
+      "dataset": "tiny_4d",
+      "initialization": "kmeans++",
+      "n_pairs": 2,
+      "left": [
+        "emeans",
+        5
+      ],
+      "right": [
+        "lloyd",
+        5
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 0.9999999622031434,
+        "ci_low": 0.9999999436301747,
+        "ci_high": 0.999999980776112,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.005282651709516606,
+        "ci_low": 0.005162900267523859,
+        "ci_high": 0.005402403151509353,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.044711453295670146,
+        "ci_low": 0.042078752600807866,
+        "ci_high": 0.04734415399053243,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "verdict": "k-means faster at comparable loss"
+    },
+    {
+      "dataset": "tiny_4d",
+      "initialization": "random",
+      "n_pairs": 2,
+      "left": [
+        "emeans",
+        5
+      ],
+      "right": [
+        "lloyd",
+        5
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 0.9999999622031434,
+        "ci_low": 0.9999999436301747,
+        "ci_high": 0.999999980776112,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.0059264372355673335,
+        "ci_low": 0.00569370040072595,
+        "ci_high": 0.006159174070408717,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.008804536428128697,
+        "ci_low": 0.008487626773457718,
+        "ci_high": 0.009121446082799677,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "verdict": "k-means faster at comparable loss"
+    }
+  ],
+  "no_revival_vs_defaults": [
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "kmeans++",
+      "n_pairs": 2,
+      "left": [
+        "emeans_no_revival",
+        5
+      ],
+      "right": [
+        "emeans",
+        5
+      ],
+      "fraction_faster_and_within_1pct_loss": 1.0,
+      "test_mse_ratio": {
+        "median": 0.5519551647894645,
+        "ci_low": 0.5518777963573657,
+        "ci_high": 0.5520325332215632,
+        "n": 2
+      },
+      "speedup": {
+        "median": 1.0097761598173762,
+        "ci_low": 1.0022696552009753,
+        "ci_high": 1.0172826644337771,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 0.96875,
+        "ci_low": 0.9375,
+        "ci_high": 1.0,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 1.0084893752716524,
+        "ci_low": 1.0019742897392678,
+        "ci_high": 1.0150044608040367,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": 0.050149279511087164,
+        "ci_low": 0.04965792834270932,
+        "ci_high": 0.050640630679465004,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": 0.12758977900552493,
+        "ci_low": 0.12758977900552493,
+        "ci_high": 0.12758977900552493,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 2
+      },
+      "verdict": "e-means faster at comparable or lower loss"
+    },
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "oracle",
+      "n_pairs": 2,
+      "left": [
+        "emeans_no_revival",
+        5
+      ],
+      "right": [
+        "emeans",
+        5
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 0.552139764511473,
+        "ci_low": 0.5521114309651384,
+        "ci_high": 0.5521680980578075,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.9878430465444087,
+        "ci_low": 0.9778431914004505,
+        "ci_high": 0.9978429016883669,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.9878442126212033,
+        "ci_low": 0.9778453398046091,
+        "ci_high": 0.9978430854377973,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": 0.04969650927144981,
+        "ci_low": 0.04969159884222274,
+        "ci_high": 0.049701419700676874,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": 0.12758977900552493,
+        "ci_low": 0.12758977900552493,
+        "ci_high": 0.12758977900552493,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 2
+      },
+      "verdict": "mixed or inconclusive"
+    },
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "random",
+      "n_pairs": 2,
+      "left": [
+        "emeans_no_revival",
+        5
+      ],
+      "right": [
+        "emeans",
+        5
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.5,
+      "test_mse_ratio": {
+        "median": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.9857086441836014,
+        "ci_low": 0.9151420629070127,
+        "ci_high": 1.0562752254601901,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 0.8,
+        "ci_low": 0.8,
+        "ci_high": 0.8,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.9857743964470167,
+        "ci_low": 0.9153692728856183,
+        "ci_high": 1.0561795200084152,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "verdict": "mixed or inconclusive"
+    },
+    {
+      "dataset": "tiny_4d",
+      "initialization": "kmeans++",
+      "n_pairs": 2,
+      "left": [
+        "emeans_no_revival",
+        5
+      ],
+      "right": [
+        "emeans",
+        5
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.5,
+      "test_mse_ratio": {
+        "median": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.99693016779639,
+        "ci_low": 0.982344106417155,
+        "ci_high": 1.011516229175625,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 1.3333333333333333,
+        "ci_low": 0.6666666666666666,
+        "ci_high": 2.0,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.9970066831387037,
+        "ci_low": 0.9829881257454789,
+        "ci_high": 1.0110252405319284,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "verdict": "mixed or inconclusive"
+    },
+    {
+      "dataset": "tiny_4d",
+      "initialization": "random",
+      "n_pairs": 2,
+      "left": [
+        "emeans_no_revival",
+        5
+      ],
+      "right": [
+        "emeans",
+        5
+      ],
+      "fraction_faster_and_within_1pct_loss": 0.0,
+      "test_mse_ratio": {
+        "median": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 2
+      },
+      "speedup": {
+        "median": 0.9600850813889792,
+        "ci_low": 0.9393317385155545,
+        "ci_high": 0.9808384242624038,
+        "n": 2
+      },
+      "cpu_speedup": {
+        "median": 1.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0,
+        "n": 2
+      },
+      "initialization_plus_fit_speedup": {
+        "median": 0.9601931717141249,
+        "ci_low": 0.9394918967802898,
+        "ci_high": 0.98089444664796,
+        "n": 2
+      },
+      "ari_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "macro_f1_delta": {
+        "median": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 2
+      },
+      "rare_recall_delta": {
+        "median": null,
+        "ci_low": null,
+        "ci_high": null,
+        "n": 0
+      },
+      "verdict": "k-means faster at comparable loss"
+    }
+  ],
+  "validation_target_runs": [
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "kmeans++",
+      "seed": 0,
+      "validation_target_mse": 8.025185143220826,
+      "reached": false,
+      "selected_epochs": null,
+      "selected_fit_seconds": null,
+      "speedup_vs_lloyd25": null,
+      "selected_test_mse_ratio": null
+    },
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "kmeans++",
+      "seed": 1,
+      "validation_target_mse": 8.025185143220826,
+      "reached": false,
+      "selected_epochs": null,
+      "selected_fit_seconds": null,
+      "speedup_vs_lloyd25": null,
+      "selected_test_mse_ratio": null
+    },
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "oracle",
+      "seed": 0,
+      "validation_target_mse": 8.025185143220826,
+      "reached": false,
+      "selected_epochs": null,
+      "selected_fit_seconds": null,
+      "speedup_vs_lloyd25": null,
+      "selected_test_mse_ratio": null
+    },
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "oracle",
+      "seed": 1,
+      "validation_target_mse": 8.025185143220826,
+      "reached": false,
+      "selected_epochs": null,
+      "selected_fit_seconds": null,
+      "speedup_vs_lloyd25": null,
+      "selected_test_mse_ratio": null
+    },
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "random",
+      "seed": 0,
+      "validation_target_mse": 14.465024146053715,
+      "reached": true,
+      "selected_epochs": 1,
+      "selected_fit_seconds": 0.0430120000091847,
+      "speedup_vs_lloyd25": 0.6442806655834911,
+      "selected_test_mse_ratio": 1.0005752579616434
+    },
+    {
+      "dataset": "rare_isolated_8d",
+      "initialization": "random",
+      "seed": 1,
+      "validation_target_mse": 64.94691693557562,
+      "reached": true,
+      "selected_epochs": 1,
+      "selected_fit_seconds": 0.04346549999900162,
+      "speedup_vs_lloyd25": 0.5469970435990814,
+      "selected_test_mse_ratio": 0.9999686334538783
+    },
+    {
+      "dataset": "tiny_4d",
+      "initialization": "kmeans++",
+      "seed": 0,
+      "validation_target_mse": 4.09971392212354,
+      "reached": true,
+      "selected_epochs": 1,
+      "selected_fit_seconds": 0.014229899999918416,
+      "speedup_vs_lloyd25": 0.014153296302651825,
+      "selected_test_mse_ratio": 1.0029929717534964
+    },
+    {
+      "dataset": "tiny_4d",
+      "initialization": "kmeans++",
+      "seed": 1,
+      "validation_target_mse": 4.09971392212354,
+      "reached": true,
+      "selected_epochs": 3,
+      "selected_fit_seconds": 0.02189759998873342,
+      "speedup_vs_lloyd25": 0.009631192701231516,
+      "selected_test_mse_ratio": 0.9999999730123358
+    },
+    {
+      "dataset": "tiny_4d",
+      "initialization": "random",
+      "seed": 0,
+      "validation_target_mse": 4.09971392212354,
+      "reached": true,
+      "selected_epochs": 1,
+      "selected_fit_seconds": 0.014375400001881644,
+      "speedup_vs_lloyd25": 0.015408266800167098,
+      "selected_test_mse_ratio": 1.0029929717534964
+    },
+    {
+      "dataset": "tiny_4d",
+      "initialization": "random",
+      "seed": 1,
+      "validation_target_mse": 4.09971392212354,
+      "reached": true,
+      "selected_epochs": 3,
+      "selected_fit_seconds": 0.022453500001574866,
+      "speedup_vs_lloyd25": 0.01044380654457389,
+      "selected_test_mse_ratio": 0.9999999730123358
+    }
+  ]
+}

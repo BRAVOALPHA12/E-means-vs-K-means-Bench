@@ -1,0 +1,170 @@
+# I Tested e-means Against k-means on a 6 GB GPU. Here’s Where Each Wins.
+
+*A reproducible FAISS study of clustering loss, runtime, rare-group survival, and image dataset curation.*
+
+![A larger GPU workload favors e-means, while a targeted rare-group case favors k-means](../docs/assets/benchmark_overview.png)
+
+On one larger GPU workload, e-means reached lower held-out loss with a **{{SCALE_SPEEDUP}}x median training speedup** over 25 Lloyd iterations. On an isolated rare-group stress test, its default configuration produced **{{RARE_INCREASE}}% higher held-out loss**. In image dataset curation, the downstream accuracy differences were much less decisive.
+
+That combination is the reason I wanted to run this experiment.
+
+The interesting question was whether e-means improves the quality–computation trade-off on hardware I could actually use, and whether that improvement survives an application where losing a rare category matters.
+
+This project now contains **{{TOTAL_FITS}} completed clustering fits and {{CURATION_COUNT}}**. The count includes different budgets, seeds, initializations and ablations on fixed datasets. It is not a claim to have tested thousands of independent datasets.
+
+> The result is workload-dependent. There is a measured scale advantage, clear k-means wins, and no established downstream accuracy advantage for e-means in this curation study.
+
+## Why e-means is worth testing
+
+The [original e-means preprint](https://arxiv.org/abs/2611.09501) reports substantial GPU speedups on its embedding workloads. Those results involve particular datasets, scales, precision choices, kernels and baselines. A consumer laptop experiment needs its own measurements.
+
+Lloyd’s algorithm repeatedly assigns every point to its nearest centroid and recomputes the cluster means. E-means uses mini-batches and exponentially averaged cluster statistics, with its batch and step recipe selected from fitted scaling laws. Its additional mechanisms include reviving clusters with low estimated usage. I used the [official FAISS implementation](https://github.com/facebookresearch/faiss/tree/main/contrib/e_means), rather than writing a replacement and calling it e-means.
+
+That revival rule also makes rare groups worth examining. [Small Is Not Dead](https://arxiv.org/abs/2611.18238), submitted on 13 November 2026, studies the risk of count-based revival removing useful small clusters. [Two Counterexamples for e-means](https://arxiv.org/abs/2611.22065), submitted on 17 November, examines failure constructions for the published recipe. Both are preprints, and neither establishes a failure frequency for arbitrary real-world embeddings.
+
+![Equal data passes, different update schedules: actual FAISS states on illustrative 2D data](../docs/assets/animations/01_update_rules.gif)
+
+*The animation shows the first pass of a three-pass e-means recipe. Playback represents rows read, not measured wall-clock time.*
+
+The rare-group mechanism is also discussed in [FAISS issue #5907](https://github.com/facebookresearch/faiss/issues/5907). My stress test is an independent adaptation with a new data draw and held-out samples. I am not claiming to have discovered that mechanism.
+
+## The machine, software and baseline
+
+The experiment ran on a Windows laptop with:
+
+- An NVIDIA RTX 3060 Laptop GPU with **6 GB VRAM**.
+- Eight physical CPU cores, 16 logical CPUs and approximately 16 GB RAM.
+- FAISS 1.16.0, PyTorch 2.9.1, CUDA 12.8 wheels and the compatible Triton Windows package.
+- Separate project-local **uv environments** for CPU and GPU dependencies.
+
+The [Triton Windows project](https://github.com/triton-lang/triton-windows) documents RTX 30-series support and bundled compiler tools. In this setup, both the native PyTorch and Triton GPU paths ran successfully. The environments, caches and downloaded weights stay inside the project; the existing Python installation and NVIDIA driver are reused.
+
+The baseline needs a precise description. CPU comparisons use official `faiss.Kmeans`. GPU comparisons use a local full-batch Lloyd reference that shares the official nearest-centroid assignment primitive with e-means. It retains empty centroids.
+
+**This is not a Flash-KMeans comparison or a reproduction of the paper’s optimized GPU benchmark.** It is a controlled consumer-GPU comparison with a documented reference baseline.
+
+Both GPU methods use float32. TF32 and automatic BF16 conversion are disabled. GPU timing is synchronized, and workload/budget warmups run before measured fits. Compilation cost is excluded from warm training times and logged separately in the general benchmark.
+
+## What I tested
+
+The initial general matrix covered balanced mixtures, overlapping anisotropic groups, isolated rare groups, low-dimensional overlap, a tiny workload and an embedding-like mixture. Random-row and k-means++ starts were evaluated separately. Synthetic oracle starts were included only as controlled diagnostics.
+
+After those initial runs, I added a **separate exploratory scale extension**: 100,000 training vectors, 128 dimensions and 512 clusters. Its purpose was to move beyond small-matrix overhead within the 6 GB GPU limit. It was not part of the original matrix, and it should not be presented as a representative average workload.
+
+The real-image track used [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) and frozen [ImageNet-pretrained ResNet-18](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html) features. The balanced sample contains 5,000 training images and disjoint validation/test samples of 2,000 images each. Training comes from CIFAR-10’s official training split; validation and test are separate subsets of its official test split.
+
+Each image becomes a 512-dimensional, L2-normalized embedding. I also constructed a fixed 100:1 long-tailed training distribution and evaluated it against both matching and balanced test priors. Clustering remains Euclidean with unconstrained centroids; these are not spherical-clustering results.
+
+## The controls that make the numbers interpretable
+
+Each algorithm receives the **same starting centroids**, float32 data, seed and thread limit. I use one restart and all training rows, explicitly disabling FAISS’s usual training subsampling.
+
+E-means is evaluated at 1, 2, 3 and 5 epochs; Lloyd at 1, 2, 5, 10 and 25 iterations. The main comparison is five e-means epochs against 25 Lloyd iterations, with an additional equal-pass comparison at five each.
+
+Every budget is a fresh complete fit. Because the e-means recipe depends on the requested budget, the plotted budget points are not checkpoints from one continuously monitored trajectory.
+
+Final assignments are recomputed against the final centroids. I do not treat moving-pass objectives or last-pass labels as the final clustering score.
+
+```text
+MSE = mean squared distance to the nearest final centroid
+loss ratio = e-means test MSE / Lloyd test MSE
+training speedup = Lloyd training seconds / e-means training seconds
+```
+
+Lower loss ratios favor e-means; speedups above one favor e-means. The tables use paired medians with pointwise 95% bootstrap intervals over optimization seeds: ten CPU seeds and five GPU seeds. A 1% relative loss tolerance was fixed in advance.
+
+These intervals describe optimizer variability on fixed data. They are not population confidence intervals, corrected multiple-comparison tests, or proof of a universal advantage.
+
+## Where the larger workload helped e-means
+
+The three conditions below make the trade-off visible. They are selected examples; the repository retains the entire matrix.
+
+{{CORE_TABLE}}
+
+On the exploratory 100k-vector GPU condition, the paired median loss ratio was about 0.981: **{{SCALE_REDUCTION}}% lower test MSE**. The median training speedup was **{{SCALE_SPEEDUP}}x**, with a bootstrap interval of **{{SCALE_SPEEDUP_CI}}x**.
+
+That is a useful local result. It is also much more modest than treating the paper’s largest reported speedup as an expectation for this laptop.
+
+The equal-pass result adds context. At five passes each on the same scale condition, the median loss ratio was about {{SCALE_EQUAL_LOSS}}, while the median training speedup was about {{SCALE_EQUAL_SPEEDUP}}x. E-means used its passes effectively for loss, but fewer nominal passes were needed before it produced the training-time advantage in the five-versus-25 comparison.
+
+On the smaller 30k-vector, 64-dimensional Triton condition with k-means++ starts, the training-speedup ratio was **{{SMALL_GPU_SPEEDUP}}x**. The inverse paired median corresponds to Lloyd being about **{{SMALL_GPU_LLOYD_FASTER}}x faster**, with very similar loss. GPU execution alone does not guarantee that a mini-batch method is faster.
+
+## Where k-means clearly won: the isolated rare group
+
+This test has seven common groups and one isolated group containing 0.6% of the training points, with k=8. Under count-only revival, the default threshold corresponds to 0.1/k, or 1.25% of total usage. A real small group can therefore fall below the revival threshold.
+
+With matched k-means++ starts, e-means had a median test-loss ratio of **{{RARE_RATIO}}**, or **{{RARE_INCREASE}}% higher loss** than Lloyd. The no-revival ablation helps explain what happened:
+
+{{REVIVAL_TABLE}}
+
+![An actual eight-dimensional benchmark seed, projected into 2D: default revival moves the rare-group centroid while the ablation retains it](../docs/assets/animations/02_rare_revival.gif)
+
+*Seed 0 replay with a pause at the first revival. Both traces match official FAISS training output; the playback timeline is deliberately nonlinear.*
+
+Rare recall here uses a cluster-to-majority-class map learned from training assignments. It is an evaluation diagnostic, not a classifier used to guide clustering.
+
+The comparison supports the suspected revival mechanism in this condition. It does not establish that revival should always be disabled. On difficult random starts, an unused centroid can represent wasted capacity, and the ablation has to be judged across the full matrix.
+
+Version details also matter. The installed FAISS implementation already changes its low-dimensional defaults: it disables revival by default at d ≤ 2 and uses the quality batch law at low dimensions. I recorded the resolved recipe instead of assuming the current package exactly matches the original printed recipe.
+
+## What happened on actual image embeddings?
+
+{{IMAGE_SECTION}}
+
+The image runs do not establish a consistent e-means runtime advantage on this sample size. CPU Lloyd is faster at comparable loss across the image conditions. Several GPU comparisons are mixed, and a long-tail random-start comparison favors Lloyd on runtime.
+
+Clustering loss also does not answer the application question by itself. I wanted to see what happened after choosing actual training examples.
+
+## The real-world experiment: keep 10% or 25% of the images
+
+The curation pipeline sets k equal to the retained-image budget, clusters the cached embeddings, and selects the nearest member of each occupied cluster. Any remaining slots are filled from unseen random rows. Selection uses no class labels and returns exact source indices.
+
+I compare e-means, Lloyd and uniform random selection at identical budgets, plus a full-training-data reference. Each subset trains the same logistic-regression probe on the frozen embeddings. C is chosen from {0.1, 1, 10} using validation accuracy; test data do not select a subset or model.
+
+![Actual selected CIFAR-10 images and a reveal of the measured downstream accuracies](../docs/assets/animations/03_image_curation.gif)
+
+*The illustrated subset is e-means seed 0 at 25% retention. The accuracy bars summarize five selection seeds; the full-data reference uses one classifier grid. Images: CIFAR-10.*
+
+The experiment asks whether the selected subset remains useful for a downstream supervised task. It does not retrain the image encoder or establish what would happen during full neural-network training.
+
+{{CURATION_SECTION}}
+
+![Downstream accuracy for 10% and 25% subsets, compared with random selection and the full-data reference](../docs/assets/curation_accuracy.png)
+
+The paired accuracy intervals include zero in all four e-means-versus-Lloyd comparisons. There is **no clear downstream accuracy win** for e-means in this experiment. Paired median differences are not necessarily equal to the difference between two separately reported group medians.
+
+The long-tailed results are especially useful. All three subset selectors have zero median recall on the two designated rare classes, while even the full-data probe has very low recall. That is a warning about this complete pipeline, which uses scarce tail labels, unweighted classifier fitting and validation accuracy under the training prior. It is not isolated evidence that revival caused the downstream failure.
+
+Random selection is also an important control: it avoids clustering overhead entirely and remains competitive on the balanced-data accuracy metric. A more sophisticated selector needs to justify that extra work with an application outcome.
+
+## What the timing does—and does not—include
+
+Training-time comparisons exclude initialization, data loading, embedding extraction, transfer and evaluation. Raw records additionally expose initialization-plus-fit time and GPU upload/download costs. Curation selection time includes initialization, transfers, clustering and representative extraction; its pipeline time also includes the classifier grid.
+
+Cached embedding extraction is a common, separately recorded cost. I am not claiming that the entire image-to-classifier workflow becomes {{SCALE_SPEEDUP}}x faster. The scale result concerns clustering training on that particular synthetic condition.
+
+The validation-target analysis is also limited: it selects the fastest observed independent e-means fit that reaches Lloyd-25 validation loss plus 1%. It excludes the cost of trying the other fits. It is a budget-grid estimate, not exact continuous time-to-target or production latency.
+
+## What this could contribute to open source
+
+The strongest contribution here is a reproducible evaluation artifact: paired starts, version-specific recipes, raw per-seed records, negative results and a label-free representative selector.
+
+A useful next step would be an application adapter with a downstream acceptance metric. For image curation, that metric should include accuracy and rare-class coverage. For FAISS index training, it could be index-build time at matched search recall. For annotation sampling, it could be accuracy gained per labeled image.
+
+I would not open an upstream issue claiming the rare-group mechanism as a new discovery. Better contributions could add a new regression case, a clear consumer-GPU reproduction, or an application benchmark that maintainers can run and review.
+
+## Reproduce it
+
+The [GitHub repository]({{GITHUB_URL}}) contains source code, CPU/GPU lockfiles, the protocol, raw records, summaries and figures. After downloading it, a small run starts with:
+
+```powershell
+.\scripts\bootstrap.ps1
+.\scripts\uv.ps1 run --frozen --extra vision --group dev pytest -q
+.\scripts\uv.ps1 run --frozen --extra vision python -m emeans_bench run --suite smoke --seeds 2 --include-oracle --output results/my-smoke
+```
+
+The full run guide includes the verified Triton GPU path and image-curation commands. Dataset/model downloads are recreated locally rather than bundled into the repository.
+
+My practical conclusion is to benchmark the loss–runtime trade-off on the workload that matters, keep the baseline strong and explicit, and inspect the rare groups before treating a lower average loss as a successful application.
+
+*Completed-results snapshot: {{DATE}}. {{EVIDENCE_SCOPE}} Papers cited above are preprints; local consumer-GPU findings should not be generalized to the authors’ large-scale hardware and kernels.*

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "study_date": "2026-11-21",
+  "suite": "synthetic",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "threads": 4,
+  "initializations": [
+    "random",
+    "kmeans++"
+  ],
+  "include_oracle": true,
+  "datasets": [
+    "balanced_32d",
+    "rare_isolated_8d",
+    "embedding_like_64d"
+  ],
+  "e_means_epochs": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "lloyd_iterations": [
+    1,
+    2,
+    5,
+    10,
+    25
+  ],
+  "data_seed": 20261121,
+  "quality_tolerance_relative": 0.01,
+  "silhouette_sample_size": 512,
+  "ablations": "no revival at 5 epochs; explicit count revival at 5 epochs for d<=2",
+  "timing": "warm training wall and process CPU time; initialization/evaluation excluded",
+  "memory": "5ms process RSS samples; shared process, not isolated allocation or GPU memory",
+  "normalization": "none synthetic; L2 per vector for pretrained image embeddings",
+  "device": "cuda",
+  "gpu_backend": "triton"
+}
