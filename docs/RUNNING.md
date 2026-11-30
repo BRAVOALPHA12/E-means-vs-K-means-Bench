@@ -61,31 +61,32 @@ centroids, _ = NumpyEmeans(features.shape[1], keep, seed=0).train(features)
 source_indices = representative_indices(features, centroids, budget=keep, seed=0)
 ```
 
-## Refresh publication files
+## Build the benchmark source bundle
 
-The README, short report and social drafts are generated from completed result summaries.
-Edit the corresponding files under `publishing/templates/` for prose changes. Add the real
-repository/article URLs to `publishing/links.json`, then regenerate:
+The source bundle includes benchmark code, dependency locks, protocols, research results
+and all README animations. The V2.1 README addendum template is kept in `docs/templates/`.
+Social post drafts, post templates, link settings and publishing backups are local-only.
 
 ```powershell
-.\scripts\uv.ps1 run --frozen --extra vision python scripts/build_publication.py
+.\scripts\uv.ps1 run --offline --no-sync python scripts/build_release.py
+.\scripts\uv.ps1 run --offline --no-sync python scripts/verify_release.py
 ```
 
-This also creates figures and `dist/e-means-github.zip`, containing source, locks, documentation
-and completed result artifacts. It excludes virtual environments, caches, downloaded data,
-model weights and runtime logs. The packaged environment metadata replaces local installation
-paths with placeholders; original local evidence remains unchanged.
+This creates `dist/e-means-github.zip` and a clean source export in `dist/platforms/github/`.
+It excludes social drafts, virtual environments, caches, downloaded data, model weights
+and runtime logs. Raw research provenance can contain original machine paths; it remains
+unchanged. The optional larger prediction archives are in `dist/e-means-evidence.zip`.
 
 ## Rebuild animated explanations
 
 ```powershell
 .\scripts\uv.ps1 sync --frozen --extra vision --extra media --group dev --python python
 .\scripts\uv.ps1 run --frozen --extra vision --extra media python scripts/build_animations.py
-.\scripts\uv.ps1 run --frozen --extra vision --extra media python scripts/build_publication.py
+.\scripts\uv.ps1 run --frozen --extra vision --extra media python scripts/build_release.py
 ```
 
 The bundled encoder lives inside `.venv`; no system encoder installation is needed.
 The image clip needs prepared embeddings and saved curation indices. See the
 [animation gallery](ANIMATIONS.md) for provenance, format details, captions and detached
-rendering. Rebuilding publication files includes existing animations and creates both
-GitHub and social-media archives.
+rendering. Rebuilding the source bundle includes the existing GIFs, posters, videos and
+captions without requiring any post drafts. No experiment campaign is rerun.

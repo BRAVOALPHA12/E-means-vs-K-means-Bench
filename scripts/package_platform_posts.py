@@ -10,6 +10,8 @@ import shutil
 import zipfile
 from pathlib import Path
 
+from build_release import export_source
+
 ROOT = Path(__file__).resolve().parents[1]
 EXPORTS = ROOT / "dist/platforms"
 
@@ -138,12 +140,7 @@ def build():
             raise ValueError("Posting output escapes dist")
         folder.mkdir(exist_ok=True)
     source_zip = ROOT / "dist/e-means-github.zip"
-    with zipfile.ZipFile(source_zip) as archive:
-        for member in archive.infolist():
-            destination = (github / member.filename).resolve()
-            if not destination.is_relative_to(github.resolve()):
-                raise ValueError("Unsafe source-bundle path")
-        archive.extractall(github)
+    export_source(source_zip, github)
     files = media_files()
     for folder in [medium, linkedin]:
         copy_media(folder, files)
@@ -157,11 +154,11 @@ def build():
         encoding="utf-8",
     )
     (medium / "START_HERE.md").write_text(
-        "# Medium\n\nUse `MEDIUM_POST.md` for the current article draft and `MEDIA_INDEX.md` to choose GIFs, videos or figures. Image paths are local to this folder for preview. Upload the images to Medium and replace any remaining URL placeholders before publishing.\n",
+        "# Medium\n\n`MEDIUM_POST.md` includes V1, V2 and the V2.1 addendum. Use `MEDIA_INDEX.md` to choose GIFs, videos or figures.\n\nMedium cannot directly upload a local Markdown file as a story. Open the Markdown preview, copy its rendered text into a new Medium draft, then check headings, tables, code and links. Upload each GIF/PNG from this folder's `media/` directories at its place in the article; local image paths do not transfer. Replace URL placeholders before publishing. See [Medium's instructions](https://help.medium.com/hc/en-us/articles/1500009146761-Can-I-upload-a-Microsoft-Word-document-PDF-file-or-other-file-to-publish-as-a-Medium-story).\n\nThe four V2.1 GIFs are in `media/v2_1/`. All three versions' media are included.\n",
         encoding="utf-8",
     )
     (linkedin / "START_HERE.md").write_text(
-        "# LinkedIn\n\nUse `LINKEDIN_POST.txt` for the current post draft. Attach a video from `media/combined/`, or choose an individual clip in `MEDIA_INDEX.md`. Matching SRT captions are included. Replace any remaining GitHub/Medium URL placeholders before publishing.\n",
+        "# LinkedIn\n\n`LINKEDIN_POST.txt` summarizes V1, V2 and V2.1 in plain English and points readers to Medium and GitHub for the detailed comparison. Attach `media/combined/study_explainer_v1_v2_v21.mp4` for all versions, or choose an individual clip in `MEDIA_INDEX.md`. Matching SRT captions are included. Replace the GitHub and Medium URL placeholders before publishing.\n",
         encoding="utf-8",
     )
     (EXPORTS / "README.md").write_text(

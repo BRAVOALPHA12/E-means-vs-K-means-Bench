@@ -9,6 +9,6 @@ New-Item -ItemType Directory -Force -Path $env:TEMP | Out-Null
 $pythonExecutable = Join-Path $projectRoot '.venv\Scripts\python.exe'
 & $pythonExecutable scripts/build_animations.py
 if ($LASTEXITCODE -ne 0) { throw 'Animation rendering failed; inspect results/animation-status.json.' }
-& $pythonExecutable scripts/build_publication.py
-if ($LASTEXITCODE -ne 0) { throw 'Publication packaging failed after rendering.' }
-Write-Output 'Animations, posts and upload bundles refreshed successfully.'
+& $pythonExecutable scripts/build_release.py
+if ($LASTEXITCODE -ne 0) { throw 'Source packaging failed after rendering.' }
+Write-Output 'Animations and benchmark source bundle refreshed successfully.'

@@ -137,7 +137,7 @@ tests/              benchmark correctness and evaluation invariants
 gpu/                CUDA dependency graph and lockfile
 docs/               protocol, research notes, run guide and figures
 results/            raw records, paired summaries, reports and source artifacts
-publishing/         Medium and LinkedIn drafts, templates and link configuration
+publishing/media/   animation videos and captions used by the README/gallery
 ```
 
 [Run all experiments](docs/RUNNING.md) · [Application opportunities](docs/USE_CASES.md) · [Research sources](docs/RESEARCH.md)
@@ -248,10 +248,11 @@ All media dependencies are already locked in the project-local uv environment.
 .\scripts\uv.ps1 run --frozen --extra vision --extra media python scripts/build_release.py
 ```
 
-No benchmark is rerun by these publication commands. Frozen original V1 files and
-publication bundles remain in `archives/v1-2026-11-21/`; V2's measured source and raw
-results remain under `experiments/v2_flash/results/comparison/`. Environments, caches,
-downloaded images and large centroid arrays are excluded from the GitHub upload bundle.
+No benchmark is rerun by these source-bundle commands. V1's research results remain
+under `results/`; V2's measured source and raw results remain under
+`experiments/v2_flash/results/comparison/`. Social drafts and publishing backups stay
+local. Environments, caches, downloaded images and large fitted-centroid arrays are
+excluded from the GitHub source bundle.
 
 To reproduce the benchmark in a fresh output directory without changing the completed
 campaign, follow [V2 setup](experiments/v2_flash/README.md), then run:
@@ -329,7 +330,7 @@ V1, V2 and the budget comparison have independent entry points through the same 
 
 All **12 clips** remain available: four V1, four V2 and four V2.1. [The gallery](docs/ANIMATIONS.md) links GIFs, 1080-square H.264 MP4s, posters and SRT/VTT captions. [V2.1 video: 60 seconds](publishing/media/v2_1/study_explainer_v21.mp4) · [All three versions: 168 seconds](publishing/media/study_explainer_v1_v2_v21.mp4).
 
-`dist/e-means-github.zip` contains the source, independent setup, protocols, all versions' reported findings and animations. `dist/e-means-evidence.zip` holds the larger per-query prediction archives; attach it as an optional GitHub release asset. Separate `dist/platforms/github/`, `medium/` and `linkedin/` folders each include their own media, with individual ZIPs alongside them. `dist/e-means-social-media.zip` combines all three platform folders. The existing Medium and LinkedIn drafts remain unchanged pending the final editorial update.
+`dist/e-means-github.zip` contains the benchmark source, independent setup, protocols, all versions' reported findings and README animations. `dist/e-means-evidence.zip` holds the larger per-query prediction archives; attach it as an optional GitHub release asset. The source export is also available in `dist/platforms/github/` and `dist/platforms/github.zip`. Social post drafts, post templates, link settings and publishing backups stay local and are excluded from the repository and source ZIP. GIFs, posters and animation provenance remain in `docs/assets/animations/`; videos and captions remain in `publishing/media/`.
 
 These results come from one RTX 3060 laptop setup and two fixed datasets. Five optimizer seeds quantify initialization sensitivity, not broad dataset/hardware replication. Flowers changes domain and scale together and is small enough for timing overhead to matter. V2.1 adds no new long-tail intervention; V1/V2 retain that evidence. The findings support faster convergence on SOP without reproducing a general 10–45× claim on these workloads.
 

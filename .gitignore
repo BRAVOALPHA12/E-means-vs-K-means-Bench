@@ -83,3 +83,10 @@ Desktop.ini
 .env.*
 !.env.example
 !.env.sample
+
+# Social drafts, post templates, link settings and publishing backups stay local.
+# Animation exports remain public because README/gallery links use these paths.
+/publishing/*
+!/publishing/media/
+/archives/v1-2026-11-21/
+/archives/publication-*/

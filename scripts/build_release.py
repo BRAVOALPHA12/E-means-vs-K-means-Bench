@@ -30,6 +30,22 @@ def posts():
     }
 
 
+def publication_state():
+    path = ROOT / "publishing/editorial_manifest.json"
+    if not path.exists():
+        return None
+    state = json.loads(path.read_text(encoding="utf-8"))
+    if state["post_hashes"] != posts():
+        raise ValueError("Post drafts differ from the recorded editorial revision")
+    for relative, digest in state["evidence_hashes"].items():
+        if sha(ROOT / relative) != digest:
+            raise ValueError("The publication's source evidence changed: " + relative)
+    previous = state["previous_posts_archive"]
+    if sha(ROOT / previous["path"]) != previous["sha256"]:
+        raise ValueError("The previous post archive changed")
+    return state
+
+
 def walk(folder):
     for parent, directories, filenames in os.walk(ROOT / folder):
         directories[:] = [
@@ -126,9 +142,7 @@ The V2 product-image ablation favored default revival in all 20 paired controls.
     original = original.replace(
         "python scripts/build_publication_v2.py", "python scripts/build_release.py"
     )
-    addendum = (ROOT / "publishing/templates/v2_1/README_ADDENDUM.md.tmpl").read_text(
-        encoding="utf-8"
-    )
+    addendum = (ROOT / "docs/templates/README_V21_ADDENDUM.md.tmpl").read_text(encoding="utf-8")
     if (ROOT / "LICENSE").exists():
         license_title = (ROOT / "LICENSE").read_text(encoding="utf-8-sig").splitlines()[0]
         license_label = "MIT" if license_title == "MIT License" else "the project license"
@@ -157,7 +171,7 @@ The V2 product-image ablation favored default revival in all 20 paired controls.
         title = name.replace("v21_", "").replace("_", " ")
         text += f"### {title}\n\n[![{title}](assets/animations/v2_1/{name}_poster.png)](assets/animations/v2_1/{name}.gif)\n\n[GIF](assets/animations/v2_1/{name}.gif) · [MP4](../publishing/media/v2_1/{name}.mp4) · [SRT](../publishing/media/v2_1/{name}.srt) · [VTT](../publishing/media/v2_1/{name}.vtt)\n\n"
     text += "[V2.1: 60-second video](../publishing/media/v2_1/study_explainer_v21.mp4) · [All versions: 168-second video](../publishing/media/study_explainer_v1_v2_v21.mp4) · [Provenance](assets/animations/v2_1/manifest.json)\n\n"
-    text += "Render V2.1 with `scripts/build_animations_v21.py`, then combine exports with `scripts/combine_v21_media.py`, using the root uv environment with the media extra. Existing Medium/LinkedIn drafts have not been rewritten for this addendum.\n"
+    text += "Render V2.1 with `scripts/build_animations_v21.py`, then combine exports with `scripts/combine_v21_media.py`, using the root uv environment with the media extra. README GIFs, posters, videos, captions and provenance are included in the source bundle. Social post drafts are kept separately and are not needed to reproduce the study.\n"
     gallery.write_text(text, encoding="utf-8")
 
 
@@ -191,7 +205,7 @@ def package():
         "gpu",
         "docs",
         "results",
-        "publishing",
+        "publishing/media",
         "experiments/v2_flash",
         "experiments/v2_budget",
         "experiments/v2_1",
@@ -228,9 +242,6 @@ def package():
         if (ROOT / name).exists()
     )
     paths.update(
-        ROOT / "archives/v1-2026-11-21" / p for p in ["manifest.json", "protected-files.zip"]
-    )
-    paths.update(
         ROOT / "archives/v2_1-2026-11-29" / p
         for p in ["manifest.json", "source_snapshot.zip", "measurement-hashes.json"]
     )
@@ -241,18 +252,10 @@ def package():
         and ("/results/retrieval/" in p.as_posix() or "/results/predictions/" in p.as_posix())
     }
     source = paths - evidence
-    social = {
-        p
-        for p in paths
-        if p.relative_to(ROOT).parts[:2] == ("publishing", "media")
-        or "docs/assets/animations/" in p.as_posix()
-        or p.name in {"LINKEDIN_POST.txt", "MEDIUM_POST.md", "ANIMATIONS.md", "PUBLISHING_GUIDE.md"}
-    }
     output = {}
     for name, files in [
         ("e-means-github.zip", source),
         ("e-means-evidence.zip", evidence),
-        ("e-means-social-media.zip", social),
     ]:
         target = dist / name
         temporary = target.with_suffix(".writing")
@@ -275,13 +278,39 @@ def package():
                         raise ValueError("Missing release input: " + required)
                 if any("/.venv/" in p or p.startswith("data/") for p in names):
                     raise ValueError("An environment or dataset entered the source bundle")
+                if any(
+                    (p.startswith("publishing/") and not p.startswith("publishing/media/"))
+                    or p.startswith(("archives/publication-", "archives/v1-2026-11-21/"))
+                    for p in names
+                ):
+                    raise ValueError("A private publishing artifact entered the source bundle")
         os.replace(temporary, target)
         output[name] = {"files": len(files), "bytes": target.stat().st_size, "sha256": sha(target)}
     return output
 
 
-def build():
+def export_source(bundle, destination):
+    """Refresh a generated source tree, removing stale files from earlier exports."""
+    destination = Path(destination).resolve()
+    if not destination.is_relative_to((ROOT / "dist").resolve()):
+        raise ValueError("Source export must remain inside dist")
+    destination.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(bundle) as archive:
+        names = set(archive.namelist())
+        for name in names:
+            if not (destination / name).resolve().is_relative_to(destination):
+                raise ValueError("Unsafe source export path")
+        for path in destination.rglob("*"):
+            if path.is_file() and path.relative_to(destination).as_posix() not in names:
+                if not path.resolve().is_relative_to(destination):
+                    raise ValueError("Stale source export file escapes destination")
+                path.unlink()
+        archive.extractall(destination)
+
+
+def build(include_social=False):
     before_posts = posts()
+    editorial = publication_state() if include_social else None
     before_measurements = preserve_measurements()
     validation = json.loads((ROOT / "reproduce/validation/clean_checkout.json").read_text())
     if validation["status"] != "complete":
@@ -289,12 +318,21 @@ def build():
     validate_media()
     update_docs()
     bundles = package()
-    from package_platform_posts import build as package_platforms
+    if include_social:
+        if editorial is None:
+            raise ValueError("Social exports require the separate local publishing drafts")
+        from package_platform_posts import build as package_platforms
 
-    platforms = package_platforms()
-    bundles["e-means-social-media.zip"] = {
-        key: platforms["combined"][key] for key in ["files", "bytes", "sha256"]
-    }
+        platforms = package_platforms()
+        bundles["e-means-social-media.zip"] = {
+            key: platforms["combined"][key] for key in ["files", "bytes", "sha256"]
+        }
+    else:
+        import shutil
+
+        export_source(ROOT / "dist/e-means-github.zip", ROOT / "dist/platforms/github")
+        shutil.copyfile(ROOT / "dist/e-means-github.zip", ROOT / "dist/platforms/github.zip")
+        platforms = {"platforms": {}}
     if before_posts != posts() or before_measurements != preserve_measurements():
         raise ValueError("A post draft or completed measurement changed during packaging")
     state = {
@@ -303,6 +341,8 @@ def build():
         "animation_clips": 12,
         "combined_video_seconds": 168,
         "posts_unchanged": True,
+        "posts_unchanged_scope": "during packaging; earlier drafts are archived separately",
+        "social_exports_included": include_social,
         "measurements_unchanged": True,
         "license": "MIT"
         if (ROOT / "LICENSE").exists()
@@ -319,4 +359,10 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--include-social", action="store_true", help="Also export separate local post drafts"
+    )
+    build(include_social=parser.parse_args().include_social)

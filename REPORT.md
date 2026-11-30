@@ -1,5 +1,7 @@
 # E-means vs. k-means: a short experimental report
 
+This report retains the V1 snapshot, then appends V2 and [V2.1](#version-21-addendum). The latest [README](README.md) and [full V2.1 analysis](experiments/v2_1/analysis/DETAILED_FINDINGS.md) cover all three versions.
+
 **21 November 2026 · 2,970 completed clustering fits · 62 downstream evaluations**
 
 ## Question and scope
@@ -56,3 +58,23 @@ The V1 evidence and conclusions above are retained. The extension compares offic
 E-means reached the paired loss target faster in 60/60 cases; Flash completed equal low-precision passes faster and won several low-probe product-search comparisons. These use a different baseline and application from V1.
 
 [Read the complete V2 report, figures and limitations](experiments/v2_flash/analysis/REPORT.md).
+
+## Version 2.1 addendum
+
+**840 fresh fit configurations · 120 paired selections · 240 retrieval indexes.** V2.1 crosses Stanford Online Products and Oxford Flowers102 with ResNet-18 and DINOv2-S/14, using FP16/BF16/IEEE FP32 and five paired seeds. SOP evaluates matching product identities; Flowers evaluates matching categories. The earlier saved-index budget follow-up remains a separate 60-pair experiment.
+
+| Question | Finding |
+|---|---|
+| Comparable validation loss | E-means reached 114/120 Flash@25 targets and reached 101 sooner. SOP: 60/60 reached, 59 sooner. Flowers: 54/60 reached, 42 sooner. |
+| A Flash timing win | Flowers / ResNet-18 / FP16 / k=32: median warm times 21.14 ms for Flash versus 23.28 ms for selected e-means. Flash was faster in all five seeds. |
+| Target misses | Six Flowers/DINOv2 cases, all seed 12 across two k and three precisions, still missed at ten epochs. These repeat two initializations across precision modes. |
+| Equal-pass control | Flash was faster in all 80 FP16/BF16 five-pass pairs; e-means had lower validation loss in 72. |
+| Equal candidate budgets | At both 0.5% and 1% SOP gallery budgets, Flash had higher median R@10 in 11/12 settings. At 10%, settings split 6–6. Flowers had wins for both methods. |
+| Common p95 latency ceilings | Both indexes met held-out ceilings in 112/120 pairs at 0.10 ms, 116/120 at 0.25 ms and 120/120 at 0.50 ms. Feasible-setting recall wins occurred for both methods. |
+| Encoder comparison | Exact R@10 improved from 64.567% to 68.267% on SOP and 93.529% to 100.000% on Flowers, ResNet-18 to DINOv2. Flowers is a category-hit result on 510 fixed queries. |
+
+The paper-like BF16 e-means / FP16 Flash comparison produced SOP condition-median warm-fit speedups of **1.59–4.12×**. Adding measured upload and index construction reduced SOP FP16/BF16 gains to about **1.03–1.32×**; build timing is indicative. Feature extraction, compilation and the budget-selection sweep remain excluded. This supports a transfer of the training advantage on SOP, without reproducing a general 10–45× application gain.
+
+Equal candidate counts exclude centroid-routing work. Shared latency allowances permit different observed latencies and are sensitive to the chosen probe grid, calibration headroom and machine variation. Five optimizer seeds on one machine quantify initialization sensitivity on fixed data, rather than broad replication. Architecture, pretraining and preprocessing change together; encoder pretraining overlap has not been audited. V2.1 adds no new long-tail intervention.
+
+[Full findings and technical details](experiments/v2_1/analysis/DETAILED_FINDINGS.md) · [Raw training CSV](experiments/v2_1/results/training.csv) · [Raw retrieval CSV](experiments/v2_1/results/retrieval.csv) · [Audit](experiments/v2_1/analysis/audit.json) · [Run independently](docs/REPRODUCING.md) · [All 12 animations](docs/ANIMATIONS.md)

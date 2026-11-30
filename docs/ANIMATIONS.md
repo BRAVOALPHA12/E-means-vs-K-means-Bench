@@ -7,16 +7,11 @@ Four short clips explain the update rules, a recorded failure case, actual image
 and the measured trade-offs. They use the same visual palette as the report and work without
 audio. Large labels explain the action; SRT/VTT files provide companion captions.
 
-**For LinkedIn:** attach [the complete 52-second MP4](../publishing/media/study_explainer.mp4)
-and optionally [its SRT captions](../publishing/media/study_explainer.srt), then paste the
-[LinkedIn draft](../publishing/LINKEDIN_POST.txt). The square 1080 x 1080 H.264 export is
-designed for the feed. MP4 is a supported format in [LinkedIn's video guidance](https://www.linkedin.com/help/linkedin/answer/a548372).
-
-**For GitHub and Medium:** use the GIF versions below. The README already embeds the update-rule
-GIF; the Medium draft includes the update-rule, revival and curation GIFs. Medium supports
-direct GIF upload through its [image editor](https://help.medium.com/hc/en-us/articles/215679797-Using-images).
-GitHub supports GIF and MP4 attachments and recommends H.264 for broad video compatibility:
-[official guidance](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files).
+The README embeds all 12 GIFs. This gallery also provides static posters, animation
+videos, captions and source provenance. These assets remain tracked at their existing
+paths. Social post drafts and post templates are separate local files and are excluded
+from the repository. GitHub's [attachment guidance](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/attaching-files)
+covers GIFs and videos.
 
 ## 1. One pass, two update rules — 12 seconds
 
@@ -86,14 +81,14 @@ Lloyd reference, not Flash-KMeans.
 - [Manifest](assets/animations/manifest.json): exact sizes, durations, hashes, source indices,
   trace checks and the distinction between illustrations and measurements.
 
-The GitHub upload bundle includes these assets. A separate `dist/e-means-social-media.zip`
-contains ready-to-share videos, GIFs, posters, captions and posting instructions.
+The GitHub source bundle includes these assets, benchmark code, research documentation
+and results. Post drafts and publishing backups are excluded.
 
 ```powershell
 # The encoder is bundled inside the uv environment; no system install is required.
 .\scripts\uv.ps1 sync --frozen --extra vision --extra media --group dev --python python
 .\scripts\uv.ps1 run --frozen --extra vision --extra media python scripts/build_animations.py
-.\scripts\uv.ps1 run --frozen --extra vision --extra media python scripts/build_publication.py
+.\scripts\uv.ps1 run --frozen --extra vision --extra media python scripts/build_release.py
 ```
 
 For the image clip, prepare CIFAR-10 embeddings and run curation first, as described in the
@@ -192,4 +187,4 @@ Four 15-second clips extend the eight preserved V1/V2 explainers. These are reve
 
 [V2.1: 60-second video](../publishing/media/v2_1/study_explainer_v21.mp4) · [All versions: 168-second video](../publishing/media/study_explainer_v1_v2_v21.mp4) · [Provenance](assets/animations/v2_1/manifest.json)
 
-Render V2.1 with `scripts/build_animations_v21.py`, then combine exports with `scripts/combine_v21_media.py`, using the root uv environment with the media extra. Existing Medium/LinkedIn drafts have not been rewritten for this addendum.
+Render V2.1 with `scripts/build_animations_v21.py`, then combine exports with `scripts/combine_v21_media.py`, using the root uv environment with the media extra. README GIFs, posters, videos, captions and provenance are included in the source bundle. Social post drafts are kept separately and are not needed to reproduce the study.

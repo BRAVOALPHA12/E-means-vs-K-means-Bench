@@ -340,9 +340,7 @@ def publications(ctx):
     )
     # Tell both stages as one plain-language story. Detailed measurements stay in
     # the article, README, figures and captioned animations.
-    linkedin = render(
-        (TEMPLATES / "LINKEDIN_POST.txt.tmpl").read_text(encoding="utf-8"), ctx
-    )
+    linkedin = render((TEMPLATES / "LINKEDIN_POST.txt.tmpl").read_text(encoding="utf-8"), ctx)
     if len(linkedin) > 3000:
         raise RuntimeError(f"LinkedIn draft exceeds the 3,000-character target: {len(linkedin)}")
     (ROOT / "publishing/LINKEDIN_POST.txt").write_text(linkedin, encoding="utf-8")
@@ -494,6 +492,10 @@ def package():
 
 
 def build():
+    if (ROOT / "reproduce/run.py").exists():
+        from build_release import build as current_release
+
+        return current_release()
     preserve_v1()
     manifest_path = ROOT / "docs/assets/animations/v2/manifest.json"
     manifest = read(manifest_path)
